@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gatundo: Reino de Garras | RPG | Estúdio Gatundo</title>
+  <meta name="description" content="Gatundo: Reino de Garras, o RPG do universo Gatundo. Regras, ficha base dos personagens e ficha do mestre em breve.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="index.html"><img src="img/logo.png" alt="" width="48" height="45"><span>Estúdio Gatundo</span></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <a class="inicio" href="index.html" title="Início"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span class="so-celular">Início</span><span class="so-leitor">Início</span></a>
+        <a href="meowlex.html">Guia do universo</a>
+        <a href="index.html#jogos">Jogos</a>
+        <a href="index.html#eventos">Eventos</a>
+        <a href="index.html#parceiros">Parceiros</a>
+        <a href="index.html#comunidade">Comunidade</a>
+        <a class="botao ouro" href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Ir para a loja</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="rdg-imagem" aria-hidden="true"></div>
+  <main id="conteudo" class="rdg-pagina">
+    <section class="rdg" id="rdg">
+      <div class="rdg-fundo" aria-hidden="true"><div class="rdg-faiscas"></div></div>
+      <div class="container rdg-texto">
+        <p class="rdg-selo">Sistema próprio de RPG</p>
+        <h1 class="rdg-vivo">Gatundo: Reino de Garras é vivo.<span>Ele reage a cada passo, cada fôlego e cada ataque.</span></h1>
+        <p class="rdg-breve">Em breve</p>
+        <p class="rdg-placa">Prepare seu clã, proteja sua matilha e controle as sombras.</p>
+      </div>
+    </section>
+
+    <section class="escuro rdg-menu">
+      <div class="container">
+        <h2>Forje sua campanha</h2>
+        <p class="intro">Tudo o que mestres e jogadores precisam para entrar no Reino de Garras está sendo forjado. Escolha por onde começar.</p>
+        <div class="grade tres rdg-opcoes">
+          <button type="button" class="rdg-opcao" aria-describedby="rdg-aviso"><span class="rdg-opcao-titulo">Regras</span><span class="rdg-opcao-texto">Como agir, lutar e sobreviver em cada bioma.</span><span class="rdg-etiqueta">Em breve</span></button>
+          <button type="button" class="rdg-opcao" aria-describedby="rdg-aviso"><span class="rdg-opcao-titulo">Ficha base dos personagens</span><span class="rdg-opcao-texto">Atributos, clã e habilidades do seu Gatundo.</span><span class="rdg-etiqueta">Em breve</span></button>
+          <button type="button" class="rdg-opcao" aria-describedby="rdg-aviso"><span class="rdg-opcao-titulo">Ficha do mestre</span><span class="rdg-opcao-texto">Controle de cenas, inimigos e Cartas Ativas.</span><span class="rdg-etiqueta">Em breve</span></button>
+        </div>
+        <p class="rdg-aviso" id="rdg-aviso" role="status"></p>
+        <div class="botoes">
+          <a class="botao ouro" href="meowlex.html">Voltar ao guia do universo</a>
+          <a class="botao contorno" href="lore.html#mapa-interativo">Ver os biomas no mapa</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav aria-label="Redes sociais">
+        <a href="https://instagram.com/Gatundos" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@gatundos" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61595617161183" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@Gatundos" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:gatundos@gmail.com">gatundos@gmail.com</a>
+      </nav>
+      <p>Campinas, <span class="pendente">[Razão social], CNPJ [número], [Endereço]</span></p>
+      <p>© 2026 Estúdio Gatundo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="reino-de-garras.js"></script>
+  <script>
+    const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
+    const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };
+    b.addEventListener('click', () => abrir(!m.classList.contains('aberto')));
+    m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
+  </script>
+</body>
+</html>

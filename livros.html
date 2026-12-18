@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livros e contos | Estúdio Gatundo</title>
+  <meta name="description" content="Livros, contos e guias do universo Gatundo: as sagas do Reino de Garras, das primeiras profecias às guerras entre clãs.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="index.html"><img src="img/logo.png" alt="" width="48" height="45"><span>Estúdio Gatundo</span></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <a class="inicio" href="index.html" title="Início"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span class="so-celular">Início</span><span class="so-leitor">Início</span></a>
+        <a href="meowlex.html">Guia do universo</a>
+        <a href="index.html#jogos">Jogos</a>
+        <a href="index.html#eventos">Eventos</a>
+        <a href="index.html#parceiros">Parceiros</a>
+        <a href="index.html#comunidade">Comunidade</a>
+        <a class="botao ouro" href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Ir para a loja</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="escuro" id="livros-contos">
+      <div class="container">
+        <h1 class="titulo-pagina">Livros e contos</h1>
+        <p class="intro">As histórias que deram origem ao Reino de Garras, das primeiras profecias às guerras entre clãs.</p>
+        <ul class="grade livros" id="livros">
+          <li>Veja todos os livros na <a href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">loja do Estúdio Gatundo</a>.</li>
+        </ul>
+        <div class="botoes">
+          <a class="botao ouro" href="meowlex.html">Voltar ao guia do universo</a>
+          <a class="botao contorno" href="jogos.html">Ver os jogos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav aria-label="Redes sociais">
+        <a href="https://instagram.com/Gatundos" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@gatundos" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61595617161183" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@Gatundos" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:gatundos@gmail.com">gatundos@gmail.com</a>
+      </nav>
+      <p>Campinas, <span class="pendente">[Razão social], CNPJ [número], [Endereço]</span></p>
+      <p>© 2026 Estúdio Gatundo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="produtos.js"></script>
+  <script src="catalogo.js"></script>
+  <script src="livros.js"></script>
+  <script>
+    const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
+    const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };
+    b.addEventListener('click', () => abrir(!m.classList.contains('aberto')));
+    m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+// =====================================================================
+// CATÁLOGO DO SITE: jogos, livros e produtos em um só lugar
+//
+// Cada item deste arquivo aparece sozinho nas áreas do site, conforme
+// a linha "tipos" e a linha "carrossel":
+//
+//   tipos: ["jogo"]             -> página JOGOS (jogos.html)
+//   tipos: ["livro"]            -> página LIVROS (livros.html)
+//   tipos: ["produto"]          -> itens da loja, como pelúcia e camiseta
+//   tipos: ["jogo", "livro"]    -> um item pode estar em mais de uma área
+//
+//   carrossel: true             -> também gira no carrossel da página inicial
+//   carrossel: false            -> fica fora do carrossel
+//
+// COMO CADA ITEM APARECE
+//   emBreve: true    -> selo "Em breve" (sem preço e sem botão)
+//   emBreve: false   -> disponível:
+//                       - com link: mostra o preço e o botão de compra
+//                       - sem link (""): mostra o selo "Disponível"
+//   ativo: false     -> esconde o item em todas as áreas, sem apagar
+//   etiqueta         -> texto pequeno acima do nome, como "Livro 1" (opcional)
+//
+// PARA ADICIONAR UM ITEM
+//   1. Salve a imagem na pasta img (quadrada 800 x 800 para jogos e
+//      produtos; em pé 600 x 800 para capas de livro).
+//   2. Copie um bloco inteiro, de { até }, cole antes do ]; no final
+//      e troque os textos.
+//   3. Salve e aperte Ctrl+F5 na página.
+//
+// CUIDADOS
+//   - Todo texto fica entre aspas duplas; dentro dele, use aspas simples.
+//   - Cada linha termina com vírgula, e nenhum texto pode quebrar de linha.
+//   - O nome da imagem precisa ser exatamente igual ao do arquivo.
+//   - Nas páginas Jogos e Livros, a ordem é a deste arquivo.
+//     No carrossel da home, a ordem é sorteada a cada visita.
+// =====================================================================
+
+// Segundos até o carrossel girar sozinho (0 = só gira com as setas)
+const SEGUNDOS_POR_GIRO = 5;
+
+const PRODUTOS = [
+
+  // ---------- JOGOS E PRODUTOS ----------
+  {
+    ativo: true,
+    tipos: ["jogo", "livro"],
+    carrossel: true,
+    emBreve: false,
+    etiqueta: "",
+    nome: "Aventuras para Pets",
+    descricao: "Livro físico, cartas e dado para transformar a sala em reino e o seu pet em lenda.",
+    preco: "R$ 110,00",
+    imagem: "img/aventuras-para-pets.jpg",
+    botao: "Comprar o kit",
+    link: "https://gatundos.lojavirtualnuvem.com.br/produtos/gatundos-aventuras-para-pets-livro-fisico-e-cartas/",
+  },
+  {
+    ativo: true,
+    tipos: ["jogo"],
+    carrossel: true,
+    emBreve: false,
+    etiqueta: "",
+    nome: "Patadas Instintivas BIG",
+    descricao: "Card game de 120 cartas para 2 a 12 jogadores.",
+    preco: "R$ 189,90",
+    imagem: "img/patadas-instintivas.jpg",
+    botao: "Comprar o card game",
+    link: "https://gatundos.lojavirtualnuvem.com.br/produtos/patadas-instintivas-big-1ew2e/",
+  },
+  {
+    ativo: true,
+    tipos: ["jogo"],
+    carrossel: true,
+    emBreve: false,
+    etiqueta: "",
+    nome: "Batalha de Gatundos Digital",
+    descricao: "Partidas multiplayer online para o bando jogar junto, mesmo à distância.",
+    preco: "Por assinatura",
+    imagem: "img/batalha-digital.jpg",
+    botao: "Assinar",
+    link: "http://batalhagatundos.com.br/",
+  },
+  {
+    ativo: true,
+    tipos: ["jogo"],
+    carrossel: true,
+    emBreve: true,
+    etiqueta: "",
+    nome: "Batalha de Gatundos",
+    descricao: "Partidas de tabuleiro para o bando jogar junto, Crie sua lenda, lidere seu clã e descubra se suas patas aguentam o peso da coroa.",
+    preco: "",
+    imagem: "img/Gatundo - Batalha de Gatundo.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: true,
+    tipos: ["jogo"],
+    carrossel: true,
+    emBreve: false,
+    etiqueta: "",
+    nome: "Aventuras para Pets: e-book",
+    descricao: "A versão digital do livro, para começar a brincar hoje mesmo.",
+    preco: "R$ 50,00",
+    imagem: "img/aventuras-ebook.jpg",
+    botao: "Comprar o e-book",
+    link: "https://gatundos.lojavirtualnuvem.com.br/produtos/jogo-digital-de-rpg-para-brincar-com-gatos-e-cachorros-aventuras-rapidas-sem-telas-ideais-para-criancas-adultos-e-familias-download-imediato/",
+  },
+  {
+    ativo: true,
+    tipos: ["produto"],
+    carrossel: true,
+    emBreve: false,
+    etiqueta: "",
+    nome: "Pelúcia Filipinho",
+    descricao: "O guerreiro mais fofo de Gatundo, pronto para defender a sua estante.",
+    preco: "R$ 59,90",
+    imagem: "img/pelucia-filipinho.jpg",
+    botao: "Comprar a pelúcia",
+    link: "https://gatundos.lojavirtualnuvem.com.br/produtos/gatocavaleiro/",
+  },
+  {
+    ativo: true,
+    tipos: ["produto"],
+    carrossel: true,
+    emBreve: false,
+    etiqueta: "",
+    nome: "Camiseta Gatundo",
+    descricao: "Para mostrar de que lado você luta, na mesa e fora dela.",
+    preco: "R$ 65,00",
+    imagem: "img/camiseta-gatundo.jpg",
+    botao: "Comprar a camiseta",
+    link: "https://gatundos.lojavirtualnuvem.com.br/produtos/camiseta-gatundo/",
+  },
+  {
+    ativo: true,
+    tipos: ["jogo"],
+    carrossel: true,
+    emBreve: true,
+    etiqueta: "",
+    nome: "Patadas Estratégicas",
+    descricao: "Um novo jogo do universo Gatundo está afiando as garras.",
+    preco: "",
+    imagem: "img/Gatundo patadas estrategicas.jpeg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: true,
+    tipos: ["jogo"],
+    carrossel: true,
+    emBreve: true,
+    etiqueta: "",
+    nome: "Garras e Glória",
+    descricao: "Novos desafios, ordens de combate e tramas épicas para expandir a sua jornada.",
+    preco: "",
+    imagem: "img/Gatundo Garras e Gloriav2.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: true,
+    tipos: ["jogo"],
+    carrossel: true,
+    emBreve: true,
+    etiqueta: "",
+    nome: "Gatundo RPG: Reino de Garras",
+    descricao: "Sistema próprio de RPG brasileiro, com regras acessíveis e suporte para narradores.",
+    preco: "",
+    imagem: "img/Gatundo Reino de Garras.jpg",
+    botao: "",
+    link: "",
+  },
+
+  // ---------- LIVROS E CONTOS ----------
+  {
+    ativo: true,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Livro 1",
+    nome: "O Chamado do Tear",
+    descricao: "A saga começa: gatos descobrem magia nas páginas esquecidas, e a primeira profecia é revelada.",
+    preco: "",
+    imagem: "img/livros/o-chamado-do-tear.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: false,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Livro 2",
+    nome: "A Era do Véu Fino",
+    descricao: "A transformação de Gatundo. Guerras territoriais e alianças improváveis.",
+    preco: "",
+    imagem: "img/livros/a-era-do-veu-fino.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: false,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Livro 3",
+    nome: "As Guerras Tecidas",
+    descricao: "O destino do mundo nas patas de heróis improváveis.",
+    preco: "",
+    imagem: "img/livros/as-guerras-tecidas.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: true,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Reino de Garras",
+    nome: "Reino de Garras",
+    descricao: "Experiencie a fura da natureza no nosso Sistema de RPG Brasileiro! Gatundo:reino de Garras é vivo, ele reage a cada passo, cada fôlego e cada ataque.",
+    preco: "",
+    imagem: "img/livros/Livro Reino de garras.jpeg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: false,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Conto 1",
+    nome: "As Aventuras de Schina, o Velho",
+    descricao: "Um dos primeiros líderes caninos de Gatundo impõe, com ferocidade, as regras do clã Patas Negras.",
+    preco: "",
+    imagem: "img/livros/schina-o-velho.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: false,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Conto 2",
+    nome: "As Crônicas do Último Sol",
+    descricao: "O tanque imortal que segura muralhas sozinho contra hordas demoníacas.",
+    preco: "",
+    imagem: "img/livros/cronicas-do-ultimo-sol.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: false,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Conto 3",
+    nome: "As Aventuras de Flokk",
+    descricao: "Como salvar a Montanha Branca?",
+    preco: "",
+    imagem: "img/livros/aventuras-de-flokk.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: false,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Guia",
+    nome: "Fundamentos da Brutalidade",
+    descricao: "As lições de combate do Mestre Bigódinho.",
+    preco: "",
+    imagem: "img/livros/fundamentos-da-brutalidade.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: false,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Guia",
+    nome: "Cartografia de Gatundo",
+    descricao: "Mapas detalhados para aumentar a imersão do RPG e descobrir os lugares citados nos livros.",
+    preco: "",
+    imagem: "img/livros/cartografia-de-gatundo.jpg",
+    botao: "",
+    link: "",
+  },
+  {
+    ativo: true,
+    tipos: ["livro"],
+    carrossel: false,
+    emBreve: true,
+    etiqueta: "Guia",
+    nome: "Meowlex - o Còdice de gatundo",
+    descricao: "A filosofia do equilíbrio e as formas de governo de Gatundo.",
+    preco: "",
+    imagem: "img/livros/meowlex.jpg",
+    botao: "",
+    link: "",
+  },
+];

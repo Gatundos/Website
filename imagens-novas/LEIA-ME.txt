@@ -1,0 +1,18 @@
+IMAGENS NOVAS DO SITE
+
+1. Salve aqui as imagens originais, na maior qualidade que tiver.
+2. Dê a cada arquivo um nome que diga onde ela entra. Exemplos:
+     topo.png
+     patadas-big.png
+     cla-miaulus.png
+     evento-campinas.png
+3. Avise o Claude no chat. Ele corta, comprime, renomeia e coloca cada uma no lugar.
+
+Formato ideal
+  Logos dos clãs ........ PNG quadrado, fundo transparente, 400 x 400 ou mais
+  Produtos .............. quadrada, 800 x 800 ou mais
+  Topo da home .......... em pé, 1000 x 1450 ou mais
+  Faixa dos guerreiros .. deitada, 2400 x 1150 ou mais
+  Parceiros e eventos ... quadrada, 800 x 800 ou mais
+
+Esta pasta é só de trabalho: não precisa ir para o site publicado.

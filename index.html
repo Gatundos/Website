@@ -1,557 +1,236 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gatundo - Universo Mágico de Fantasia</title>
-    <style>
-        /* Variáveis de Cor Otimizadas */
-        :root {
-            --accent-gold: #ffd700;
-            --accent-orange: #ff6b35;
-            --accent-red1: #ff4500;
-            --accent-red2: #dc143c;
-            --bg-dark: #0a0a0a;
-            --bg-card: rgba(255, 255, 255, 0.05);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Arial Black', Arial, sans-serif; 
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a0d1a 50%, #2d0d2d 100%); 
-            color: #fff; 
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
-        
-        /* Header */
-        header { 
-            background: rgba(0,0,0,0.95); 
-            padding: 1rem 0; 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-            backdrop-filter: blur(20px);
-        }
-        nav { display: flex; justify-content: space-between; align-items: center; }
-        .logo { 
-            font-size: 2.5rem; 
-            font-weight: 900; 
-            background: linear-gradient(45deg, var(--accent-gold), var(--accent-orange)); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-            text-shadow: 0 0 30px rgba(255,215,0,0.5);
-        }
-        .menu { display: flex; gap: 2rem; list-style: none; }
-        .menu a { 
-            color: #fff; 
-            text-decoration: none; 
-            font-weight: bold; 
-            padding: 0.5rem 1rem; 
-            border-radius: 25px; 
-            transition: all 0.3s; 
-        }
-        .menu a:hover { background: var(--accent-gold); color: #000; transform: scale(1.05); }
-        
-        /* Intro Centralizada */
-        .intro { 
-            text-align: center; 
-            padding: 4rem 2rem 2rem; 
-            position: relative;
-        }
-        .welcome-text { 
-            font-size: 2.5rem; 
-            margin-bottom: 1rem; 
-            background: linear-gradient(45deg, #fff, var(--accent-gold)); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(255,255,255,0.3);
-        }
-        .subtext { font-size: 1.3rem; opacity: 0.9; margin-bottom: 2rem; }
-        
-        /* Hero História */
-        .historia-hero { 
-            text-align: center; 
-            padding: 2rem; 
-            position: relative;
-        }
-        .historia-title { 
-            font-size: 3rem; 
-            margin-bottom: 1.5rem; 
-            background: linear-gradient(45deg, var(--accent-gold), var(--accent-orange), var(--accent-red1)); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent;
-            animation: pulseGlow 2.5s ease-in-out infinite alternate;
-        }
-        @keyframes pulseGlow {
-            from { filter: drop-shadow(0 0 20px rgba(242,170,82,0.6)) brightness(1); }
-            to { filter: drop-shadow(0 0 40px rgba(242,127,61,1)) brightness(1.1); }
-        }
-        .historia-image { 
-            max-width: 100%; 
-            height: auto; 
-            max-height: 450px;
-            object-fit: cover; 
-            border-radius: 25px; 
-            box-shadow: 0 30px 60px rgba(242,62,46,0.4); 
-            margin: 1.5rem 0;
-            border: 4px solid var(--accent-red2);
-            transition: transform 0.5s;
-        }
-        .historia-image:hover { transform: scale(1.02); }
-
-        /* Banner Vermelho */
-        .banner-red { 
-            background: linear-gradient(135deg, #8b0000, var(--accent-red2), var(--accent-red1)); 
-            padding: 2rem; 
-            margin: 2rem 0; 
-            border-radius: 20px; 
-            text-align: center; 
-            box-shadow: 0 20px 40px rgba(139,0,0,0.6);
-            animation: pulse 3s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.01); }
-        }
-        .banner-title { font-size: 2rem; margin-bottom: 1rem; font-weight: 900; }
-        .banner-text { font-size: 1.1rem; line-height: 1.6; white-space: pre-line; }
-        
-        /* Vídeo Explicativo */
-        .video-section { 
-            display: flex; 
-            justify-content: center; 
-            margin: 3rem 0; 
-            padding: 2rem; 
-            background: rgba(0,0,0,0.5); 
-            border-radius: 25px; 
-            backdrop-filter: blur(15px);
-        }
-        .video-container { 
-            position: relative; 
-            width: 100%; 
-            max-width: 900px; 
-            aspect-ratio: 16/9; 
-            border-radius: 20px; 
-            overflow: hidden; 
-            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
-        }
-        .video-container iframe { 
-            width: 100%; 
-            height: 100%; 
-            border: none; 
-        }
-        
-        /* Cards Interativos */
-        .cards-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-            gap: 2rem; 
-            padding: 2rem 0 4rem; 
-        }
-        .card { 
-            background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(0,0,0,0.6)); 
-            border: 2px solid rgba(255,215,0,0.3); 
-            border-radius: 20px; 
-            padding: 2rem; 
-            text-align: center; 
-            cursor: pointer; 
-            transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); 
-            backdrop-filter: blur(15px); 
-            position: relative; 
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .card::before { 
-            content: ''; 
-            position: absolute; 
-            top: 0; 
-            left: -100%; 
-            width: 100%; 
-            height: 100%; 
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); 
-            transition: 0.6s; 
-        }
-        .card:hover::before { left: 100%; }
-        .card:hover { 
-            transform: translateY(-10px) scale(1.02); 
-            border-color: var(--accent-gold); 
-            box-shadow: 0 20px 40px rgba(255,215,0,0.3); 
-        }
-        .card h3 { 
-            font-size: 1.6rem; 
-            margin-bottom: 1rem; 
-            background: linear-gradient(45deg, var(--accent-gold), #fff); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent;
-        }
-        .card p { opacity: 0.9; line-height: 1.5; font-size: 0.95rem; }
-        
-        /* Botões Call To Action */
-        .cta-button {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 0.6rem 1.5rem;
-            background: var(--accent-gold);
-            color: #000;
-            font-weight: bold;
-            border-radius: 20px;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-        .cta-button:hover { background: #fff; transform: scale(1.05); }
-
-        /* Modal Overlay */
-        .modal-overlay { 
-            display: none; 
-            position: fixed; 
-            inset: 0; 
-            background: rgba(0,0,0,0.9); 
-            z-index: 1000; 
-            backdrop-filter: blur(10px); 
-            align-items: center; 
-            justify-content: center; 
-            animation: fadeIn 0.3s forwards; 
-        }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .modal { 
-            background: linear-gradient(145deg, #1a0a1a, #2d1a2d); 
-            border: 2px solid var(--accent-gold); 
-            border-radius: 25px; 
-            width: 90%;
-            max-width: 650px; 
-            max-height: 85vh; 
-            padding: 2.5rem; 
-            overflow-y: auto; 
-            position: relative; 
-            box-shadow: 0 30px 80px rgba(0,0,0,0.9);
-            animation: modalSlide 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
-        }
-        @keyframes modalSlide {
-            from { transform: scale(0.8) translateY(30px); opacity: 0; }
-            to { transform: scale(1) translateY(0); opacity: 1; }
-        }
-        .modal h2 { color: var(--accent-gold); margin-bottom: 1.5rem; font-size: 2rem; text-align: center; }
-        .modal-content { line-height: 1.7; font-size: 1rem; }
-        .modal-content ul { margin: 1rem 0; padding-left: 1.2rem; }
-        .modal-content li { margin-bottom: 0.5rem; }
-        .close-modal { 
-            position: absolute; 
-            top: 1rem; 
-            right: 1.5rem; 
-            background: none; 
-            border: none; 
-            font-size: 2.2rem; 
-            color: var(--accent-gold); 
-            cursor: pointer; 
-            width: 40px; 
-            height: 40px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            border-radius: 50%; 
-            transition: 0.3s;
-        }
-        .close-modal:hover { background: rgba(255,215,0,0.2); transform: rotate(90deg); }
-        
-        /* Responsivo */
-        @media (max-width: 768px) {
-            nav { flex-direction: column; gap: 1rem; }
-            .logo { font-size: 2rem; }
-            .menu { flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
-            .welcome-text { font-size: 1.8rem; }
-            .historia-title { font-size: 2.2rem; }
-            .cards-grid { grid-template-columns: 1fr; }
-            .modal { padding: 1.5rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estúdio Gatundo | Jogos, livros e RPG de fantasia</title>
+  <meta name="description" content="Conheça os 16 clãs de Gatundo, um universo brasileiro de fantasia em livros, jogos e RPG para quem ama gatos, cães e boas histórias.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <header>
-        <nav class="container">
-            <div class="logo">Gatundo</div>
-            <ul class="menu">
-                <li><a href="../index.html">🏠 Home</a></li>
-                <li><a href="/Pages/Lore.html">📚 Lore/Livros</a></li>
-                <li><a href="/Pages/Jogos.html">🎲 Jogos</a></li>
-                <li><a href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">🛒 Loja</a></li>
-                <li><a href="/Pages/Events.html">📅 Eventos</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main class="container">
-        <!-- Hero Section -->
-        <section class="intro">
-            <img src="/images/main-banner1.jpg" alt="Cronologia Gatundo" class="historia-image">
-            <h1 class="welcome-text">Bem-vindo ao Mundo de Gatundo</h1>
-            <p class="subtext">Explore a lore, os jogos, personagens e clãs em um universo épico.</p>
-        </section>
-
-        <!-- Banner Promocional -->
-        <section class="banner-red">
-            <h2 class="banner-title">🐱 Gatundo é um mundo onde tudo tem alma:</h2>
-            <p class="banner-text">📖 Uma página esquecida pode mudar o destino de uma civilização.
-🔮 Um sonho sonhado por um gato pode se tornar um artefato real.
-💫 E até a menor criatura pode virar o fio que desfaz ou salva o mundo.</p>
-        </section>
-
-        <!-- Vídeo Explicativo -->
-        <section class="video-section">
-            <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/gVow906gJl4?si=862Rvu1-DBM01doD" title="O que é Gatundo?" allowfullscreen></iframe>
-            </div>
-        </section>
-
-        <!-- Cards Interativos Grid -->
-        <section class="cards-grid">
-            <div class="card" data-modal="lore">
-                <h3>📜 Seção Lore</h3>
-                <p>Descubra a história ancestral, linhagens felinas e segredos do mundo Gatundo.</p>
-            </div>
-            
-            <div class="card" data-modal="jogos">
-                <h3>🎲 Jogos</h3>
-                <p>RPG de mesa, board game digital e card battles.</p>
-            </div>
-
-            <div class="card" data-modal="clans">
-                <h3>🐱 Qual Clã Você Apoia?</h3>
-                <p>Miaulus, Patas Negras? Faça o quiz e descubra seu destino.</p>
-            </div>
-
-            <div class="card" data-modal="join">
-                <h3>👥 Junte-se ao Bando</h3>
-                <p><a href="https://discord.gg/Js5zCQeX8" class="cta-button">Entre na comunidade Discord</a></p>
-                <p><a href="https://chat.whatsapp.com/EaDA6QWVJ1yLaoNhQoemIz" class="cta-button">Entre na comunidade WhatsApp</a></p>
-            </div>
-
-            <div class="card" data-modal="solo">
-                <h3>🎯 Aventura Solo Grátis</h3>
-                <p>Jogue agora! Aventura interativa sem cadastro. 15min de pura emoção.</p>
-            </div>
-
-            <div class="card" data-modal="story">
-                <h3>✍️ Compartilhe Sua História</h3>
-                <p>Seu fanfic, arte ou teoria pode virar lore oficial. Poste agora!</p>
-            </div>
-
-            <div class="card" data-modal="support">
-                <h3>💰 Apoie a Revolução</h3>
-                <p>Catarse, Nuvemshop e merch exclusivo. Seu apoio constrói o futuro!</p>
-            </div>
-
-            <div class="card" data-modal="tabuleiro">
-                <h3>🎮 Board Game Digital</h3>
-                <p>Versão interativa do jogo de tabuleiro. Monte seu clã e batalhe online!</p>
-                <img src="/images/Portal Jogo.png" alt="Batalha de Gatundo portal" style="max-width: 100%; border-radius: 10px; margin-top: 1rem;">
-            </div>
-
-            <div class="card" data-modal="9vida">
-                <h3>🐾 A 9ª Vida</h3>
-                <p>Novidades felinas, atualizações do projeto e conteúdos exclusivos.</p>
-            </div>
-        </section>
-    </main>
-
-    <!-- Modais de Conteúdo -->
-    <div id="modal-lore" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('lore')">&times;</button>
-            <h2>📜 Seção Lore</h2>
-            <div class="modal-content">
-                <p><strong>Gatundo:</strong> Mundo onde páginas ganham vida, sonhos felinos forjam artefatos e insetos cantores mudam destinos.</p>
-                <ul>
-                    <li>🌙 <strong>Era das Sombras:</strong> Gatos descobriram magia nas páginas esquecidas.</li>
-                    <li>⚔️ <strong>Clãs Rivais:</strong> Miaulus (ágeis), Patas Negras (resistentes), Caramelos (místicos).</li>
-                    <li>📖 <strong>Livro Sagrado:</strong> Artefato que narra o passado, presente e futuro de um mundo mágico.</li>
-                </ul>
-                <img src="/images/post-img1.jpg" alt="Gatundo Lore" class="historia-image">
-                <br>
-                <a href="/Pages/Lore.html" class="cta-button">Explorar Lore Completa →</a>
-            </div>
-        </div>
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="#conteudo"><img src="img/logo.png" alt="" width="48" height="45"><span>Estúdio Gatundo</span></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <a class="inicio" href="index.html" aria-current="page" title="Início"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span class="so-celular">Início</span><span class="so-leitor">Início</span></a>
+        <a href="meowlex.html">Guia do universo</a>
+        <a href="#jogos">Jogos</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#parceiros">Parceiros</a>
+        <a href="#comunidade">Comunidade</a>
+        <a class="botao ouro" href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Ir para a loja</a>
+      </nav>
     </div>
+  </header>
 
-    <div id="modal-jogos" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('jogos')">&times;</button>
-            <h2>🎲 Jogos Gatundo</h2>
-            <div class="modal-content">
-                <p>O ecossistema de jogos abrange múltiplos formatos:</p>
-                <ul>
-                    <li>🃏 <strong>Card Game:</strong> 50+ cartas únicas com batalhas táticas entre clãs.</li>
-                    <li>🎲 <strong>RPG de Mesa:</strong> Sistema PbtA adaptado com sessões dinâmicas.</li>
-                    <li>📱 <strong>Digital:</strong> Versões solo e multiplayer em fase beta.</li>
-                </ul>
-                <img src="/images/Cat-Board.png" alt="Jogos Gatundo" class="historia-image">
-                <br>
-                <a href="/Pages/Jogos.html" class="cta-button">Ver Jogos →</a>
-            </div>
+  <main id="conteudo">
+    <!-- TOPO -->
+    <section class="escuro hero">
+      <div class="container hero-grade">
+        <div>
+          <h1>Um mundo onde tudo tem alma</h1>
+          <p class="chamada">Gatundo é um universo brasileiro de fantasia onde tudo tem alma. Histórias épicas e heróis de quatro patas para você viver em livros, jogos e RPG.</p>
+          <p class="chamada">Em Gatundo são 16 clãs e todo clã tem uma lenda. Qual é a sua?</p>
+          <div class="botoes">
+            <a class="botao ouro" href="meowlex.html">Conheça o guia virtual do universo</a>
+            <a class="botao contorno" href="#jogos">Ver jogos e livros</a>
+          </div>
         </div>
-    </div>
+        <img class="hero-img" src="img/topo.jpg" alt="Gato mago de chapéu e capa vermelha lendo um livro mágico" width="395" height="572">
+      </div>
+    </section>
 
-    <div id="modal-clans" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('clans')">&times;</button>
-            <h2>🐱 Clãs de Gatundo</h2>
-            <div class="modal-content">
-                <p>Os grandes reinos e facções que disputam o controle da magia:</p>
-                <ul>
-                    <li>🐈‍⬛ <strong>Miaulus:</strong> Felinos incansáveis e mestres do sigilo.</li>
-                    <li>🐾 <strong>Patas Negras:</strong> Guerrilheiros brutais e territorialistas.</li>
-                    <li>🐶 <strong>Caramelos:</strong> Diplomatas natos e guardiões leais.</li>
-                </ul>
-                <img src="/images/Clãs de Gatundo.png" alt="Clãs de Gatundo" class="historia-image">
-                <br>
-                <a href="/Pages/Lore.html" class="cta-button">Descobrir Seu Clã →</a>
-            </div>
+    <!-- POR ONDE COMEÇAR -->
+    <section class="claro">
+      <div class="container">
+        <h2>Por onde você quer começar?</h2>
+        <div class="grade comecar">
+          <article class="cartao">
+            <h3>Jogue com seu pet</h3>
+            <p>São 30 aventuras de 10 a 20 minutos, sem fichas complicadas e com um só dado. Seu gato ou cachorro é o protagonista. Ele sempre soube disso.</p>
+            <a class="botao vinho" href="https://gatundos.lojavirtualnuvem.com.br/produtos/gatundos-aventuras-para-pets-livro-fisico-e-cartas/" target="_blank" rel="noopener">Ver o kit de aventuras</a>
+          </article>
+          <article class="cartao">
+            <h3>Leve para a sua mesa</h3>
+            <p>Mestre, sua próxima sessão já tem gancho. Use gatilhos e micro-histórias prontas para criar campanhas, solo ou em grupo.</p>
+            <a class="botao vinho" href="meowlex.html">Acesse o Guia Explorável</a>
+          </article>
+          <article class="cartao">
+            <h3>Desafie os amigos</h3>
+            <p>Reúna de 2 a 12 jogadores, embaralhe as cartas e descubra quem tem a patada mais rápida da mesa.</p>
+            <a class="botao vinho" href="#jogos">Conhecer os jogos</a>
+          </article>
+          <!-- Jogo online: o site batalhagatundos.com.br não permite ser aberto dentro de outra página, então os botões abrem em nova aba -->
+          <article class="cartao">
+            <h3>Crie seu Gatundo</h3>
+            <p>Crie seu primeiro guerreiro, equilibre força bruta com fofura letal e dispute a glória nas arenas do reino. Depois compartilhe nas redes sociais a sua ficha de personagem!</p>
+            <a class="botao vinho" href="https://batalhagatundos.com.br/create-gatundo" target="_blank" rel="noopener">Criar meu Gatundo</a>
+          </article>
+          <article class="cartao" hidden>
+            <h3>Venha jogar Batalha de Gatundos online!</h3>
+            <p>Forje seu Gatundo. Reúna seu Clã. Reivindique o Trono.</p>
+            <a class="botao vinho" href="https://batalhagatundos.com.br/" target="_blank" rel="noopener">Jogar agora</a>
+          </article>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div id="modal-join" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('join')">&times;</button>
-            <h2>👥 Faça Parte da Comunidade</h2>
-            <div class="modal-content">
-                <p>Conecte-se com outros jogadores e mestres do universo Gatundo:</p>
-                <ul>
-                    <li>🧑‍💻 <strong>Servidor no Discord:</strong> Campanhas online, bate-papo e artes.</li>
-                    <li>🎮 <strong>Encontros Presenciais:</strong> Torneios e testes de protótipos.</li>
-                    <li>📲 <strong>Grupo WhatsApp:</strong> Promoções exclusivas e avisos de lançamentos.</li>
-                </ul>
-                <img src="/images/Discord.jpg" alt="Comunidade Gatundo" class="historia-image">
-            </div>
+    <!-- O UNIVERSO DE GATUNDO -->
+    <section class="escuro" id="universo">
+      <div class="container universo">
+        <img src="img/universo.jpg" alt="Pequeno gato guerreiro de elmo, espada e escudo" width="600" height="1097" loading="lazy">
+        <div>
+          <h2>O Universo de Gatundo</h2>
+          <p class="intro">Uma página esquecida pode mudar o destino de uma civilização. Um sonho sonhado por um gato pode se tornar um artefato real. E até a menor criatura pode virar o fio que desfaz ou salva o mundo.</p>
+          <div class="botoes">
+            <a class="botao ouro" href="clas.html">Conheça os clãs de Gatundo</a>
+            <a class="botao contorno" href="meowlex.html">Conheça o universo: acesse a enciclopédia</a>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div id="modal-solo" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('solo')">&times;</button>
-            <h2>🎯 Aventura Solo Grátis</h2>
-            <div class="modal-content">
-                <p>Experimente uma aventura interativa em formato de livro-jogo sem precisar baixar nada.</p>
-                <ul>
-                    <li>📚 Tome decisões rápidas e descubra segredos felinos em 15 minutos.</li>
-                </ul>
-                <img src="/images/image.png" alt="Aventura Solo" class="historia-image">
-                <br>
-                <a href="#" class="cta-button">Iniciar Aventura →</a>
-            </div>
+    <!-- JOGOS E LIVROS: os produtos ficam no arquivo produtos.js -->
+    <section class="claro" id="jogos">
+      <div class="container">
+        <div class="carrossel-topo">
+          <h2>Escolha sua próxima aventura</h2>
+          <div class="controles" id="controles" hidden>
+            <button type="button" id="pausar">Pausar</button>
+            <button type="button" id="anterior" aria-label="Produto anterior">&#8592;</button>
+            <button type="button" id="proximo" aria-label="Próximo produto">&#8594;</button>
+          </div>
         </div>
-    </div>
+        <ul class="trilho" id="produtos" aria-label="Produtos">
+          <li>Veja todos os jogos e livros na <a href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">loja do Estúdio Gatundo</a>.</li>
+        </ul>
+      </div>
+    </section>
 
-    <div id="modal-story" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('story')">&times;</button>
-            <h2>✍️ Conte Sua História</h2>
-            <div class="modal-content">
-                <p>Gostaria de ter seu pet eternizado no mundo de Gatundo? Envie sua arte, fanfic ou conceito!</p>
-                <img src="/images/Encontro.png" alt="Envie sua história" class="historia-image">
-                <br>
-                <a href="#" class="cta-button">Enviar Conteúdo →</a>
-            </div>
+    <!-- LOJA -->
+    <section class="vinho-fundo">
+      <div class="container loja">
+        <div>
+          <h2>Vista as cores do seu clã</h2>
+          <p class="intro">Leve Gatundo para a rua, para a mochila e para a estante.</p>
+          <ul class="precos">
+            <li><span>Camiseta</span><span>R$ 65,00</span></li>
+            <li><span>Pelúcia Filipinho</span><span>R$ 59,90</span></li>
+            <li><span>Ecobag</span><span>R$ 30,00</span></li>
+            <li><span>Pins</span><span>R$ 25,00</span></li>
+          </ul>
+          <a class="botao ouro" href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Ver a loja completa</a>
         </div>
-    </div>
+        <img src="img/camiseta-gatundo.jpg" alt="Camiseta azul com o gato mago de Gatundo" width="900" height="813" loading="lazy">
+      </div>
+    </section>
 
-    <div id="modal-support" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('support')">&times;</button>
-            <h2>💰 Apoie o Projeto no Catarse</h2>
-            <div class="modal-content">
-                <p>Seu apoio fortalece o desenvolvimento dos jogos e destina parte dos recursos ao cuidado de ONGs de resgate animal.</p>
-                <img src="/images/Catarse.png" alt="Apoie no Catarse" class="historia-image">
-                <br>
-                <a href="#" class="cta-button" target="_blank">Apoiar Projeto →</a>
-            </div>
+    <!-- EVENTOS -->
+    <section class="escuro" id="eventos">
+      <div class="container">
+        <h2>Próximos encontros do bando</h2>
+        <div class="grade tres">
+          <article class="evento"><p class="data pendente">[Data e local]</p><h3>Batalhas presenciais</h3><p>Encontro de clãs, batalhas e RPG ao vivo.</p></article>
+          <article class="evento"><p class="data pendente">[Data e local]</p><h3>Torneio Patadas Instintivas</h3><p>Premiações e teste da expansão em primeira mão.</p></article>
+          <article class="evento"><p class="data pendente">[Data e local]</p><h3>Campanhas online</h3><p>Participe de onde estiver e concorra a prêmios oficiais.</p></article>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div id="modal-tabuleiro" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('tabuleiro')">&times;</button>
-            <h2>🎮 Plataforma Batalha de Gatundos</h2>
-            <div class="modal-content">
-                <p>Acesse nossa plataforma interativa para jogar com amigos online!</p>
-                <ul>
-                    <li>⚔️ Modo Batalha PvP e Campanhas Solo.</li>
-                    <li>🏆 Ranking global e partidas rápidas.</li>
-                </ul>
-                <img src="/images/Catplay.png" alt="Plataforma Digital" class="historia-image">
-                <br>
-                <a href="http://batalhagatundos.com.br/" class="cta-button" target="_blank">Acessar Batalha de Gatundos →</a>
-            </div>
+    <!-- PARCEIROS -->
+    <section class="claro" id="parceiros">
+      <div class="container">
+        <h2>Sua marca neste universo</h2>
+        <p class="intro">Trabalhamos com lojistas, organizadores de eventos, criadores de conteúdo e marcas que falam a língua geek.</p>
+        <div class="botoes ir-form">
+          <a class="botao vinho" href="#form-parceria">Propor uma parceria</a>
+          <a class="botao contorno-vinho" href="midia-kit.html">Ver o mídia kit</a>
         </div>
-    </div>
-
-    <div id="modal-9vida" class="modal-overlay">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('9vida')">&times;</button>
-            <h2>🐾 A 9ª Vida</h2>
-            <div class="modal-content">
-                <p>Fique por dentro do nosso blog com novidades, contos extras e os bastidores de criação do projeto.</p>
-            </div>
+        <div class="grade tres">
+          <article class="cartao produto">
+            <img src="img/parceiros.jpg" alt="Jogos Gatundo expostos em uma loja parceira" width="800" height="800" loading="lazy">
+            <div><h3>Lojistas</h3><ul><li>Distribuição e revenda de jogos e livros</li><li>Colabs e licenciamento</li><li>Apoio a criadores, streamers e mesas oficiais</li></ul></div>
+          </article>
+          <article class="cartao produto">
+            <img src="img/eventos.jpg" alt="Livro aberto com o emblema Gatundo Eventos" width="800" height="800" loading="lazy">
+            <div><h3>Eventos</h3><ul><li>Mesas demonstrativas de RPG</li><li>Torneios e demonstrações de jogos</li><li>Palestras, autógrafos e lançamentos</li></ul></div>
+          </article>
+          <article class="cartao produto">
+            <img src="img/produtos.jpg" alt="Caixa de jogo, cartas, dados e livro de Gatundo" width="800" height="800" loading="lazy">
+            <div><h3>Produtos</h3><ul><li>Acessórios temáticos e itens de mesa</li><li>Prints, pins e colecionáveis</li><li>Kits para campanhas e lançamentos</li></ul></div>
+          </article>
         </div>
+        <form class="formulario" id="form-parceria" action="https://formsubmit.co/gatundos@gmail.com" method="POST">
+          <h3>Propor uma parceria</h3>
+          <p>Conte quem você é e o que tem em mente. A gente responde por e-mail.</p>
+          <input type="hidden" name="_subject" value="Nova proposta de parceria pelo site">
+          <input type="hidden" name="_template" value="table">
+          <input class="isca" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="campos">
+            <div><label for="p-nome">Seu nome</label><input id="p-nome" name="nome" autocomplete="name" required maxlength="120"></div>
+            <div><label for="p-email">E-mail</label><input id="p-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+            <div><label for="p-empresa">Empresa ou projeto (opcional)</label><input id="p-empresa" name="empresa" autocomplete="organization" maxlength="160"></div>
+            <div><label for="p-telefone">Telefone ou WhatsApp (opcional)</label><input id="p-telefone" name="telefone" type="tel" autocomplete="tel" maxlength="30"></div>
+            <div><label for="p-cidade">Cidade e estado (opcional)</label><input id="p-cidade" name="cidade" maxlength="120"></div>
+            <div><label for="p-tipo">Tipo de parceria</label>
+              <select id="p-tipo" name="tipo" required>
+                <option value="">Escolha uma opção</option>
+                <option>Loja ou revenda</option>
+                <option>Evento</option>
+                <option>Criação de conteúdo</option>
+                <option>Licenciamento ou colab</option>
+                <option>Outro</option>
+              </select></div>
+            <div class="largo"><label for="p-mensagem">Sua ideia</label><textarea id="p-mensagem" name="mensagem" rows="5" required maxlength="3000"></textarea></div>
+          </div>
+          <button class="botao vinho" type="submit">Enviar proposta</button>
+          <p class="aviso" id="p-aviso" role="status"></p>
+          <p class="nota">Seus dados chegam ao Estúdio Gatundo por e-mail, enviados pelo serviço FormSubmit.</p>
+        </form>
+        <p class="ou-email">Ou escreva para <a href="mailto:gatundos@gmail.com">gatundos@gmail.com</a></p>
+      </div>
+    </section>
+
+    <!-- COMUNIDADE -->
+    <section class="escuro comunidade" id="comunidade">
+      <div class="container">
+        <h2>Junte-se ao bando</h2>
+        <p class="intro">Lançamentos, encontros de clãs e conversa boa com quem também rola dado com um gato em cima da ficha.</p>
+        <div class="botoes">
+          <a class="botao ouro" href="https://discord.gg/Js5zCQeX8" target="_blank" rel="noopener">Entrar no Discord</a>
+          <a class="botao contorno" href="https://chat.whatsapp.com/EaDA6QWVJ1yLaoNhQoemIz" target="_blank" rel="noopener">Entrar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav aria-label="Redes sociais">
+        <a href="https://instagram.com/Gatundos" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@gatundos" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61595617161183" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@Gatundos" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:gatundos@gmail.com">gatundos@gmail.com</a>
+      </nav>
+      <p>Campinas, <span class="pendente">[Razão social], CNPJ [número], [Endereço]</span></p>
+      <p>© 2026 Estúdio Gatundo. Todos os direitos reservados.</p>
     </div>
+  </footer>
 
-    <script>
-        // Abrir Modal de forma segura
-        document.querySelectorAll('.card').forEach(card => {
-            card.addEventListener('click', () => {
-                const modalId = card.dataset.modal;
-                const targetModal = document.getElementById(`modal-${modalId}`);
-                if (targetModal) {
-                    targetModal.style.display = 'flex';
-                    document.body.style.overflow = 'hidden';
-                }
-            });
-        });
-
-        // Fechar Modal
-        window.closeModal = function(modalId) {
-            const targetModal = document.getElementById(`modal-${modalId}`);
-            if (targetModal) {
-                targetModal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }
-        };
-
-        // Fechar clicando fora do modal (Overlay)
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
-                if (e.target.classList.contains('modal-overlay')) {
-                    closeModal(overlay.id.replace('modal-', ''));
-                }
-            });
-        });
-
-        // Fechar com a tecla ESC
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.modal-overlay').forEach(overlay => {
-                    overlay.style.display = 'none';
-                });
-                document.body.style.overflow = 'auto';
-            }
-        });
-
-        // Scroll suave para ancoras internas
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                if (href !== '#') {
-                    e.preventDefault();
-                    const target = document.querySelector(href);
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth' });
-                    }
-                }
-            });
-        });
-    </script>
+  <script src="produtos.js"></script>
+  <script src="catalogo.js"></script>
+  <script src="carrossel.js"></script>
+  <script src="parceria.js"></script>
+  <script>
+    const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
+    const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };
+    b.addEventListener('click', () => abrir(!m.classList.contains('aberto')));
+    m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
+  </script>
 </body>
 </html>
