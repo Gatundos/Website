@@ -502,3 +502,55 @@ footer p { margin-top: 8px; font-size: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   .mv-detalhe *, .mv-onda, .mv-rota, .mv-nau-corpo, .mv-rosa-giro { animation: none !important; }
 }
+
+/* ===== Página Mestres ===== */
+.rdg.mestres-topo { min-height: clamp(420px, 60vh, 600px); }
+.mestres-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; margin-top: 36px; }
+.mestre-cartao { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; height: 100%; padding: 14px 14px 18px; border: 1px solid #6d4a73; border-radius: 16px; background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .3)); color: var(--creme); font: inherit; text-align: center; cursor: pointer; backdrop-filter: blur(3px); transition: border-color .2s, transform .2s, box-shadow .2s; }
+.mestre-cartao:hover, .mestre-cartao:focus-visible { border-color: var(--ouro); transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0, 0, 0, .5), 0 0 0 1px rgba(240, 169, 81, .35), 0 0 22px rgba(240, 169, 81, .25); outline: none; }
+.mestre-foto { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; margin-bottom: 10px; overflow: hidden; border-radius: 10px; border: 2px solid rgba(240, 169, 81, .55); background: radial-gradient(circle at 50% 35%, #5a2a4f, #1c0d1f 75%); box-shadow: inset 0 0 22px rgba(0, 0, 0, .6); }
+.mestre-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.mestre-cartao:hover .mestre-foto img { transform: scale(1.05); }
+.mestre-iniciais { font: 700 clamp(2.4rem, 6vw, 3.4rem) Cinzel, Georgia, serif; color: var(--ouro); text-shadow: 0 0 16px rgba(240, 169, 81, .55), 0 2px 2px #000; }
+.mestre-nome { font: 700 1.15rem/1.25 Cinzel, Georgia, serif; color: var(--ouro); }
+.mestre-titulo { font-size: .95rem; color: #e8d6c4; }
+.mestre-exemplo { position: absolute; top: 22px; right: 22px; padding: 3px 10px; border-radius: 99px; background: var(--vinho); color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.mestres-vazio { margin-top: 30px; font-size: 1.1rem; color: #ffc57c; font-weight: 700; }
+.mestres-convite { margin-top: 56px; padding: clamp(22px, 4vw, 36px); border: 1px dashed rgba(240, 169, 81, .6); border-radius: 18px; background: rgba(0, 0, 0, .25); }
+.mestres-convite h3 { font: 700 1.5rem Cinzel, Georgia, serif; color: var(--ouro); }
+.mestres-convite p { margin-top: 8px; }
+.mestre-modal { margin: auto; width: min(880px, 100% - 24px); max-height: calc(100% - 32px); overflow: auto; padding: clamp(20px, 4vw, 36px); border: 2px solid var(--ouro); border-radius: 20px; color: var(--creme);
+  background: radial-gradient(ellipse at 20% 0%, rgba(143, 17, 39, .35), transparent 60%), linear-gradient(160deg, #2a1330, #140a16); box-shadow: 0 0 40px rgba(240, 169, 81, .25); }
+.mestre-modal::backdrop { background: rgba(10, 5, 8, .82); backdrop-filter: blur(3px); }
+.mestre-modal[open] { animation: mestre-surgir .35s ease-out; }
+@keyframes mestre-surgir { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.mestre-fechar { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .35); color: var(--creme); font-size: 1.9rem; line-height: 1; cursor: pointer; }
+.mestre-fechar:hover, .mestre-fechar:focus-visible { background: var(--vinho); }
+.mestre-conteudo { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(20px, 4vw, 36px); align-items: start; }
+.mestre-foto.grande { margin: 0; border-width: 3px; }
+.mestre-info h2 { margin-top: 12px; font: 700 clamp(1.7rem, 3.6vw, 2.4rem)/1.15 Cinzel, Georgia, serif; color: #f6efe8; animation: rdg-brilho 9s ease-in-out infinite alternate; }
+.mestre-fala { margin: 20px 0 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--ouro); font: italic 600 clamp(1.1rem, 2.2vw, 1.3rem)/1.45 Cinzel, Georgia, serif; color: #ffd9a3; }
+.mestre-info h3 { margin-top: 24px; font: 700 1rem Jakarta, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #e8c9a8; }
+.mestre-experiencia { margin-top: 6px; line-height: 1.6; }
+.mestre-info .botoes { margin-top: 26px; }
+.mestre-ig { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 700px) {
+  .mestre-conteudo { grid-template-columns: 1fr; }
+  .mestre-foto.grande { width: min(240px, 70%); margin: 0 auto; }
+  .mestre-info { text-align: center; }
+  .mestre-fala { text-align: left; }
+  .mestre-info .botoes { justify-content: center; }
+}
+@media (max-width: 420px) { .mestres-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .mestre-nome { font-size: 1rem; } .mestre-exemplo { top: 18px; right: 18px; font-size: .7rem; } }
+@media (prefers-reduced-motion: reduce) { .mestre-info h2, .mestre-modal[open] { animation: none; } }
+
+/* ===== Página Parceiros (usa a galeria dos Mestres) ===== */
+.parceiro-cartao .mestre-foto:has(img) { background: #fffaee; }
+.parceiro-selo { margin-top: 6px; padding: 3px 10px; border: 1px dashed rgba(240, 169, 81, .7); border-radius: 99px; color: var(--ouro); font-size: .8rem; font-weight: 700; }
+.parceiro-sobre { white-space: pre-line; font: 500 clamp(1rem, 2vw, 1.1rem)/1.55 Jakarta, Arial, sans-serif; color: #f3e3cf; }
+.parceiro-recompensas { display: grid; gap: 8px; margin-top: 8px; }
+.parceiro-recompensas li { padding: 10px 14px; border: 1px solid rgba(240, 169, 81, .45); border-radius: 10px; background: rgba(240, 169, 81, .08); text-align: left; }
+.parceiro-recompensas strong { color: var(--ouro); }
+.parceiro-regra { margin-top: 8px; font-size: .92rem; color: #e8c9a8; }
+.parceiro-recompensa { display: inline-flex; align-items: center; gap: 8px; }
+.mestre-modal .mestre-foto.grande:has(img) { background: #fffaee; }
