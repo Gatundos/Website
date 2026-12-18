@@ -128,7 +128,7 @@ const PRODUTOS = [
     nome: "Camiseta Gatundo",
     descricao: "Para mostrar de que lado você luta, na mesa e fora dela.",
     preco: "R$ 65,00",
-    imagem: "img/camiseta-gatundo.jpg",
+    imagem: "img/camiseta-gatundo.png",
     botao: "Comprar a camiseta",
     link: "https://gatundos.lojavirtualnuvem.com.br/produtos/camiseta-gatundo/",
   },
