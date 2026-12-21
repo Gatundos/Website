@@ -240,6 +240,17 @@ footer p { margin-top: 8px; font-size: 1rem; }
 /* ===== Página Lore: mapa interativo ===== */
 .mapa-ilustrado { display: block; text-decoration: none; }
 .mapa-ilustrado span { display: block; margin-top: 10px; font-size: 1rem; color: var(--ouro); text-decoration: underline; }
+.mapa-ilustrado { cursor: zoom-in; }
+.sem-rolagem { overflow: hidden; }
+.mapa-tela { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(15, 7, 18, .97); color: var(--creme); }
+.mapa-tela[open] { display: flex; flex-direction: column; }
+.mapa-tela::backdrop { background: rgba(15, 7, 18, .97); }
+.mapa-tela-barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(12px, 3vw, 28px); }
+.mapa-tela-dica { font-size: .95rem; opacity: .8; }
+.mapa-tela-area { flex: 1; min-height: 0; overflow: hidden; display: flex; padding: 0 clamp(8px, 2vw, 24px) clamp(8px, 2vw, 24px); }
+.mapa-tela-area img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; cursor: zoom-in; }
+.mapa-tela-area.zoom { overflow: auto; display: block; }
+.mapa-tela-area.zoom img { max-width: none; max-height: none; width: max(160%, 1600px); border-radius: 0; cursor: zoom-out; }
 .mapa-controles { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 24px; margin-top: 32px; }
 .alternar { display: inline-flex; border: 2px solid var(--vinho); border-radius: 99px; overflow: hidden; }
 .alternar button { min-height: 48px; padding: 0 22px; border: 0; background: none; color: var(--vinho); font: 700 1rem Jakarta, Arial, sans-serif; cursor: pointer; }
@@ -430,6 +441,16 @@ footer p { margin-top: 8px; font-size: 1rem; }
 .mv-viajante { fill: var(--ouro); stroke: #3a1c10; stroke-width: 2; opacity: 0; pointer-events: none; }
 .mv-viajante.visivel { opacity: 1; }
 .mv-rotulos text { font: 700 15px Cinzel, Georgia, serif; fill: #2a1508; text-anchor: middle; paint-order: stroke; stroke: rgba(255, 248, 230, .85); stroke-width: 3px; pointer-events: none; }
+.mv-portal { cursor: pointer; outline: none; }
+.mv-portal-bola { fill: #2f7de1; stroke: #e6f2ff; stroke-width: 1.6; filter: drop-shadow(0 0 4px rgba(60, 150, 255, .9)); }
+.mv-portal-brilho { fill: rgba(255, 255, 255, .75); }
+.mv-portal-onda { fill: rgba(60, 150, 255, .35); stroke: rgba(60, 150, 255, .8); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: mv-portal-pulso 2.4s ease-out infinite; }
+@keyframes mv-portal-pulso { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.mv-portal-nome { font: 700 11px Jakarta, Arial, sans-serif; fill: #12386e; paint-order: stroke; stroke: rgba(255, 250, 238, .95); stroke-width: 3px; }
+.mv-portal-texto { font: 600 8.5px Jakarta, Arial, sans-serif; fill: #1d4f94; paint-order: stroke; stroke: rgba(255, 250, 238, .95); stroke-width: 2.5px; }
+.mv-portal:hover .mv-portal-bola, .mv-portal:focus-visible .mv-portal-bola { fill: #4b98ff; }
+.mv-portal:focus-visible .mv-portal-onda { stroke: #fff; }
+@media (prefers-reduced-motion: reduce) { .mv-portal-onda { animation: none; opacity: .5; } }
 .mv-nau { cursor: pointer; outline: none; }
 .mv-nau-corpo { animation: mv-balanco 3.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
 @keyframes mv-balanco { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-2px); } }
@@ -554,3 +575,222 @@ footer p { margin-top: 8px; font-size: 1rem; }
 .parceiro-regra { margin-top: 8px; font-size: .92rem; color: #e8c9a8; }
 .parceiro-recompensa { display: inline-flex; align-items: center; gap: 8px; }
 .mestre-modal .mestre-foto.grande:has(img) { background: #fffaee; }
+
+/* ===== Desafio do Reino de Garras (quiz) ===== */
+[data-quiz][hidden], .dq [hidden] { display: none !important; }
+.rdg-desafio { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 28px; padding: 28px; border: 2px solid var(--ouro); border-radius: 16px; background: linear-gradient(135deg, rgba(143, 17, 39, .55), rgba(37, 17, 42, .7)); color: var(--creme); text-decoration: none; backdrop-filter: blur(3px); box-shadow: 0 0 24px rgba(240, 169, 81, .18); transition: transform .2s, box-shadow .2s; }
+.rdg-desafio:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, .45), 0 0 30px rgba(240, 169, 81, .35); }
+.dq-etiqueta { margin-top: auto; padding: 8px 18px; border-radius: 99px; background: var(--ouro); color: var(--noite); font-weight: 700; font-size: .95rem; }
+.rdg.dq-topo { min-height: clamp(360px, 52vh, 520px); }
+.dq-topo .rdg-texto { padding: 72px 0 56px; }
+.dq { min-height: 60vh; }
+.dq-recorde { margin-top: 16px; font-weight: 700; color: #ffc57c; }
+.dq-modos .rdg-opcao { height: 100%; }
+.dq-progresso { display: flex; align-items: center; gap: 16px; font-weight: 700; color: #e8c9a8; }
+.dq-progresso p { white-space: nowrap; }
+.dq-barra { flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.dq-barra span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #4f7dff, var(--vinho), var(--ouro)); transition: width .4s; }
+.dq-enunciado { margin-top: 28px; max-width: 46ch; font-size: clamp(1.3rem, 2.6vw, 1.8rem); color: var(--creme) !important; line-height: 1.35; }
+.dq-enunciado:focus { outline: none; }
+.dq-dica { margin-top: 10px; color: #e8c9a8; font-style: italic; }
+.dq-opcoes { display: grid; gap: 14px; margin-top: 24px; max-width: 860px; }
+.dq-opcao { display: flex; align-items: flex-start; gap: 14px; width: 100%; padding: 16px 20px; border: 1px solid #6d4a73; border-radius: 14px; background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .28)); color: var(--creme); font: inherit; text-align: left; line-height: 1.5; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+.dq-opcao:not(:disabled):hover { border-color: var(--ouro); transform: translateX(3px); }
+.dq-opcao:disabled { cursor: default; }
+.dq-marca { flex-shrink: 0; width: 24px; height: 24px; margin-top: 1px; border: 2px solid var(--ouro); border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+.dq-opcao.varias .dq-marca { border-radius: 6px; }
+.dq-opcao[aria-pressed="true"] { border-color: var(--ouro); background: rgba(240, 169, 81, .16); }
+.dq-opcao[aria-pressed="true"] .dq-marca::after { content: "✓"; color: var(--ouro); }
+.dq-opcao.certa { border-color: #5fcf86; background: rgba(60, 170, 100, .2); }
+.dq-opcao.certa .dq-marca { border-color: #5fcf86; background: #5fcf86; }
+.dq-opcao.certa .dq-marca::after { content: "✓"; color: var(--noite); }
+.dq-opcao.errada { border-color: #ff6b7d; background: rgba(200, 40, 60, .22); }
+.dq-opcao.errada .dq-marca { border-color: #ff6b7d; background: #ff6b7d; }
+.dq-opcao.errada .dq-marca::after { content: "✕"; color: var(--noite); }
+.dq-opcao:disabled:not(.certa):not(.errada) { opacity: .6; }
+#dq-confirmar:disabled { opacity: .5; cursor: not-allowed; }
+.dq-retorno { margin-top: 24px; max-width: 860px; padding: 22px 24px; border-left: 4px solid var(--ouro); border-radius: 12px; background: rgba(0, 0, 0, .32); }
+.dq-retorno:focus { outline: none; }
+.dq-veredito { font: 700 1.25rem Cinzel, Georgia, serif; }
+.dq-veredito.ok { color: #7ee2a0; }
+.dq-veredito.nao { color: #ff9aa6; }
+.dq-retorno p + p { margin-top: 8px; }
+.dq-retorno .botao { margin-top: 18px; }
+.dq-res-grade { display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.dq-titulo { margin-top: 18px; font-size: clamp(2.2rem, 5vw, 3.4rem); color: #fff4ea !important; animation: rdg-brilho 9s ease-in-out infinite alternate; }
+.dq-titulo:focus { outline: none; }
+.dq-pontos { margin-top: 10px; font: 700 1.4rem Cinzel, Georgia, serif; color: var(--ouro); }
+.dq-desbloqueio { margin-top: 18px; padding: 14px 18px; border: 1px dashed rgba(240, 169, 81, .7); border-radius: 12px; background: rgba(0, 0, 0, .25); }
+.dq-desbloqueio a { color: var(--ouro); font-weight: 700; }
+.dq-aviso { margin-top: 14px; min-height: 1.6em; font-weight: 700; color: #ffc57c; }
+.dq-card img { width: 100%; max-width: 300px; margin: 0 auto; border-radius: 18px; border: 2px solid var(--ouro); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); background: var(--noite); aspect-ratio: 9 / 16; }
+.dq-final { margin-top: 56px; padding: clamp(22px, 4vw, 36px); border: 1px dashed rgba(240, 169, 81, .6); border-radius: 18px; background: rgba(0, 0, 0, .25); }
+.dq-final h3 { font: 700 1.5rem Cinzel, Georgia, serif; color: var(--ouro); }
+.dq-final p { margin-top: 8px; }
+@media (max-width: 760px) {
+  .dq-res-grade { grid-template-columns: 1fr; }
+  .dq-card img { max-width: 240px; }
+  .dq-progresso { flex-direction: column; align-items: stretch; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .dq-titulo { animation: none; } }
+.dq button.contorno:not(:hover) { background: transparent; }
+
+/* ===== Manifesto (Reino de Garras) e selo "regra completa no livro" ===== */
+.rdg-manifesto { background: linear-gradient(180deg, rgba(10, 5, 6, .6), rgba(18, 11, 12, .55)); color: var(--creme); }
+.rdg-manifesto h2 { margin-top: 18px; color: var(--ouro); }
+.rdg-manifesto .intro { font-size: 1.15rem; max-width: 64ch; }
+.rdg-pilares article { padding: 26px 28px; border: 1px solid #6d4a73; border-left: 3px solid var(--ouro); border-radius: 16px; background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .3)); backdrop-filter: blur(3px); }
+.rdg-pilares h3 { font: 700 1.25rem/1.25 Cinzel, Georgia, serif; color: var(--ouro); }
+.rdg-pilares p { margin-top: 10px; }
+.rdg-info { display: flex; align-items: flex-start; gap: 16px; max-width: 860px; margin-top: 28px; padding: 20px 24px; border: 1px solid rgba(240, 169, 81, .55); border-radius: 16px; background: linear-gradient(135deg, rgba(240, 169, 81, .16), rgba(0, 0, 0, .35)); box-shadow: 0 0 22px rgba(240, 169, 81, .12); }
+.rdg-info-icone { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(240, 169, 81, .2); font-size: 1.3rem; }
+.rdg-info p { margin: 0; font-size: 1.08rem; line-height: 1.6; }
+.rdg-info strong { color: var(--ouro); font-family: Cinzel, Georgia, serif; }
+.selo-livro { display: inline-block; margin-top: 32px; padding: 10px 20px; border: 1px dashed currentColor; border-radius: 99px; font-weight: 700; }
+.rdg-manifesto .selo-livro { color: #ffc57c; }
+.claro .selo-livro { color: var(--vinho); }
+.selo-livro a { color: inherit; }
+
+/* ===== O mundo (Reino de Garras) ===== */
+.rdg-mundo { background: linear-gradient(180deg, rgba(10, 5, 6, .35), rgba(10, 5, 6, .6)); color: var(--creme); text-align: center; }
+.rdg-mundo h2 { color: var(--ouro); }
+.rdg-mundo-texto { max-width: 46ch; margin: 24px auto 0; font: 600 clamp(1.15rem, 2.4vw, 1.5rem)/1.6 Jakarta, Arial, sans-serif; text-shadow: 0 2px 4px rgba(0, 0, 0, .9); }
+.rdg-mundo-destaque { max-width: 30ch; margin: 28px auto 0; font: 700 clamp(1.4rem, 3.2vw, 2.1rem)/1.3 Cinzel, Georgia, serif; color: #fff4ea; text-wrap: balance; animation: rdg-brilho 9s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .rdg-mundo-destaque { animation: none; } }
+.rdg-pergunta { background: radial-gradient(ellipse at center, rgba(90, 20, 30, .45), rgba(10, 5, 6, .85) 70%); color: var(--creme); text-align: center; }
+.rdg-pergunta h2 { max-width: 22ch; margin: 12px auto 0; font: 700 clamp(1.6rem, 4vw, 2.7rem)/1.25 Cinzel, Georgia, serif; color: #fff4ea; text-wrap: balance; text-shadow: 0 0 18px rgba(240, 160, 60, .35), 0 2px 4px rgba(0, 0, 0, .9); animation: rdg-brilho 9s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .rdg-pergunta h2 { animation: none; } }
+
+/* ===== Selos de bioma (mapa vivo) ===== */
+.selos { margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(240, 169, 81, .3); }
+.selos[hidden] { display: none; }
+.selos h3 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); color: var(--ouro); }
+.selos-progresso { margin-top: 10px; font-weight: 700; color: #ffc57c; }
+.selos-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 24px; }
+.selo-item { flex: 0 0 calc((100% - 5 * 18px) / 6); }
+.selos-quebra { flex-basis: 100%; height: 0; }
+.selo-item.fileira-0 { flex-basis: calc((100% - 5 * 18px) / 6 * 1.2); }
+.fileira-0 .selo { border-color: var(--ouro); background: linear-gradient(160deg, rgba(240, 169, 81, .16), rgba(0, 0, 0, .3)); box-shadow: 0 0 28px rgba(240, 169, 81, .22); }
+.fileira-0 .selo-figura { width: min(100%, 190px); }
+.selo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; height: 100%; padding: 16px 10px 18px; border: 1px solid #6d4a73; border-radius: 16px; background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .3)); color: var(--creme); font: inherit; text-align: center; cursor: pointer; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.selo:hover, .selo:focus-visible { border-color: var(--ouro); transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0, 0, 0, .45), 0 0 22px rgba(240, 169, 81, .25); }
+.selo-figura { position: relative; display: grid; place-items: center; width: min(100%, 150px); aspect-ratio: 1; margin-bottom: 8px; border-radius: 50%; overflow: hidden; }
+.selo-figura img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 6px 16px rgba(0, 0, 0, .5); }
+.selo-figura .selo-iniciais { display: none; }
+.selo-figura.sem-imagem { border: 3px solid var(--ouro); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--cor) 75%, #fff), var(--cor) 55%, color-mix(in srgb, var(--cor) 55%, #000)); box-shadow: inset 0 0 0 6px rgba(0, 0, 0, .18), 0 6px 16px rgba(0, 0, 0, .45); }
+.selo-figura.sem-imagem .selo-iniciais { display: block; width: 46%; }
+.selo-iniciais svg { display: block; width: 100%; fill: #fff8ea; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
+.selo-nome { font: 700 1rem/1.25 Cinzel, Georgia, serif; color: var(--ouro); }
+.selo-bioma { font-size: .9rem; color: #e8d6c4; }
+.selo-estado { position: absolute; top: 10px; right: 10px; padding: 2px 9px; border-radius: 99px; background: var(--vinho); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.selo.lido .selo-estado { background: rgba(255, 255, 255, .15); color: #cfe9d6; }
+.selo.lido .selo-figura { filter: saturate(.85); }
+.selo-modal { width: min(680px, 100% - 24px); }
+.selo-corpo { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; margin-top: 20px; }
+.selo-modal .selo-figura { width: 220px; margin: 0; }
+.selo-lema { font: 700 1.2rem/1.4 Cinzel, Georgia, serif; color: var(--vinho); margin-bottom: 10px; }
+@media (max-width: 960px) { .selos-lista { gap: 12px; } .selo-item { flex-basis: calc((100% - 2 * 12px) / 3); } .selo-item.fileira-0 { flex-basis: calc((100% - 2 * 12px) / 3); } .selo { padding: 12px 6px 14px; } .selo-nome { font-size: .9rem; } .selo-bioma { font-size: .8rem; } .selo-estado { top: 6px; right: 6px; font-size: .65rem; } }
+@media (max-width: 560px) {
+  .selo-item { flex-basis: calc((100% - 12px) / 2); }
+  .selo-item.fileira-0 { flex-basis: calc((100% - 12px) / 2); }
+  .selo-corpo { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .selo-modal .selo-figura { width: 200px; }
+}
+
+/* ---------- Gatundo: A Lenda dos Miados (lenda-dos-miados.html) ---------- */
+.lenda-topo .rdg-vivo span { color: #9fc4ff; }
+.lenda-navegacao { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 44px; padding: 12px 16px; border: 1px solid rgba(240, 169, 81, .45); border-radius: 14px; background: rgba(0, 0, 0, .28); }
+.lenda-navegacao-titulo { margin-right: 6px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #e8c9a8; }
+.lenda-navegacao a { padding: 6px 14px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 99px; color: var(--creme); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.lenda-navegacao a:hover, .lenda-navegacao a:focus-visible { border-color: var(--ouro); color: var(--ouro); }
+.lenda-navegacao a[aria-current] { background: var(--ouro); border-color: var(--ouro); color: var(--noite); }
+.lenda-contador { margin-top: 10px; font-weight: 700; color: var(--ouro); }
+.lenda-galeria { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); margin-top: 24px; }
+.lenda-foto img { object-position: 50% 12%; }
+.lenda-foto.sem-imagem svg, .lenda-foto-grande.sem-imagem svg { width: 42%; fill: rgba(240, 169, 81, .5); }
+.lenda-oculta { cursor: default; opacity: .55; border-style: dashed; }
+.lenda-oculta:hover { transform: none; box-shadow: none; border-color: #6d4a73; }
+.lenda-oculta .mestre-nome { color: #c9b3c9; font-size: 1rem; }
+.lenda-interrogacao { font: 700 clamp(2.6rem, 6vw, 3.6rem) Cinzel, Georgia, serif; color: rgba(240, 169, 81, .5); }
+.lenda-raridade { display: inline-block; margin-top: 6px; padding: 2px 12px; border-radius: 99px; background: #6d4a73; color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .05em; }
+.lenda-raridade.lendario { background: linear-gradient(90deg, #f7d38a, #f0a951); color: #2a1406; }
+.lenda-raridade.epico { background: #8b5cf6; }
+.lenda-raridade.raro { background: #3b82f6; }
+.lenda-modal { width: min(1040px, 100% - 24px); }
+.lenda-conteudo { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: clamp(20px, 4vw, 36px); align-items: start; }
+.lenda-arte { position: sticky; top: 0; }
+.lenda-foto-grande { aspect-ratio: 2 / 3; margin: 0; }
+.lenda-foto-grande img { object-fit: cover; }
+.lenda-info h2 { margin-top: 4px; padding-right: 44px; font: 700 clamp(1.8rem, 3.6vw, 2.5rem)/1.15 Cinzel, Georgia, serif; color: var(--ouro); }
+.lenda-selos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lenda-selos .lenda-raridade { margin-top: 0; }
+.lenda-etiqueta { display: inline-block; padding: 2px 12px; border: 1px solid rgba(159, 196, 255, .6); border-radius: 99px; color: #cfe0ff; font-size: .8rem; font-weight: 700; }
+.lenda-etiqueta.escura { border-color: rgba(255, 255, 255, .15); background: rgba(0, 0, 0, .3); color: #d9c5d9; }
+.lenda-etiqueta.ouro { border-color: var(--ouro); color: var(--ouro); }
+.lenda-abas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 22px; }
+.lenda-aba { padding: 10px 8px; border: 1px solid rgba(240, 169, 81, .45); border-radius: 10px; background: rgba(0, 0, 0, .45); color: var(--creme); font: 700 .95rem Jakarta, Arial, sans-serif; cursor: pointer; }
+.lenda-aba:hover, .lenda-aba:focus-visible { border-color: var(--ouro); outline: none; }
+.lenda-aba[aria-selected="true"] { background: var(--ouro); border-color: var(--ouro); color: var(--noite); }
+.lenda-painel { margin-top: 16px; padding: clamp(16px, 3vw, 24px); border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; background: rgba(0, 0, 0, .25); line-height: 1.6; outline: none; }
+.lenda-sub { font: 700 1.25rem Cinzel, Georgia, serif; color: #f6efe8; }
+.lenda-legenda { margin: 18px 0 8px; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #e8c9a8; }
+.lenda-painel > div > .lenda-legenda:first-child { margin-top: 0; }
+.lenda-barras { display: grid; gap: 10px; }
+.lenda-barras hr { margin: 6px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.lenda-barra { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 12px; }
+.lenda-barra-nome { font-weight: 600; color: var(--cor); }
+.lenda-barra-trilho { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.lenda-barra-cheio { display: block; height: 100%; border-radius: inherit; background: var(--cor); box-shadow: 0 0 10px color-mix(in srgb, var(--cor) 60%, transparent); }
+.lenda-barra-valor { min-width: 2.5ch; text-align: right; font-weight: 700; font-size: .9rem; }
+.lenda-habilidade { padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; background: rgba(255, 255, 255, .03); }
+.lenda-habilidade + .lenda-habilidade { margin-top: 10px; }
+.lenda-hab-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.lenda-habilidade h4 { font: 700 1.05rem Cinzel, Georgia, serif; color: var(--ouro); }
+.lenda-hab-marcas { display: flex; gap: 6px; }
+.lenda-habilidade p { margin-top: 6px; }
+.lenda-nivel { font-size: .85rem; color: #ff9b9b; }
+.lenda-texto p + p { margin-top: 12px; }
+.lenda-comportamentos { display: grid; gap: 10px; padding: 0; list-style: none; }
+.lenda-comportamentos li { position: relative; padding-left: 26px; }
+.lenda-comportamentos li::before { content: "🐾"; position: absolute; left: 0; font-size: .9rem; }
+.lenda-breve { font-style: italic; color: #d9c5d9; }
+.lenda-video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; }
+.lenda-video iframe, .lenda-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lenda-painel .selo-livro { margin-top: 18px; }
+@media (max-width: 760px) {
+  .lenda-conteudo { grid-template-columns: 1fr; }
+  .lenda-arte { position: static; width: min(260px, 75%); margin: 0 auto; }
+  .lenda-info h2 { text-align: center; padding: 0; }
+  .lenda-selos { justify-content: center; }
+  .lenda-barra { grid-template-columns: 88px 1fr auto; gap: 8px; }
+}
+@media (max-width: 420px) { .lenda-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lenda-abas { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Botão "i" e mini caixa de texto (tudo-tem-alma.js) ---------- */
+.info-i { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-left: .15em; padding: 0; border: 2px solid var(--ouro); border-radius: 50%; background: rgba(0, 0, 0, .35); color: var(--ouro); font: italic 700 .95rem/1 Georgia, serif; vertical-align: .35em; cursor: pointer; text-shadow: none; animation: none; transition: background .2s, color .2s, box-shadow .2s; }
+h1 .info-i { width: 1.9rem; height: 1.9rem; font-size: 1.15rem; vertical-align: .45em; }
+.info-i:hover, .info-i:focus-visible, .info-i[aria-expanded="true"] { background: var(--ouro); color: var(--noite); box-shadow: 0 0 14px rgba(240, 169, 81, .6); outline: none; }
+.info-caixa { position: absolute; z-index: 60; padding: 18px 20px 18px; border: 2px solid var(--ouro); border-radius: 14px; background: linear-gradient(160deg, #2c1431, #170a1b); color: var(--creme); box-shadow: 0 16px 40px rgba(0, 0, 0, .6); text-align: left; animation: info-surgir .2s ease-out; }
+@keyframes info-surgir { from { opacity: 0; transform: translateY(6px); } }
+.info-caixa[hidden] { display: none; }
+.info-titulo { padding-right: 30px; font: 700 1.1rem Cinzel, Georgia, serif; color: var(--ouro); }
+.info-texto { margin-top: 8px; font: 400 .98rem/1.6 Jakarta, Arial, sans-serif; }
+.info-texto strong { color: #ffd9a3; }
+.info-fechar { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--creme); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.info-fechar:hover, .info-fechar:focus-visible { background: var(--vinho); outline: none; }
+@media (prefers-reduced-motion: reduce) { .info-caixa { animation: none; } }
+.lenda-filtros { display: grid; gap: 12px; margin-top: 22px; }
+.lenda-filtros:empty { display: none; }
+.lenda-busca { width: min(100%, 420px); padding: 11px 16px; border: 1px solid rgba(240, 169, 81, .5); border-radius: 99px; background: rgba(0, 0, 0, .35); color: var(--creme); font: inherit; }
+.lenda-busca::placeholder { color: #bfa9bf; }
+.lenda-busca:focus { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.lenda-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lenda-chip { padding: 6px 14px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 99px; background: rgba(0, 0, 0, .3); color: var(--creme); font: 600 .9rem Jakarta, Arial, sans-serif; cursor: pointer; }
+.lenda-chip:hover, .lenda-chip:focus-visible { border-color: var(--ouro); outline: none; }
+.lenda-chip[aria-pressed="true"] { background: var(--ouro); border-color: var(--ouro); color: var(--noite); }
+.lenda-galeria li[hidden] { display: none; }
+.lenda-raridade.comum { background: #5b6472; }
+.lenda-dados { display: grid; gap: 6px; margin-top: 14px; }
+.lenda-dados div { display: flex; gap: 10px; }
+.lenda-dados dt { min-width: 80px; font-weight: 700; color: #e8c9a8; }
+.lenda-dados dd { margin: 0; }

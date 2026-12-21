@@ -9,6 +9,7 @@
   const ROTAS_ = typeof ROTAS !== 'undefined' ? ROTAS : [];
   const TRECHOS_ = typeof TRECHOS !== 'undefined' ? TRECHOS : {};
   const EXTRAS_ = typeof MEOWLEX_EXTRAS !== 'undefined' ? MEOWLEX_EXTRAS : [];
+  const SELOS_ = typeof SELOS !== 'undefined' ? SELOS : {};
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const NS = 'http://www.w3.org/2000/svg';
@@ -34,6 +35,7 @@
   const CENTRO = { amazonia: [-61, -5], cerrado: [-48, -13.5], caatinga: [-40.3, -8.6], 'mata-atlantica': [-42.4, -19.8], pantanal: [-56.8, -18.6], pampa: [-54.3, -30.6] };
   const ROTULO = { amazonia: 'Amazônia', cerrado: 'Cerrado', caatinga: 'Caatinga', 'mata-atlantica': 'Mata Atlântica', pantanal: 'Pantanal', pampa: 'Pampa' };
   const IDS = Object.keys(MAPA_BIOMAS).filter(id => BIOMAS[id]);
+  const SELO_IDS = Object.keys(SELOS_).filter(id => SELOS_[id] && SELOS_[id].nome);
 
   // ---------- memória do explorador (salva no navegador) ----------
   const CHAVE = 'gatundo-explorador';
@@ -147,12 +149,22 @@
     textoSigla[uf].textContent = uf;
   }
   const cidades = el('g', { class: 'mv-cidades', 'aria-hidden': 'true' }, svg);
-  for (const c of (typeof CIDADES !== 'undefined' ? CIDADES : [])) {
+  for (const c of (typeof CIDADES !== 'undefined' ? CIDADES : []).filter(c => c.nome !== 'Campinas')) {
     const [x, y] = xy(c.lon, c.lat);
     el('circle', { cx: x, cy: y, r: 3.2 }, cidades);
     const pos = ({ esquerda: { x: x - 5, y: y + 3.5, 'text-anchor': 'end' }, acima: { x, y: y - 6, 'text-anchor': 'middle' }, abaixo: { x, y: y + 12, 'text-anchor': 'middle' } })[c.lado] || { x: x + 5, y: y + 3.5 };
     el('text', pos, cidades).textContent = c.nome;
   }
+
+  // Portal de Campinas: bola azul sempre visível (texto em meowlex-dados.js, id "portal-campinas")
+  const [cx_, cy_] = xy(-47.06, -22.91);
+  const portal = el('g', { class: 'mv-portal', transform: `translate(${cx_.toFixed(1)},${cy_.toFixed(1)})`, role: 'button', tabindex: '0', 'aria-label': 'Campinas, um dos portais para Gatundo' }, svg);
+  portal.dataset.alvo = 'portal-campinas';
+  el('circle', { r: 14, class: 'mv-portal-onda' }, portal);
+  el('circle', { r: 7, class: 'mv-portal-bola' }, portal);
+  el('circle', { r: 2.6, class: 'mv-portal-brilho', cx: -2, cy: -2 }, portal);
+  el('text', { x: -12, y: -3, class: 'mv-portal-nome', 'text-anchor': 'end' }, portal).textContent = 'Campinas';
+  el('text', { x: -12, y: 8, class: 'mv-portal-texto', 'text-anchor': 'end' }, portal).textContent = 'um dos portais para Gatundo';
 
   // Nau dos viajantes
   const [nx, ny] = xy(-33.6, -14.5);
@@ -230,7 +242,8 @@
   const paginas = [
     ...IDS.map(id => ({ id, titulo: BIOMAS[id].nome, texto: BIOMAS[id].texto, cartas: BIOMAS[id].cartas, dica: `Explore ${ROTULO[id] || BIOMAS[id].nome} no mapa.`, cor: BIOMAS[id].cor })),
     ...ROTAS_.map((r, i) => ({ id: 'rota-' + i, titulo: r.nome, texto: r.texto, dica: 'Siga uma rota entre biomas.' })),
-    ...EXTRAS_,
+    ...SELO_IDS.map(id => ({ id: 'selo-' + id, titulo: SELOS_[id].nome, texto: SELOS_[id].texto, dica: BIOMAS[id] ? `Leia o selo de ${ROTULO[id] || BIOMAS[id].nome}.` : 'Leia um selo especial.', cor: BIOMAS[id] && BIOMAS[id].cor })),
+    ...EXTRAS_.filter(p => !p.quiz || (typeof QUIZ_ATIVO !== 'undefined' && QUIZ_ATIVO) || memoria.meowlex.includes(p.id)),
   ];
   const lupa = document.getElementById('mv-lupa');
   const contador = document.getElementById('mv-contador');
@@ -280,8 +293,77 @@
   document.getElementById('mv-recomecar').addEventListener('click', () => {
     if (!confirm('Apagar o progresso da exploração neste navegador?')) return;
     memoria = { meowlex: [], visitados: [], estados: [] };
-    salvar(); atualizarContador(); abrirMeowlex();
+    salvar(); atualizarContador(); atualizarSelos(); abrirMeowlex();
   });
+
+  // ---------- selos de bioma ----------
+  const listaSelos = document.getElementById('selos-lista');
+  const progressoSelos = document.getElementById('selos-progresso');
+  const modalSelo = document.getElementById('selo-modal');
+  // Enquanto a imagem do selo não existe, aparece uma pata na cor do bioma.
+  const PATA = '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="15" cy="27" rx="6" ry="8"/><ellipse cx="25" cy="16" rx="6" ry="8"/><ellipse cx="39" cy="16" rx="6" ry="8"/><ellipse cx="49" cy="27" rx="6" ry="8"/></svg>';
+  const figuraSelo = (id, pai) => {
+    const s = SELOS_[id];
+    pai.style.setProperty('--cor', (BIOMAS[id] && BIOMAS[id].cor) || 'var(--ouro)');
+    pai.replaceChildren();
+    const marca = html('span', 'selo-iniciais');
+    marca.innerHTML = PATA;
+    if (s.imagem) {
+      const img = document.createElement('img');
+      img.alt = ''; img.src = s.imagem; img.loading = 'lazy';
+      img.addEventListener('error', () => { img.remove(); pai.classList.add('sem-imagem'); });
+      pai.classList.remove('sem-imagem');
+      pai.append(img, marca);
+    } else { pai.classList.add('sem-imagem'); pai.append(marca); }
+  };
+  const atualizarSelos = () => {
+    if (!listaSelos) return;
+    let lidos = 0;
+    listaSelos.querySelectorAll('.selo').forEach(b => {
+      const lido = memoria.meowlex.includes('selo-' + b.dataset.bioma);
+      if (lido) lidos++;
+      b.classList.toggle('lido', lido);
+      b.querySelector('.selo-estado').textContent = lido ? 'Lido' : 'Novo';
+    });
+    progressoSelos.textContent = `${lidos} de ${SELO_IDS.length} selos lidos`;
+  };
+  if (listaSelos && SELO_IDS.length) {
+    // Fileiras: cada selo diz a sua em "fileira" (1 = topo). Sem fileira, vai para a última.
+    const ultima = Math.max(1, ...SELO_IDS.map(id => +SELOS_[id].fileira || 0));
+    const numFileira = id => +SELOS_[id].fileira || ultima;
+    const ordenados = SELO_IDS.slice().sort((a, b) => numFileira(a) - numFileira(b));
+    const fileiras = [...new Set(ordenados.map(numFileira))];
+    const fileiraDe = k => fileiras.indexOf(numFileira(ordenados[k]));
+    listaSelos.replaceChildren(...ordenados.flatMap((id, k) => {
+      const antes = k > 0 && fileiraDe(k) !== fileiraDe(k - 1) ? [Object.assign(document.createElement('li'), { className: 'selos-quebra' })] : [];
+      antes.forEach(q => q.setAttribute('aria-hidden', 'true'));
+      const li = document.createElement('li');
+      li.className = 'selo-item fileira-' + fileiraDe(k);
+      const b = html('button', 'selo');
+      b.type = 'button'; b.dataset.bioma = id;
+      b.setAttribute('aria-haspopup', 'dialog');
+      const fig = html('span', 'selo-figura');
+      fig.setAttribute('aria-hidden', 'true');
+      figuraSelo(id, fig);
+      b.append(fig, html('span', 'selo-nome', SELOS_[id].nome), html('span', 'selo-bioma', SELOS_[id].rotulo || ROTULO[id] || (BIOMAS[id] ? BIOMAS[id].nome : 'Selo especial')), html('span', 'selo-estado', ''));
+      b.addEventListener('click', () => {
+        const s = SELOS_[id];
+        document.getElementById('selo-bioma').textContent = BIOMAS[id] ? 'Selo de bioma · ' + BIOMAS[id].nome : 'Selo especial · ' + (s.rotulo || 'Reino de Garras');
+        document.getElementById('selo-titulo').textContent = s.nome;
+        document.getElementById('selo-lema').textContent = s.lema ? '“' + s.lema + '”' : '';
+        document.getElementById('selo-texto').textContent = s.texto;
+        figuraSelo(id, document.getElementById('selo-figura'));
+        modalSelo.showModal();
+        desbloquear('selo-' + id);
+        atualizarSelos();
+      });
+      li.append(b);
+      return [...antes, li];
+    }));
+    document.getElementById('selo-fechar').addEventListener('click', () => modalSelo.close());
+    modalSelo.addEventListener('click', e => { if (e.target === modalSelo) modalSelo.close(); });
+    atualizarSelos();
+  } else if (document.getElementById('selos')) document.getElementById('selos').hidden = true;
 
   // ---------- painel ----------
   const mostrar = (partes, rolar) => {

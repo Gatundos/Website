@@ -39,6 +39,44 @@
       </div>
     </section>
 
+    <!-- O MUNDO: apresentação do Reino de Garras -->
+    <section class="rdg-mundo" aria-labelledby="mundo-titulo">
+      <div class="container">
+        <h2 id="mundo-titulo">O Reino de Garras</h2>
+        <p class="rdg-mundo-texto">Os humanos desapareceram. Restou um mundo onde tudo tem alma <button type="button" class="info-i" data-info aria-label="O que é Tudo tem alma?">i</button>, páginas esquecidas moldam civilizações e dezesseis espécies da fauna brasileira e urbana lutam por território, sono seguro e sobrevivência.</p>
+        <p class="rdg-mundo-destaque">Entre o Ego Heroico e o Instinto Puro, cada movimento custa fôlego.</p>
+      </div>
+    </section>
+
+    <!-- MANIFESTO: conta a experiência sem revelar as regras. RASCUNHO: revise à vontade. -->
+    <section class="rdg-manifesto" aria-labelledby="manifesto-titulo">
+      <div class="container">
+        <p class="rdg-selo">Manifesto</p>
+        <h2 id="manifesto-titulo">Aqui, o corpo fala primeiro</h2>
+        <p class="intro">Em Gatundo: Reino de Garras, ninguém começa uma cena dizendo o que vai fazer. Começa mostrando. As orelhas que se abaixam, o pelo que se arrepia, a cauda que bate no chão. Só depois vêm as palavras e os dados.</p>
+        <div class="grade dois rdg-pilares">
+          <article><h3>O corpo antes da fala</h3><p>Antes de qualquer diálogo, você descreve a postura do seu animal. Um gato não ameaça com palavras. Ameaça com o olhar.</p></article>
+          <article><h3>Um mundo que cansa</h3><p>Cada passo, cada fôlego e cada ataque pesam. O bioma, o clima e até o sono da sua espécie importam tanto quanto as garras.</p></article>
+          <article><h3>O Mestre caminha com vocês</h3><p>O Mestre não se esconde atrás do escudo. Ele anda com o grupo, corre os mesmos riscos e, quando ninguém vê, decide o humor do mundo.</p></article>
+          <article><h3>A matilha protege a matilha</h3><p>Entrar na frente do golpe por um aliado é uma escolha. E o Reino de Garras nunca esquece quem escolheu.</p></article>
+        </div>
+        <!-- CAIXA DE INFORMAÇÃO: para criar outra, copie o <aside> inteiro -->
+        <aside class="rdg-info">
+          <span class="rdg-info-icone" aria-hidden="true">🐾</span>
+          <p><strong>Etologia e Sono Biológico:</strong> comportamentos reais viram mecânicas táticas, e até dormir cobra um preço conforme a biologia de cada espécie.</p>
+        </aside>
+        <p class="selo-livro">Como tudo isso funciona na mesa? A regra completa está no livro.</p>
+      </div>
+    </section>
+
+    <!-- PERGUNTA: chamada antes das opções do RPG -->
+    <section class="rdg-pergunta" aria-labelledby="pergunta-titulo">
+      <div class="container">
+        <p class="rdg-selo">O desafio proposto é</p>
+        <h2 id="pergunta-titulo">Você dominará os instintos ou as sombras o vencerão?</h2>
+      </div>
+    </section>
+
     <section class="escuro rdg-menu">
       <div class="container">
         <h2>Forje sua campanha</h2>
@@ -49,6 +87,11 @@
           <button type="button" class="rdg-opcao" aria-describedby="rdg-aviso"><span class="rdg-opcao-titulo">Ficha do mestre</span><span class="rdg-opcao-texto">Controle de cenas, inimigos e Cartas Ativas.</span><span class="rdg-etiqueta">Em breve</span></button>
         </div>
         <p class="rdg-aviso" id="rdg-aviso" role="status"></p>
+        <a class="rdg-desafio" href="desafio-reino-de-garras.html" data-quiz hidden>
+          <span class="rdg-opcao-titulo">Desafio do Reino de Garras</span>
+          <span class="rdg-opcao-texto">Você conhece as regras do Reino? Responda ao quiz, ganhe seu título e mostre nos Stories.</span>
+          <span class="dq-etiqueta">Aceitar o desafio</span>
+        </a>
         <div class="botoes">
           <a class="botao ouro" href="mestres.html">Conheça os mestres</a>
           <a class="botao contorno" href="meowlex.html">Voltar ao guia do universo</a>
@@ -72,7 +115,9 @@
     </div>
   </footer>
 
+  <script src="quiz-dados.js"></script>
   <script src="reino-de-garras.js"></script>
+  <script src="tudo-tem-alma.js"></script>
   <script>
     const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
     const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };

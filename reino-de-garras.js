@@ -31,9 +31,14 @@
     secao.addEventListener('pointerleave', () => { for (const el of [secao, fundo]) { el.style.setProperty('--mx', 0); el.style.setProperty('--my', 0); } });
   }
 
+  // Desafio do Reino de Garras: só aparece se QUIZ_ATIVO = true em quiz-dados.js
+  if (typeof QUIZ_ATIVO !== 'undefined' && QUIZ_ATIVO) {
+    document.querySelectorAll('[data-quiz]').forEach(el => { el.hidden = false; });
+  }
+
   // Botões ainda sem destino: avisam que estão em breve
   const aviso = document.getElementById('rdg-aviso');
-  document.querySelectorAll('.rdg-opcao').forEach(b => b.addEventListener('click', () => {
+  if (aviso) document.querySelectorAll('.rdg-opcao:not([data-modo])').forEach(b => b.addEventListener('click', () => {
     const nome = b.querySelector('.rdg-opcao-titulo').textContent;
     aviso.textContent = '';
     requestAnimationFrame(() => { aviso.textContent = `${nome}: esta parte do Reino ainda está sendo forjada. Volte em breve!`; });

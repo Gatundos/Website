@@ -76,8 +76,42 @@
           </aside>
         </div>
         <div class="legenda mv-legenda" id="mv-legenda" aria-label="Biomas"></div>
+        <div class="selos" id="selos">
+          <h3>Selos do Reino</h3>
+          <p class="intro">Cada bioma tem o seu selo, e alguns selos guardam segredos do próprio Reino. Toque em um para ler o que ele guarda. Cada selo lido abre uma página da Meowlex.</p>
+          <p class="selos-progresso" id="selos-progresso" role="status"></p>
+          <ul class="selos-lista" id="selos-lista"></ul>
+        </div>
         <p class="mv-creditos">Fronteiras dos biomas aproximadas. Estados: svg-maps/brazil, de Victor Cazanave, licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a> (adaptado).</p>
       </div>
+
+      <!-- MAPA EM TELA CHEIA: abre ao clicar no mapa ilustrado do topo -->
+      <dialog class="mapa-tela" id="mapa-tela" aria-label="Mapa ilustrado do Reino de Garras">
+        <div class="mapa-tela-barra">
+          <button type="button" class="botao ouro" id="mapa-tela-voltar">&larr; Voltar</button>
+          <span class="mapa-tela-dica">Toque no mapa para ampliar</span>
+        </div>
+        <div class="mapa-tela-area" id="mapa-tela-area">
+          <img src="img/mapa-reino-de-garras.jpg" alt="Mapa ilustrado do Reino de Garras com os biomas do Brasil" id="mapa-tela-img">
+        </div>
+      </dialog>
+
+      <dialog class="mv-meowlex selo-modal" id="selo-modal" aria-labelledby="selo-titulo">
+        <div class="mv-meowlex-topo">
+          <div>
+            <p class="painel-tipo" id="selo-bioma"></p>
+            <h2 id="selo-titulo"></h2>
+          </div>
+          <button type="button" class="botao vinho" id="selo-fechar">Fechar</button>
+        </div>
+        <div class="selo-corpo">
+          <div class="selo-figura" id="selo-figura" aria-hidden="true"></div>
+          <div>
+            <p class="selo-lema" id="selo-lema"></p>
+            <p id="selo-texto"></p>
+          </div>
+        </div>
+      </dialog>
 
       <dialog class="mv-meowlex" id="mv-meowlex" aria-labelledby="mv-titulo-meowlex">
         <div class="mv-meowlex-topo">
@@ -111,6 +145,7 @@
 
   <script src="mapa-brasil.js"></script>
   <script src="lore-dados.js"></script>
+  <script src="quiz-dados.js"></script>
   <script src="meowlex-dados.js"></script>
   <script src="meowlex-sons.js"></script>
   <script src="mapa-vivo.js"></script>
@@ -119,6 +154,25 @@
     const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };
     b.addEventListener('click', () => abrir(!m.classList.contains('aberto')));
     m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
+
+    // Mapa ilustrado em tela cheia (sem abrir outra aba)
+    const telaMapa = document.getElementById('mapa-tela');
+    const areaMapa = document.getElementById('mapa-tela-area');
+    const dicaMapa = telaMapa.querySelector('.mapa-tela-dica');
+    const zoomMapa = v => { areaMapa.classList.toggle('zoom', v); dicaMapa.textContent = v ? 'Toque no mapa para ver inteiro' : 'Toque no mapa para ampliar'; };
+    document.querySelector('.mapa-ilustrado').addEventListener('click', e => {
+      if (!telaMapa.showModal) return;
+      e.preventDefault(); zoomMapa(false); telaMapa.showModal();
+      document.documentElement.classList.add('sem-rolagem');
+    });
+    document.getElementById('mapa-tela-voltar').addEventListener('click', () => telaMapa.close());
+    telaMapa.addEventListener('close', () => document.documentElement.classList.remove('sem-rolagem'));
+    document.getElementById('mapa-tela-img').addEventListener('click', e => {
+      const ampliar = !areaMapa.classList.contains('zoom');
+      const r = e.target.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      zoomMapa(ampliar);
+      if (ampliar) { areaMapa.scrollLeft = fx * areaMapa.scrollWidth - areaMapa.clientWidth / 2; areaMapa.scrollTop = fy * areaMapa.scrollHeight - areaMapa.clientHeight / 2; }
+    });
   </script>
 </body>
 </html>

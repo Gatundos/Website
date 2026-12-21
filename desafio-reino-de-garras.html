@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desafio do Reino de Garras | Quiz do RPG | Estúdio Gatundo</title>
+  <meta name="description" content="Você conhece as regras de Gatundo: Reino de Garras? Responda ao Desafio, descubra seu título e compartilhe nos Stories.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="index.html"><img src="img/logo.png" alt="" width="48" height="45"><span>Estúdio Gatundo</span></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <a class="inicio" href="index.html" title="Início"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span class="so-celular">Início</span><span class="so-leitor">Início</span></a>
+        <a href="meowlex.html">Guia do universo</a>
+        <a href="index.html#jogos">Jogos</a>
+        <a href="index.html#eventos">Eventos</a>
+        <a href="index.html#parceiros">Parceiros</a>
+        <a href="index.html#comunidade">Comunidade</a>
+        <a class="botao ouro" href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Ir para a loja</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="rdg-imagem" aria-hidden="true"></div>
+  <main id="conteudo" class="rdg-pagina">
+    <section class="rdg dq-topo" id="rdg">
+      <div class="rdg-fundo" aria-hidden="true"><div class="rdg-faiscas"></div></div>
+      <div class="container rdg-texto">
+        <p class="rdg-selo">Quiz do RPG</p>
+        <h1 class="rdg-vivo">Desafio do Reino de Garras<span>Você conhece as regras que fazem o Reino reagir a cada passo, cada fôlego e cada ataque?</span></h1>
+      </div>
+    </section>
+
+    <section class="escuro rdg-menu dq">
+      <div class="container">
+
+        <!-- Abertura -->
+        <div class="dq-tela" id="dq-inicio" hidden>
+          <h2>Prove que conhece o Reino</h2>
+          <p class="intro">Responda, descubra seu título e mostre nos Stories. Depois de cada resposta, você vê a regra por trás dela.</p>
+          <p class="dq-recorde" id="dq-recorde" hidden></p>
+          <div class="grade dois dq-modos">
+            <button type="button" class="rdg-opcao" data-modo="rapido"><span class="rdg-opcao-titulo">Desafio rápido</span><span class="rdg-opcao-texto" id="dq-texto-rapido">Perguntas sorteadas, uns 3 minutos.</span><span class="dq-etiqueta">Começar</span></button>
+            <button type="button" class="rdg-opcao" data-modo="completo"><span class="rdg-opcao-titulo">Desafio completo</span><span class="rdg-opcao-texto" id="dq-texto-completo">Todas as perguntas, para quem quer o título de Lenda.</span><span class="dq-etiqueta">Começar</span></button>
+          </div>
+        </div>
+
+        <!-- Pergunta -->
+        <div class="dq-tela" id="dq-pergunta" hidden>
+          <div class="dq-progresso">
+            <p id="dq-contagem">Pergunta 1 de 10</p>
+            <div class="dq-barra" aria-hidden="true"><span id="dq-barra"></span></div>
+          </div>
+          <h2 class="dq-enunciado" id="dq-enunciado" tabindex="-1"></h2>
+          <p class="dq-dica" id="dq-dica"></p>
+          <div class="dq-opcoes" id="dq-opcoes" role="group" aria-labelledby="dq-enunciado"></div>
+          <div class="botoes"><button type="button" class="botao ouro" id="dq-confirmar" hidden>Confirmar resposta</button></div>
+          <div class="dq-retorno" id="dq-retorno" tabindex="-1" hidden>
+            <p class="dq-veredito" id="dq-veredito"></p>
+            <p id="dq-explicacao"></p>
+            <button type="button" class="botao ouro" id="dq-proxima">Próxima pergunta</button>
+          </div>
+        </div>
+
+        <!-- Resultado -->
+        <div class="dq-tela" id="dq-resultado" hidden>
+          <div class="dq-res-grade">
+            <div>
+              <p class="rdg-selo">Seu título</p>
+              <h2 class="dq-titulo" id="dq-titulo" tabindex="-1"></h2>
+              <p class="dq-pontos" id="dq-pontos"></p>
+              <p class="intro" id="dq-texto"></p>
+              <p class="dq-desbloqueio" id="dq-desbloqueio" hidden>Nova página na Meowlex desbloqueada: <strong>O Desafio das Garras</strong>. <a href="lore.html#mapa-interativo">Abrir a lupa no mapa vivo</a></p>
+              <div class="botoes">
+                <button type="button" class="botao ouro" id="dq-baixar">Baixar card para os Stories</button>
+                <button type="button" class="botao contorno" id="dq-compartilhar" hidden>Compartilhar</button>
+                <button type="button" class="botao contorno" id="dq-denovo">Jogar de novo</button>
+              </div>
+              <p class="dq-aviso" id="dq-aviso" role="status"></p>
+            </div>
+            <figure class="dq-card">
+              <img id="dq-card-img" alt="Prévia do card para os Stories com o seu título e a sua pontuação" width="1080" height="1920">
+            </figure>
+          </div>
+          <div class="dq-final">
+            <h3>Gatundo: Reino de Garras está chegando</h3>
+            <p>Prepare seu clã, proteja sua matilha e controle as sombras.</p>
+            <div class="botoes">
+              <a class="botao ouro" href="reino-de-garras.html">Conhecer o Reino de Garras</a>
+              <a class="botao contorno" href="meowlex.html">Voltar ao guia do universo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desligado -->
+        <div class="dq-tela" id="dq-desligado" hidden>
+          <h2>O Desafio está descansando</h2>
+          <p class="intro">Até os gatos mais valentes tiram uma soneca. Volte em breve para testar o que você sabe sobre o Reino de Garras.</p>
+          <div class="botoes">
+            <a class="botao ouro" href="meowlex.html">Ir para o guia do universo</a>
+            <a class="botao contorno" href="reino-de-garras.html">Conhecer o Reino de Garras</a>
+          </div>
+        </div>
+
+        <noscript><p class="intro">Para jogar o Desafio, ative o JavaScript do navegador.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav aria-label="Redes sociais">
+        <a href="https://instagram.com/Gatundos" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@gatundos" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61595617161183" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@Gatundos" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:gatundos@gmail.com">gatundos@gmail.com</a>
+      </nav>
+      <p>Campinas, <span class="pendente">[Razão social], CNPJ [número], [Endereço]</span></p>
+      <p>© 2026 Estúdio Gatundo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="reino-de-garras.js"></script>
+  <script src="quiz-dados.js"></script>
+  <script src="quiz.js"></script>
+  <script>
+    const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
+    const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };
+    b.addEventListener('click', () => abrir(!m.classList.contains('aberto')));
+    m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
+  </script>
+</body>
+</html>
