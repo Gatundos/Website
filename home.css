@@ -794,3 +794,28 @@ h1 .info-i { width: 1.9rem; height: 1.9rem; font-size: 1.15rem; vertical-align: 
 .lenda-dados div { display: flex; gap: 10px; }
 .lenda-dados dt { min-width: 80px; font-weight: 700; color: #e8c9a8; }
 .lenda-dados dd { margin: 0; }
+
+/* ---------- Crônicas da Era das Sombras (cronicas.html) ---------- */
+.cronicas-topo .rdg-vivo span { color: #c9b3e6; }
+.cronicas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; margin-top: 32px; padding: 0; list-style: none; }
+.cronica-cartao { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; height: 100%; padding: 26px 24px 24px; border: 1px solid #6d4a73; border-top: 3px solid var(--ouro); border-radius: 16px; background: linear-gradient(170deg, rgba(255, 244, 220, .08), rgba(0, 0, 0, .35)); color: var(--creme); font: inherit; text-align: left; cursor: pointer; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.cronica-cartao:hover, .cronica-cartao:focus-visible { transform: translateY(-4px); border-color: var(--ouro); box-shadow: 0 12px 26px rgba(0, 0, 0, .5), 0 0 22px rgba(240, 169, 81, .2); outline: none; }
+.cronica-cartao .mestre-exemplo { top: 18px; right: 18px; }
+.cronica-numero { font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #e8c9a8; }
+.cronica-titulo { font: 700 1.3rem/1.25 Cinzel, Georgia, serif; color: var(--ouro); }
+.cronica-epoca { font-size: .9rem; color: #c9b3e6; font-style: italic; }
+.cronica-resumo { line-height: 1.55; }
+.cronica-ler { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--ouro); }
+.cronica-ler::after { content: " →"; }
+.cronica-selada { cursor: default; opacity: .6; border-style: dashed; border-top-style: solid; border-top-color: #6d4a73; }
+.cronica-selada:hover { transform: none; box-shadow: none; border-color: #6d4a73; }
+.cronica-selada .cronica-titulo { color: #c9b3c9; }
+.cronica-lacre { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b3263f, #5c0b1a); box-shadow: inset 0 -3px 6px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .5); }
+.cronica-modal { width: min(780px, 100% - 24px); }
+.cronica-leitura h2 { margin-top: 10px; padding-right: 44px; font: 700 clamp(1.7rem, 3.6vw, 2.4rem)/1.2 Cinzel, Georgia, serif; color: var(--ouro); }
+.cronica-imagem { display: block; width: 100%; max-height: 320px; object-fit: cover; margin-bottom: 20px; border-radius: 12px; border: 2px solid rgba(240, 169, 81, .5); }
+.cronica-meta { margin-top: 8px; font-size: .95rem; color: #c9b3e6; }
+.cronica-corpo { margin-top: 22px; font-size: 1.1rem; line-height: 1.8; }
+.cronica-corpo p + p { margin-top: 1em; }
+.cronica-corpo p:first-child::first-letter { float: left; margin: 6px 10px 0 0; font: 700 3.4rem/0.8 Cinzel, Georgia, serif; color: var(--ouro); }
+.cronica-nav { margin-top: 30px; justify-content: space-between; }

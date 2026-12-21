@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crônicas da Era das Sombras | Contos do universo Gatundo | Estúdio Gatundo</title>
+  <meta name="description" content="Crônicas da Era das Sombras: contos que correm em paralelo aos livros de Gatundo e contam como o Reino de Garras e o Reino dos Miados se formaram.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="index.html"><img src="img/logo.png" alt="" width="48" height="45"><span>Estúdio Gatundo</span></a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <a class="inicio" href="index.html" title="Início"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span class="so-celular">Início</span><span class="so-leitor">Início</span></a>
+        <a href="meowlex.html">Guia do universo</a>
+        <a href="index.html#jogos">Jogos</a>
+        <a href="index.html#eventos">Eventos</a>
+        <a href="index.html#parceiros">Parceiros</a>
+        <a href="index.html#comunidade">Comunidade</a>
+        <a class="botao ouro" href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Ir para a loja</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="rdg mestres-topo cronicas-topo" id="rdg">
+      <div class="rdg-fundo" aria-hidden="true"><div class="rdg-faiscas"></div></div>
+      <div class="container rdg-texto">
+        <p class="rdg-selo">Guia do universo</p>
+        <h1 class="rdg-vivo">Crônicas da Era das Sombras<span>Os contos que correm em paralelo aos livros de Gatundo</span></h1>
+        <p class="rdg-placa">Antes das lendas, houve a escuridão.</p>
+      </div>
+    </section>
+
+    <section class="escuro lenda-secao cronicas-secao">
+      <div class="container">
+        <nav class="lenda-navegacao" aria-label="Guia do universo">
+          <span class="lenda-navegacao-titulo">Guia do universo</span>
+          <a href="meowlex.html">Meowlex</a>
+          <a href="lore.html#mapa-interativo">Mapa vivo</a>
+          <a href="clas.html">Os 16 clãs</a>
+          <a href="lenda-dos-miados.html">Lenda dos Miados</a>
+          <a href="cronicas.html" aria-current="page">Crônicas da Era das Sombras</a>
+          <a href="reino-de-garras.html">Reino de Garras</a>
+          <a href="meowlex.html#glossario">Glossário</a>
+        </nav>
+
+        <h2>O tempo mais escuro dos reinos</h2>
+        <p class="intro">As Crônicas da Era das Sombras são contos que correm em paralelo aos livros do universo de Gatundo e contam um pouco mais de como este mundo se formou. Elas descrevem o período histórico mais melancólico e opressivo do Reino de Garras e do Reino dos Miados.</p>
+        <ol class="cronicas-lista" id="cronicas-lista"></ol>
+        <noscript><p>Ative o JavaScript do navegador para ler as crônicas.</p></noscript>
+
+        <div class="botoes">
+          <a class="botao ouro" href="livros.html">Conhecer os livros</a>
+          <a class="botao contorno" href="meowlex.html#capitulos">Voltar ao guia do universo</a>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="mestre-modal cronica-modal" id="cronica-modal" aria-labelledby="cronica-modal-titulo">
+      <button type="button" class="mestre-fechar" id="cronica-fechar" aria-label="Fechar">×</button>
+      <div id="cronica-conteudo"></div>
+    </dialog>
+  </main>
+
+  <footer>
+    <div class="container">
+      <nav aria-label="Redes sociais">
+        <a href="https://instagram.com/Gatundos" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@gatundos" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61595617161183" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@Gatundos" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:gatundos@gmail.com">gatundos@gmail.com</a>
+      </nav>
+      <p>Campinas, <span class="pendente">[Razão social], CNPJ [número], [Endereço]</span></p>
+      <p>© 2026 Estúdio Gatundo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="reino-de-garras.js"></script>
+  <script src="cronicas-dados.js"></script>
+  <script src="cronicas.js"></script>
+  <script>
+    const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
+    const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };
+    b.addEventListener('click', () => abrir(!m.classList.contains('aberto')));
+    m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
+  </script>
+</body>
+</html>
