@@ -105,7 +105,7 @@ const PRODUTOS = [
     nome: "Batalha de Gatundos",
     descricao: "Partidas de tabuleiro para o bando jogar junto, Crie sua lenda, lidere seu clã e descubra se suas patas aguentam o peso da coroa.",
     preco: "",
-    imagem: "img/Gatundo - Batalha de Gatundo.jpg",
+    imagem: "img/midia-kit/batalha-de-gatundo.jpg",
     pagina: "batalha-de-gatundos.html#caixa-tabuleiro",
     botao: "",
     link: "",
