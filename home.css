@@ -828,3 +828,6 @@ h1 .info-i { width: 1.9rem; height: 1.9rem; font-size: 1.15rem; vertical-align: 
 .cronica-corpo p + p { margin-top: 1em; }
 .cronica-corpo p:first-child::first-letter { float: left; margin: 6px 10px 0 0; font: 700 3.4rem/0.8 Cinzel, Georgia, serif; color: var(--ouro); }
 .cronica-nav { margin-top: 30px; justify-content: space-between; }
+
+/* Botão "Conhecer o jogo" nos cartões de jogos */
+.cartao .botao.conhecer { margin-top: 12px; }

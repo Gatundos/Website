@@ -17,6 +17,7 @@
     if (texto !== undefined) e.textContent = texto;
     return e;
   };
+  const CAPA = 'img/livro-capa.jpg'; // proporção 1 : 1,42 (ex.: 1080 x 1534)
   const LINK_LIVROS = document.currentScript?.dataset.livros || 'livros.html';
   const raiz = el('dialog', 'livro livro-tela');
   raiz.setAttribute('aria-label', 'Livro das Crônicas da Era das Sombras');
@@ -108,11 +109,9 @@
 
   function montarPaginas() {
     const capa = folha('capa');
-    const mold = el('div', 'moldura');
-    mold.append(el('h2', '', 'Crônicas da Era das Sombras'));
-    mold.insertAdjacentHTML('beforeend', LUA);
-    mold.append(el('p', '', 'Estúdio Gatundo'));
-    capa.dentro.append(mold);
+    const arte = el('img', 'capa-arte');
+    arte.src = CAPA; arte.alt = 'Capa: Gatundos, Crônicas da Era das Sombras';
+    capa.dentro.append(arte);
 
     const guarda = folha('guarda');
     const g = el('div', 'centro');
@@ -318,7 +317,7 @@
         typeof CRONICAS === 'undefined' && carregar('cronicas-dados.js'),
         typeof St === 'undefined' && carregar('page-flip.browser.js'),
         Promise.race([
-          Promise.allSettled(['400 18px "Garamond Livro"', 'italic 400 18px "Garamond Livro"', '700 24px Cinzel'].map(f => document.fonts.load(f))),
+          Promise.allSettled([Object.assign(new Image(), { src: CAPA }).decode(), ...['400 18px "Garamond Livro"', 'italic 400 18px "Garamond Livro"', '700 24px Cinzel'].map(f => document.fonts.load(f))]),
           new Promise(r => setTimeout(r, 2500)),
         ]),
       ]);
@@ -355,7 +354,7 @@
     setTimeout(() => {
       raiz.classList.remove('chegando');
       if (raiz.open && livro && atual === 0 && livro.getState() === 'read') virar(1); // a capa se abre sozinha
-    }, 1150);
+    }, 2000);
   }
   raiz.addEventListener('close', () => {
     document.documentElement.classList.remove('livro-aberto');

@@ -4,7 +4,7 @@
 // Página: cronicas.html
 //
 // COMO ADICIONAR UM CONTO
-// - Copie o bloco { ... } do exemplo, cole na lista CRONICAS e troque
+// - Copie um bloco { ... } inteiro, cole na lista CRONICAS e troque
 //   os textos. Não esqueça a vírgula depois de cada bloco.
 // - A ordem da lista é a ordem da página (Conto I, II, III...).
 // - texto: cada parágrafo entre aspas, separados por vírgula.
@@ -12,8 +12,7 @@
 // - imagem (opcional): arquivo em img/cronicas/, sem espaços e sem acentos.
 // - livro (opcional): nome do livro com que o conto se conecta.
 // - Para esconder um conto sem apagar, coloque   ativo: false,
-// - exemplo: true mostra a etiqueta "Exemplo". Apague o conto de exemplo
-//   (ou coloque ativo: false) quando publicar o primeiro conto real.
+// - exemplo: true mostra a etiqueta "Exemplo" (útil para rascunhos).
 // =====================================================================
 
 // Quantos contos aparecem no total. Os que ainda não existem aparecem
@@ -23,14 +22,12 @@ const CRONICAS_TOTAL = 6;
 const CRONICAS = [
   {
     id: "o-silencio-depois-dos-humanos",
-    exemplo: true,
     titulo: "O silêncio depois dos humanos",
     epoca: "Início da Era das Sombras",
     lugar: "Reino de Garras",
     livro: "",
     imagem: "",
     resumo: "Quando o último passo humano ecoou, os animais descobriram que o mundo tinha voz, e que nem toda voz era gentil.",
-    // RASCUNHO de exemplo: troque pelo conto oficial.
     texto: [
       "Ninguém sabe dizer em que noite os humanos partiram. Os mais velhos juram que foi numa lua minguante, quando até os grilos se calaram.",
       "Pela manhã, as casas estavam vazias e as ruas, quietas demais. Foi então que os gatos ouviram pela primeira vez o sussurro das coisas: o portão rangia lembranças, a chaleira chorava saudade, e as páginas dos livros abandonados se mexiam sozinhas.",

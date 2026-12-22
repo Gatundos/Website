@@ -40,6 +40,12 @@ const Catalogo = (() => {
         corpo.append(novo('span', 'em-breve disponivel', 'Disponível'));
       }
     }
+    // Jogos com página própria (campo "pagina"): botão que leva a ela
+    if (p.pagina && tiposDe(p).includes('jogo')) {
+      const a = novo('a', 'botao contorno-vinho conhecer', 'Conhecer o jogo');
+      a.href = p.pagina;
+      corpo.append(a);
+    }
     li.append(img, corpo);
     return li;
   };

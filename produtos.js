@@ -22,6 +22,7 @@
 //   pagina           -> página do site sobre o livro, como "meowlex.html" (opcional).
 //                       Usada nos quadros de livros de cronicas.html. Sem ela, o quadro
 //                       leva ao link de compra ou, se não houver, ao livro em livros.html
+//                       Nos jogos, mostra o botão "Conhecer o jogo" no cartão
 //
 // PARA ADICIONAR UM ITEM
 //   1. Salve a imagem na pasta img (quadrada 800 x 800 para jogos e
@@ -67,6 +68,7 @@ const PRODUTOS = [
     descricao: "Card game de 120 cartas para 2 a 12 jogadores.",
     preco: "R$ 189,90",
     imagem: "img/patadas-instintivas.jpg",
+    pagina: "patadas-instintivas.html",
     botao: "Comprar o card game",
     link: "https://gatundos.lojavirtualnuvem.com.br/produtos/patadas-instintivas-big-1ew2e/",
   },
@@ -80,6 +82,7 @@ const PRODUTOS = [
     descricao: "Partidas multiplayer online para o bando jogar junto, mesmo à distância.",
     preco: "Por assinatura",
     imagem: "img/batalha-digital.jpg",
+    pagina: "batalha-de-gatundos.html",
     botao: "Assinar",
     link: "http://batalhagatundos.com.br/",
   },
@@ -93,6 +96,7 @@ const PRODUTOS = [
     descricao: "Partidas de tabuleiro para o bando jogar junto, Crie sua lenda, lidere seu clã e descubra se suas patas aguentam o peso da coroa.",
     preco: "",
     imagem: "img/Gatundo - Batalha de Gatundo.jpg",
+    pagina: "batalha-de-gatundos.html",
     botao: "",
     link: "",
   },
@@ -145,6 +149,7 @@ const PRODUTOS = [
     descricao: "Um novo jogo do universo Gatundo está afiando as garras.",
     preco: "",
     imagem: "img/Gatundo patadas estrategicas.jpeg",
+    pagina: "patadas-estrategicas.html",
     botao: "",
     link: "",
   },
@@ -158,6 +163,7 @@ const PRODUTOS = [
     descricao: "Novos desafios, ordens de combate e tramas épicas para expandir a sua jornada.",
     preco: "",
     imagem: "img/Gatundo Garras e Gloriav2.jpg",
+    pagina: "garras-e-gloria.html",
     botao: "",
     link: "",
   },
