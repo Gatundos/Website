@@ -12,6 +12,9 @@ const Catalogo = (() => {
   // Endereço de um livro dentro da página Livros, como "livro-o-chamado-do-tear"
   const ancora = p => 'livro-' + p.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+  // Destino fora do site abre em nova aba
+  const externo = url => /^https?:/.test(url);
+
   const novo = (tag, classe, texto) => {
     const e = document.createElement(tag);
     if (classe) e.className = classe;
@@ -40,10 +43,12 @@ const Catalogo = (() => {
         corpo.append(novo('span', 'em-breve disponivel', 'Disponível'));
       }
     }
-    // Jogos com página própria (campo "pagina"): botão que leva a ela
-    if (p.pagina && tiposDe(p).includes('jogo')) {
-      const a = novo('a', 'botao contorno-vinho conhecer', 'Conhecer o jogo');
+    // Botão "Saiba mais": o destino é o campo "pagina" do item
+    if (p.pagina) {
+      const a = novo('a', 'botao contorno-vinho conhecer', 'Saiba mais');
       a.href = p.pagina;
+      a.setAttribute('aria-label', 'Saiba mais sobre ' + p.nome);
+      if (externo(p.pagina)) { a.target = '_blank'; a.rel = 'noopener'; }
       corpo.append(a);
     }
     li.append(img, corpo);
@@ -60,5 +65,5 @@ const Catalogo = (() => {
     return lista;
   };
 
-  return { itens, ancora, cartao, preencher };
+  return { itens, ancora, externo, cartao, preencher };
 })();

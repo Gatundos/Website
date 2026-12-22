@@ -9,4 +9,5 @@ const VIDEOS_JOGOS = {
   "patadas-estrategicas": "",
   "patadas-instintivas": "",
   "garras-e-gloria": "",
+  "aventuras-para-pets": "",
 };

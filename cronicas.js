@@ -58,8 +58,10 @@
   };
   lista.replaceChildren(...livros.map(p => {
     const li = html('li'), a = html('a', 'quadro-livro'), img = html('img'), corpo = html('span', 'quadro-livro-corpo');
-    const compra = !p.pagina && !p.emBreve && p.link;
-    a.href = p.pagina || compra || 'livros.html#' + Catalogo.ancora(p);
+    // Destino que aponta para esta mesma página não serve aqui: usa a loja ou livros.html
+    const pagina = p.pagina && !p.pagina.startsWith('cronicas.html') ? p.pagina : '';
+    const compra = pagina ? Catalogo.externo(pagina) : !p.emBreve && p.link;
+    a.href = pagina || compra || 'livros.html#' + Catalogo.ancora(p);
     if (compra) { a.target = '_blank'; a.rel = 'noopener'; }
     img.alt = ''; img.width = 600; img.height = 600; img.loading = 'lazy';
     img.onerror = () => { img.onerror = null; img.className = 'sem-foto'; img.src = 'img/logo.png'; };

@@ -39,6 +39,8 @@
     b.addEventListener('click', () => { caixa.showModal(); caixa.scrollTop = 0; });
     caixa.querySelector('.mestre-fechar').addEventListener('click', () => caixa.close());
     caixa.addEventListener('click', e => { if (e.target === caixa) caixa.close(); });
+    // Endereço com #id-da-caixa, como batalha-de-gatundos.html#caixa-online, já abre a caixa
+    if (location.hash === '#' + caixa.id) caixa.showModal();
     // Ao fechar, o vídeo para
     caixa.addEventListener('close', () => caixa.querySelectorAll('iframe').forEach(f => { f.src = f.src.replace('autoplay=1', 'autoplay=0'); }));
   });

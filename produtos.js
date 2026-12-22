@@ -19,10 +19,19 @@
 //                       - sem link (""): mostra o selo "Disponível"
 //   ativo: false     -> esconde o item em todas as áreas, sem apagar
 //   etiqueta         -> texto pequeno acima do nome, como "Livro 1" (opcional)
-//   pagina           -> página do site sobre o livro, como "meowlex.html" (opcional).
-//                       Usada nos quadros de livros de cronicas.html. Sem ela, o quadro
-//                       leva ao link de compra ou, se não houver, ao livro em livros.html
-//                       Nos jogos, mostra o botão "Conhecer o jogo" no cartão
+//   pagina           -> DESTINO DO BOTÃO "SAIBA MAIS". Escreva entre as aspas para onde ele leva:
+//                         "reino-de-garras.html"              uma página do site
+//                         "batalha-de-gatundos.html#caixa-online"   uma parte da página
+//                         "https://..."                       outro site (abre em nova aba)
+//                         ""                                  sem botão "Saiba mais"
+//                       Páginas que já existem:
+//                         Jogos: reino-de-garras.html, batalha-de-gatundos.html,
+//                           patadas-instintivas.html, patadas-estrategicas.html, garras-e-gloria.html,
+//                           aventuras-para-pets.html
+//                         Enciclopédia: meowlex.html, lore.html (mapa), clas.html,
+//                           lenda-dos-miados.html, cronicas.html
+//                         Listas: jogos.html, livros.html
+//                       Os quadros de livros de cronicas.html usam o mesmo destino.
 //
 // PARA ADICIONAR UM ITEM
 //   1. Salve a imagem na pasta img (quadrada 800 x 800 para jogos e
@@ -55,6 +64,7 @@ const PRODUTOS = [
     descricao: "Livro físico, cartas e dado para transformar a sala em reino e o seu pet em lenda.",
     preco: "R$ 110,00",
     imagem: "img/aventuras-para-pets.jpg",
+    pagina: "aventuras-para-pets.html",
     botao: "Comprar o kit",
     link: "https://gatundos.lojavirtualnuvem.com.br/produtos/gatundos-aventuras-para-pets-livro-fisico-e-cartas/",
   },
@@ -82,7 +92,7 @@ const PRODUTOS = [
     descricao: "Partidas multiplayer online para o bando jogar junto, mesmo à distância.",
     preco: "Por assinatura",
     imagem: "img/batalha-digital.jpg",
-    pagina: "batalha-de-gatundos.html",
+    pagina: "batalha-de-gatundos.html#caixa-online",
     botao: "Assinar",
     link: "http://batalhagatundos.com.br/",
   },
@@ -96,7 +106,7 @@ const PRODUTOS = [
     descricao: "Partidas de tabuleiro para o bando jogar junto, Crie sua lenda, lidere seu clã e descubra se suas patas aguentam o peso da coroa.",
     preco: "",
     imagem: "img/Gatundo - Batalha de Gatundo.jpg",
-    pagina: "batalha-de-gatundos.html",
+    pagina: "batalha-de-gatundos.html#caixa-tabuleiro",
     botao: "",
     link: "",
   },
@@ -110,6 +120,7 @@ const PRODUTOS = [
     descricao: "A versão digital do livro, para começar a brincar hoje mesmo.",
     preco: "R$ 50,00",
     imagem: "img/aventuras-ebook.jpg",
+    pagina: "aventuras-para-pets.html",
     botao: "Comprar o e-book",
     link: "https://gatundos.lojavirtualnuvem.com.br/produtos/jogo-digital-de-rpg-para-brincar-com-gatos-e-cachorros-aventuras-rapidas-sem-telas-ideais-para-criancas-adultos-e-familias-download-imediato/",
   },
@@ -123,6 +134,7 @@ const PRODUTOS = [
     descricao: "O guerreiro mais fofo de Gatundo, pronto para defender a sua estante.",
     preco: "R$ 59,90",
     imagem: "img/pelucia-filipinho.jpg",
+    pagina: "",
     botao: "Comprar a pelúcia",
     link: "https://gatundos.lojavirtualnuvem.com.br/produtos/gatocavaleiro/",
   },
@@ -136,6 +148,7 @@ const PRODUTOS = [
     descricao: "Para mostrar de que lado você luta, na mesa e fora dela.",
     preco: "R$ 65,00",
     imagem: "img/camiseta-gatundo.png",
+    pagina: "",
     botao: "Comprar a camiseta",
     link: "https://gatundos.lojavirtualnuvem.com.br/produtos/camiseta-gatundo/",
   },
@@ -177,6 +190,7 @@ const PRODUTOS = [
     descricao: "Sistema próprio de RPG brasileiro, com regras acessíveis e suporte para narradores.",
     preco: "",
     imagem: "img/Gatundo Reino de Garras.jpg",
+    pagina: "reino-de-garras.html",
     botao: "",
     link: "",
   },
@@ -192,6 +206,7 @@ const PRODUTOS = [
     descricao: "A saga começa: gatos descobrem magia nas páginas esquecidas, e a primeira profecia é revelada.",
     preco: "",
     imagem: "img/livros/o-chamado-do-tear.jpg",
+    pagina: "cronicas.html",
     botao: "",
     link: "",
   },
@@ -205,6 +220,7 @@ const PRODUTOS = [
     descricao: "A transformação de Gatundo. Guerras territoriais e alianças improváveis.",
     preco: "",
     imagem: "img/livros/a-era-do-veu-fino.jpg",
+    pagina: "cronicas.html",
     botao: "",
     link: "",
   },
@@ -218,6 +234,7 @@ const PRODUTOS = [
     descricao: "O destino do mundo nas patas de heróis improváveis.",
     preco: "",
     imagem: "img/livros/as-guerras-tecidas.jpg",
+    pagina: "cronicas.html",
     botao: "",
     link: "",
   },
@@ -245,6 +262,7 @@ const PRODUTOS = [
     descricao: "Um dos primeiros líderes caninos de Gatundo impõe, com ferocidade, as regras do clã Patas Negras.",
     preco: "",
     imagem: "img/livros/schina-o-velho.jpg",
+    pagina: "cronicas.html",
     botao: "",
     link: "",
   },
@@ -258,6 +276,7 @@ const PRODUTOS = [
     descricao: "O tanque imortal que segura muralhas sozinho contra hordas demoníacas.",
     preco: "",
     imagem: "img/livros/cronicas-do-ultimo-sol.jpg",
+    pagina: "cronicas.html",
     botao: "",
     link: "",
   },
@@ -271,6 +290,7 @@ const PRODUTOS = [
     descricao: "Como salvar a Montanha Branca?",
     preco: "",
     imagem: "img/livros/aventuras-de-flokk.jpg",
+    pagina: "cronicas.html",
     botao: "",
     link: "",
   },
@@ -284,6 +304,7 @@ const PRODUTOS = [
     descricao: "As lições de combate do Mestre Bigódinho.",
     preco: "",
     imagem: "img/livros/fundamentos-da-brutalidade.jpg",
+    pagina: "meowlex.html",
     botao: "",
     link: "",
   },
@@ -297,6 +318,7 @@ const PRODUTOS = [
     descricao: "Mapas detalhados para aumentar a imersão do RPG e descobrir os lugares citados nos livros.",
     preco: "",
     imagem: "img/livros/cartografia-de-gatundo.jpg",
+    pagina: "lore.html",
     botao: "",
     link: "",
   },
