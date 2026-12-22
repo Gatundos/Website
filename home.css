@@ -29,6 +29,10 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); font-weight: 700; line-height: 1.12;
 h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; }
 h3 { font-size: 1.25rem; font-weight: 700; }
 .intro { max-width: 62ch; margin-top: 16px; }
+/* Frases de impacto */
+.frase { margin-top: 12px; font: 700 clamp(1.1rem, 2.2vw, 1.4rem)/1.35 Cinzel, Georgia, serif; text-wrap: balance; }
+.claro .frase { color: var(--vinho); }
+.frase-topo { margin: 0 0 16px; color: var(--ouro); }
 
 section { padding: clamp(56px, 8vw, 96px) 0; }
 .escuro { background: var(--roxo); }
