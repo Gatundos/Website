@@ -7,6 +7,7 @@
   <meta name="description" content="Patadas Instintivas, o card game de 120 cartas do universo Gatundo. Não tem estratégia, tem destino.">
   <link rel="icon" href="img/logo.png">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="livro.css">
   <link rel="stylesheet" href="jogo-pagina.css">
 </head>
 <body class="jogo-pagina jogo-instintivas jogo-lado">
@@ -60,18 +61,32 @@
       </div>
     </section>
 
+    <!-- MANUALZINHO: os textos ficam em manual-dados.js -->
+    <section class="jogo-secao" id="manualzinho">
+      <div class="container">
+        <div class="livro-convite">
+          <button type="button" class="livrinho" data-abrir-manual aria-label="Abrir o manualzinho"><img src="img/manual-capa.jpg" alt="" width="720" height="1022" loading="lazy"></button>
+          <div>
+            <h2>Escutem aqui, seus humanos desprovidos de agilidade</h2>
+            <p>O Conselho Superior de Gatundo decidiu como essa bagunça vai funcionar. Abra o manualzinho e afie as garras.</p>
+            <button type="button" class="botao ouro" data-abrir-manual>Abrir o manualzinho</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="rdg-manifesto">
       <div class="container">
         <h2>O caos felino em números</h2>
         <ul class="jogo-numeros">
           <li><strong>120</strong>cartas na versão BIG</li>
-          <li><strong>2 a 12</strong>jogadores</li>
+          <li><strong>2 a 6</strong>jogadores</li>
           <li><strong>3</strong>modos de jogo</li>
         </ul>
         <div class="grade tres rdg-pilares">
-          <article><h3>O Duelo de Quintal</h3><p><span class="pendente">[como funciona este modo]</span></p></article>
-          <article><h3>A Reunião do Clã</h3><p><span class="pendente">[como funciona este modo]</span></p></article>
-          <article><h3>A Disputa de Tribo</h3><p><span class="pendente">[como funciona este modo]</span></p></article>
+          <article><h3>O Duelo de Quintal</h3><p class="jogo-modo">2 jogadores</p><p>Dois gatos em cima do muro. Ninguém se mexe, só as orelhas. Quem perder suas vidas primeiro (7 ou 9) é derrotado.</p></article>
+          <article><h3>A Reunião do Clã</h3><p class="jogo-modo">3 a 4 jogadores</p><p>A hora do sachê. Muita agitação, mas ainda tem um pouco de ordem. Cada jogador que perder suas vidas (7 ou 9) sai do jogo.</p></article>
+          <article><h3>A Disputa de Tribo</h3><p class="jogo-modo">5 a 6 jogadores</p><p>Alguém ligou o aspirador de pó. Salve-se quem puder! Cada jogador que perder suas vidas (7 ou 9) sai do jogo.</p></article>
         </div>
       </div>
     </section>
@@ -92,11 +107,11 @@
         <p class="frase">Um universo de experiências para você.</p>
         <div class="jogo-outros">
           <a class="rdg-opcao" data-modo href="batalha-de-gatundos.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Batalha de Gatundos</span><span class="rdg-opcao-texto">Online ou no tabuleiro, reúna seu clã e dispute o trono.</span><span class="rdg-etiqueta">Conhecer o jogo</span></a>
-          <a class="rdg-opcao" data-modo href="patadas-estrategicas.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Patadas Estratégicas</span><span class="rdg-opcao-texto">Tabuleiro competitivo pelo controle do território.</span><span class="rdg-etiqueta">Em breve</span></a>
-          <a class="rdg-opcao" data-modo href="reino-de-garras.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Reino de Garras</span><span class="rdg-opcao-texto">O RPG brasileiro do universo Gatundo, vivo a cada passo.</span><span class="rdg-etiqueta">Em breve</span></a>
-          <a class="rdg-opcao" data-modo href="garras-e-gloria.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Garras e Glória</span><span class="rdg-opcao-texto">Ordens de combate e tramas épicas para expandir a sua jornada.</span><span class="rdg-etiqueta">Em breve</span></a>
+          <a class="rdg-opcao" data-modo href="patadas-estrategicas.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Patadas Estratégicas</span><span class="rdg-opcao-texto">Tabuleiro competitivo pelo controle do território.</span><span class="rdg-etiqueta">Conhecer o jogo</span></a>
+          <a class="rdg-opcao" data-modo href="reino-de-garras.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Reino de Garras</span><span class="rdg-opcao-texto">O RPG brasileiro do universo Gatundo, vivo a cada passo.</span><span class="rdg-etiqueta">Conhecer o jogo</span></a>
+          <a class="rdg-opcao" data-modo href="garras-e-gloria.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Garras e Glória</span><span class="rdg-opcao-texto">Ordens de combate e tramas épicas para expandir a sua jornada.</span><span class="rdg-etiqueta">Conhecer o jogo</span></a>
           <a class="rdg-opcao" data-modo href="livros.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Livros e contos</span><span class="rdg-opcao-texto">Sagas, contos e guias para viver o universo Gatundo na leitura.</span><span class="rdg-etiqueta">Ver os livros</span></a>
-          <a class="rdg-opcao" data-modo href="aventuras-para-pets.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Aventuras para Pets</span><span class="rdg-opcao-texto">30 aventuras de 1 dia para jogar com o seu gato ou cachorro.</span><span class="rdg-etiqueta">Conhecer o jogo</span></a>
+          <a class="rdg-opcao" data-modo href="aventuras-para-pets.html" style="text-decoration:none"><span class="rdg-opcao-titulo">Aventuras para Pets</span><span class="rdg-opcao-texto">30 aventuras de 1 dia para jogar com o seu gato ou cachorro.</span><span class="rdg-etiqueta">Conhecer o livro-jogo</span></a>
         </div>
         <div class="botoes">
           <a class="botao contorno" href="jogos.html">Ver todos os jogos</a>
@@ -124,6 +139,9 @@
   <script src="jogos-dados.js"></script>
   <script src="reino-de-garras.js"></script>
   <script src="jogo-pagina.js"></script>
+  <script src="voltar.js"></script>
+  <script src="manual-dados.js"></script>
+  <script src="manual.js"></script>
   <script>
     const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
     const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };

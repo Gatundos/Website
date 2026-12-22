@@ -5,10 +5,10 @@
 // Preços e links de compra não ficam aqui: vêm de produtos.js.
 const VIDEOS_JOGOS = {
   "batalha": "https://youtu.be/yHUDbsNgaP0",
-  "batalha-online": "",
+  "batalha-online": "https://youtu.be/9jfA6Zl0iQE",
   "batalha-tabuleiro": "",
-  "patadas-estrategicas": "",
-  "patadas-instintivas": "",
+  "patadas-estrategicas": "https://youtu.be/Om3p10sok_Q",
+  "patadas-instintivas": "https://youtu.be/6ndzZhz31EQ",
   "garras-e-gloria": "https://youtube.com/shorts/EMO0XAeWaiY",
   "aventuras-para-pets": "",
   "reino-de-garras": "https://youtu.be/nnJe9Tk3PTk",

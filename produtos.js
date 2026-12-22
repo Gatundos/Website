@@ -75,7 +75,7 @@ const PRODUTOS = [
     emBreve: false,
     etiqueta: "",
     nome: "Patadas Instintivas BIG",
-    descricao: "Card game de 120 cartas para 2 a 12 jogadores.",
+    descricao: "Card game de 120 cartas para 2 a 6 jogadores.",
     preco: "R$ 189,90",
     imagem: "img/patadas-instintivas.jpg",
     pagina: "patadas-instintivas.html",
