@@ -257,10 +257,13 @@
 
   // ---------- janela do herói ----------
   const conteudo = document.getElementById('lenda-conteudo');
-  let origem = null;
-  function abrir(id, mudarEndereco) {
+  let origem = null, idAtual = '', abaAtual = 'classe';
+  // Heróis que o Anterior e o Próximo percorrem: os que estão visíveis com a busca e o filtro
+  const naGrade = () => cartoes.filter(([li]) => !li.hidden).map(([, p]) => p.id);
+  function abrir(id, mudarEndereco, aba = 'classe') {
     const p = personagens.find(x => x.id === id);
     if (!p) return;
+    idAtual = id;
     origem = galeria.querySelector(`[data-id="${id}"]`);
     const arte = html('div', 'lenda-arte');
     arte.append(retrato(p, 'mestre-foto grande lenda-foto-grande'));
@@ -292,6 +295,7 @@
       return [chave, b, gerar];
     });
     function escolher(chave) {
+      abaAtual = chave;
       for (const [c, b, gerar] of botoes) {
         const ativo = c === chave;
         b.setAttribute('aria-selected', ativo);
@@ -306,13 +310,23 @@
       const n = e.key === 'Home' ? 0 : e.key === 'End' ? botoes.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + botoes.length) % botoes.length;
       botoes[n][1].focus(); escolher(botoes[n][0]);
     });
-    escolher('classe');
+    escolher(aba);
     info.append(abas, painel);
     conteudo.replaceChildren(arte, info);
-    if (!modal.open) modal.showModal();
+    const ids = naGrade();
+    document.getElementById('heroi-posicao').textContent = ids.includes(id) ? `${ids.indexOf(id) + 1} de ${ids.length}` : '';
+    modal.querySelector('.janela-navegar').hidden = ids.length < 2;
+    abrirJanela(modal, !mudarEndereco);
     modal.scrollTop = 0;
     if (mudarEndereco) history.replaceState(null, '', '#' + id);
   }
+  // Passa para o herói vizinho, mantendo a aba que a pessoa está lendo
+  const vizinho = d => {
+    const ids = naGrade(), i = ids.indexOf(idAtual);
+    abrir(ids[i < 0 ? 0 : (i + d + ids.length) % ids.length], true, abaAtual);
+  };
+  document.getElementById('heroi-anterior').addEventListener('click', () => vizinho(-1));
+  document.getElementById('heroi-proximo').addEventListener('click', () => vizinho(1));
   const fechar = () => modal.close();
   document.getElementById('lenda-fechar').addEventListener('click', fechar);
   modal.addEventListener('click', e => { if (e.target === modal) fechar(); });

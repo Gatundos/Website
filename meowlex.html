@@ -8,6 +8,7 @@
   <link rel="icon" href="img/logo.png">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="livro.css">
+  <link rel="stylesheet" href="jogo-pagina.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -57,6 +58,18 @@
           <a class="cartao capitulo" href="jogos.html"><h3>Jogos</h3><p>Card games, RPG e batalhas online do universo.</p></a>
           <a class="cartao capitulo" href="livros.html"><h3>Livros</h3><p>Sagas, contos e guias para mestres e aventureiros.</p></a>
           <a class="cartao capitulo" href="desafio-reino-de-garras.html" data-quiz hidden><h3>Desafio</h3><p>O quiz do Reino de Garras. Ganhe seu título e mostre nos Stories.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÍDEO: o link fica em jogos-dados.js -->
+    <section class="jogo-secao" id="video">
+      <div class="container">
+        <h2>Conheça a Meowlex em vídeo</h2>
+        <p class="intro">Um passeio rápido pela enciclopédia de Gatundo antes de você abrir o primeiro capítulo.</p>
+        <div class="jogo-video" data-video="meowlex" data-titulo="Vídeo da Meowlex, a enciclopédia de Gatundo">
+          <img src="img/meowlex.jpg" alt="" loading="lazy">
+          <div class="jogo-video-vazio"><span class="jogo-play" aria-hidden="true"></span><span>Vídeo em breve</span></div>
         </div>
       </div>
     </section>
@@ -176,6 +189,8 @@
 
   <script src="quiz-dados.js"></script>
   <script src="livro.js"></script>
+  <script src="jogos-dados.js"></script>
+  <script src="jogo-pagina.js"></script>
   <script>
     // Desafio do Reino de Garras: só aparece se QUIZ_ATIVO = true em quiz-dados.js
     if (typeof QUIZ_ATIVO !== 'undefined' && QUIZ_ATIVO) document.querySelectorAll('[data-quiz]').forEach(el => { el.hidden = false; });

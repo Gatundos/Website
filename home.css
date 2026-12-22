@@ -545,7 +545,8 @@ footer p { margin-top: 8px; font-size: 1rem; }
 .mestre-modal::backdrop { background: rgba(10, 5, 8, .82); backdrop-filter: blur(3px); }
 .mestre-modal[open] { animation: mestre-surgir .35s ease-out; }
 @keyframes mestre-surgir { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-.mestre-fechar { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .35); color: var(--creme); font-size: 1.9rem; line-height: 1; cursor: pointer; }
+/* Fica no canto mesmo quando o conteúdo da janela rola */
+.mestre-fechar { position: sticky; top: 10px; z-index: 2; display: block; margin: calc(10px - clamp(20px, 4vw, 36px)) calc(12px - clamp(20px, 4vw, 36px)) calc(clamp(20px, 4vw, 36px) - 54px) auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(20, 8, 14, .8); color: var(--creme); font-size: 1.9rem; line-height: 1; cursor: pointer; }
 .mestre-fechar:hover, .mestre-fechar:focus-visible { background: var(--vinho); }
 .mestre-conteudo { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(20px, 4vw, 36px); align-items: start; }
 .mestre-foto.grande { margin: 0; border-width: 3px; }
@@ -633,7 +634,7 @@ footer p { margin-top: 8px; font-size: 1rem; }
   .dq-progresso { flex-direction: column; align-items: stretch; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .dq-titulo { animation: none; } }
-.dq button.contorno:not(:hover) { background: transparent; }
+.dq button.contorno:not(:hover), .dq-janela-sair button.contorno:not(:hover) { background: transparent; }
 
 /* ===== Manifesto (Reino de Garras) e selo "regra completa no livro" ===== */
 .rdg-manifesto { background: linear-gradient(180deg, rgba(10, 5, 6, .6), rgba(18, 11, 12, .55)); color: var(--creme); }
@@ -831,3 +832,28 @@ h1 .info-i { width: 1.9rem; height: 1.9rem; font-size: 1.15rem; vertical-align: 
 
 /* Botão "Saiba mais" nos cartões de jogos e livros */
 .cartao .botao.conhecer { margin-top: 12px; }
+
+/* ---------- navegação: Anterior e Próximo nas janelas, sair do quiz ---------- */
+.janela-navegar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.janela-navegar[hidden] { display: none; }
+.janela-navegar button { min-height: 44px; padding: 8px 18px; border: 2px solid var(--ouro); border-radius: 99px; background: none; color: inherit; font: 700 1rem Jakarta, Arial, sans-serif; cursor: pointer; }
+.janela-navegar button:hover { background: var(--ouro); color: var(--noite); }
+.janela-navegar span { font-weight: 600; font-size: .95rem; white-space: nowrap; }
+.ficha .janela-navegar { margin: 0 0 20px; }
+.ficha .janela-navegar button { border-color: var(--vinho); color: var(--vinho); }
+.ficha .janela-navegar button:hover { background: var(--vinho); color: var(--creme); }
+.lenda-modal .janela-navegar { position: sticky; bottom: calc(-1 * clamp(20px, 4vw, 36px)); z-index: 2; margin: 24px calc(-1 * clamp(20px, 4vw, 36px)) calc(-1 * clamp(20px, 4vw, 36px)); padding: 12px clamp(20px, 4vw, 36px); border-top: 1px solid rgba(240, 169, 81, .4); background: #1d0c1c; }
+.dq-sair { min-height: 44px; padding: 8px 18px; border: 1px solid #6d4a73; border-radius: 99px; background: none; color: #e8c9a8; font: 600 .95rem Jakarta, Arial, sans-serif; white-space: nowrap; cursor: pointer; }
+.dq-sair:hover { border-color: var(--ouro); color: var(--ouro); }
+.dq-janela-sair { width: min(480px, 100% - 24px); text-align: center; }
+.dq-janela-sair h2 { color: var(--ouro); }
+.dq-janela-sair p { margin-top: 12px; }
+.dq-janela-sair .botoes { justify-content: center; margin-top: 24px; }
+@media (max-width: 600px) {
+  .dq-progresso { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .dq-progresso .dq-barra { grid-row: 2; grid-column: 1 / -1; }
+  .janela-navegar { gap: 8px; }
+  .janela-navegar button { padding: 8px 14px; }
+}
+/* Lupa da Meowlex: título e Fechar acompanham a lista */
+#mv-meowlex .mv-meowlex-topo { flex-direction: row; position: sticky; top: calc(-1 * clamp(20px, 4vw, 36px)); z-index: 2; margin: calc(-1 * clamp(20px, 4vw, 36px)) calc(-1 * clamp(20px, 4vw, 36px)) 0; padding: 16px clamp(20px, 4vw, 36px); background: #f8ebcf; border-bottom: 1px solid #c9a46b; }

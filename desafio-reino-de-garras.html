@@ -56,6 +56,7 @@
           <div class="dq-progresso">
             <p id="dq-contagem">Pergunta 1 de 10</p>
             <div class="dq-barra" aria-hidden="true"><span id="dq-barra"></span></div>
+            <button type="button" class="dq-sair" id="dq-sair">Sair do desafio</button>
           </div>
           <h2 class="dq-enunciado" id="dq-enunciado" tabindex="-1"></h2>
           <p class="dq-dica" id="dq-dica"></p>
@@ -111,6 +112,14 @@
         <noscript><p class="intro">Para jogar o Desafio, ative o JavaScript do navegador.</p></noscript>
       </div>
     </section>
+    <dialog class="mestre-modal dq-janela-sair" id="dq-janela-sair" aria-labelledby="dq-sair-titulo">
+      <h2 id="dq-sair-titulo">Sair do desafio?</h2>
+      <p>As respostas desta partida serão perdidas.</p>
+      <div class="botoes">
+        <button type="button" class="botao ouro" id="dq-continuar">Continuar jogando</button>
+        <button type="button" class="botao contorno" id="dq-sair-sim">Sair do desafio</button>
+      </div>
+    </dialog>
   </main>
 
   <footer>

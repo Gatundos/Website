@@ -285,7 +285,7 @@
       }
       return li;
     }));
-    dialogo.showModal();
+    abrirJanela(dialogo);
   };
   lupa.addEventListener('click', abrirMeowlex);
   document.getElementById('mv-fechar').addEventListener('click', () => dialogo.close());
@@ -353,7 +353,7 @@
         document.getElementById('selo-lema').textContent = s.lema ? '“' + s.lema + '”' : '';
         document.getElementById('selo-texto').textContent = s.texto;
         figuraSelo(id, document.getElementById('selo-figura'));
-        modalSelo.showModal();
+        abrirJanela(modalSelo);
         desbloquear('selo-' + id);
         atualizarSelos();
       });

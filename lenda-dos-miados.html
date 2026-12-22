@@ -68,6 +68,11 @@
     <dialog class="mestre-modal lenda-modal" id="lenda-modal" aria-labelledby="lenda-modal-nome">
       <button type="button" class="mestre-fechar" id="lenda-fechar" aria-label="Fechar">×</button>
       <div class="lenda-conteudo" id="lenda-conteudo"></div>
+      <div class="janela-navegar" role="group" aria-label="Ver outro herói">
+        <button type="button" id="heroi-anterior">‹ Anterior</button>
+        <span id="heroi-posicao" aria-live="polite"></span>
+        <button type="button" id="heroi-proximo">Próximo ›</button>
+      </div>
     </dialog>
   </main>
 
@@ -86,6 +91,7 @@
   </footer>
 
   <script src="reino-de-garras.js"></script>
+  <script src="voltar.js"></script>
   <script src="lenda-dados.js"></script>
   <script src="lenda.js"></script>
   <script>

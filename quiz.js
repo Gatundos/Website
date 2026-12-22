@@ -41,12 +41,14 @@
   mostrarTela('dq-inicio');
 
   // ---------- partida ----------
+  let noHistorico = false; // a partida ocupa uma entrada do histórico, para o Voltar não sair da página
   let fila = [], atual = 0, acertos = 0, escolhidas = new Set(), respondida = false;
 
   const iniciar = modo => {
     fila = embaralhar(BANCO).slice(0, modo === 'completo' ? BANCO.length : RAPIDO)
       .map(p => ({ ...p, opcoes: embaralhar(p.opcoes) }));
     atual = 0; acertos = 0;
+    if (!noHistorico) { history.pushState(null, ''); noHistorico = true; }
     mostrarTela('dq-pergunta');
     mostrarPergunta();
   };
@@ -147,7 +149,27 @@
     montarCard();
   };
 
-  $('dq-denovo').addEventListener('click', () => { mostrarRecorde(); mostrarTela('dq-inicio'); $('dq-inicio').scrollIntoView({ block: 'start' }); });
+  // ---------- sair da partida ----------
+  const janelaSair = $('dq-janela-sair');
+  const irAoInicio = () => { mostrarRecorde(); mostrarTela('dq-inicio'); $('dq-inicio').scrollIntoView({ block: 'start' }); };
+  const sair = () => {
+    janelaSair.close();
+    if (noHistorico) { noHistorico = false; history.back(); }
+    irAoInicio();
+  };
+  // Só pergunta se já houver alguma resposta para perder
+  const temRespostas = () => !$('dq-pergunta').hidden && (atual > 0 || respondida);
+  $('dq-denovo').addEventListener('click', sair);
+  $('dq-sair').addEventListener('click', () => { temRespostas() ? janelaSair.showModal() : sair(); });
+  $('dq-continuar').addEventListener('click', () => janelaSair.close());
+  $('dq-sair-sim').addEventListener('click', sair);
+  // Botão Voltar do celular ou do navegador
+  addEventListener('popstate', () => {
+    if (!noHistorico) return;
+    if (!temRespostas()) { noHistorico = false; irAoInicio(); return; }
+    history.pushState(null, '');
+    janelaSair.open ? janelaSair.close() : janelaSair.showModal();
+  });
 
   // ---------- card para os Stories (1080 x 1920) ----------
   const carregar = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });

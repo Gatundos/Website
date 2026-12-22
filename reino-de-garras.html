@@ -7,6 +7,7 @@
   <meta name="description" content="Gatundo: Reino de Garras, o RPG do universo Gatundo. Regras, ficha base dos personagens e ficha do mestre em breve.">
   <link rel="icon" href="img/logo.png">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="jogo-pagina.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -45,6 +46,17 @@
         <h2 id="mundo-titulo">O Reino de Garras</h2>
         <p class="rdg-mundo-texto">Os humanos desapareceram. Restou um mundo onde tudo tem alma <button type="button" class="info-i" data-info aria-label="O que é Tudo tem alma?">i</button>, páginas esquecidas moldam civilizações e dezesseis espécies da fauna brasileira e urbana lutam por território, sono seguro e sobrevivência.</p>
         <p class="rdg-mundo-destaque">Entre o Ego Heroico e o Instinto Puro, cada movimento custa fôlego.</p>
+      </div>
+    </section>
+
+    <!-- VÍDEO: o link fica em jogos-dados.js -->
+    <section class="jogo-secao" id="video">
+      <div class="container">
+        <h2>Entre no Reino</h2>
+        <div class="jogo-video" data-video="reino-de-garras" data-titulo="Vídeo de Gatundo: Reino de Garras">
+          <img src="img/Gatundo%20Reino%20de%20Garras.jpg" alt="" loading="lazy">
+          <div class="jogo-video-vazio"><span class="jogo-play" aria-hidden="true"></span><span>Vídeo em breve</span></div>
+        </div>
       </div>
     </section>
 
@@ -118,6 +130,8 @@
   <script src="quiz-dados.js"></script>
   <script src="reino-de-garras.js"></script>
   <script src="tudo-tem-alma.js"></script>
+  <script src="jogos-dados.js"></script>
+  <script src="jogo-pagina.js"></script>
   <script>
     const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
     const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };

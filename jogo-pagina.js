@@ -4,20 +4,25 @@
   const codigo = link => (String(link).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
   const videos = typeof VIDEOS_JOGOS !== 'undefined' ? VIDEOS_JOGOS : {};
   document.querySelectorAll('[data-video]').forEach(area => {
-    const id = codigo(videos[area.dataset.video] || '');
+    const link = videos[area.dataset.video] || '', id = codigo(link);
     if (!id) return;
+    // Shorts são vídeos em pé
+    if (link.includes('/shorts/')) area.classList.add('jogo-video-vertical');
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'jogo-video-play';
     b.setAttribute('aria-label', 'Assistir: ' + area.dataset.titulo);
-    b.innerHTML = '<span class="jogo-play" aria-hidden="true"></span><span>Assistir ao gameplay</span>';
+    b.innerHTML = '<span class="jogo-play" aria-hidden="true"></span><span>Assistir ao vídeo</span>';
     // O YouTube só é carregado depois do clique
     b.addEventListener('click', () => {
+      // Página aberta direto da pasta do computador: o YouTube recusa tocar dentro dela, então abre em outra aba
+      if (location.protocol === 'file:') { open(link, '_blank', 'noopener'); return; }
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
       f.title = area.dataset.titulo;
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
       area.replaceChildren(f);
     });
     area.querySelector('.jogo-video-vazio').replaceWith(b);
@@ -36,11 +41,11 @@
   // Caixas: o cartão com data-caixa="id" abre o <dialog> com esse id
   document.querySelectorAll('[data-caixa]').forEach(b => {
     const caixa = document.getElementById(b.dataset.caixa);
-    b.addEventListener('click', () => { caixa.showModal(); caixa.scrollTop = 0; });
+    b.addEventListener('click', () => { abrirJanela(caixa); caixa.scrollTop = 0; });
     caixa.querySelector('.mestre-fechar').addEventListener('click', () => caixa.close());
     caixa.addEventListener('click', e => { if (e.target === caixa) caixa.close(); });
     // Endereço com #id-da-caixa, como batalha-de-gatundos.html#caixa-online, já abre a caixa
-    if (location.hash === '#' + caixa.id) caixa.showModal();
+    if (location.hash === '#' + caixa.id) abrirJanela(caixa, true);
     // Ao fechar, o vídeo para
     caixa.addEventListener('close', () => caixa.querySelectorAll('iframe').forEach(f => { f.src = f.src.replace('autoplay=1', 'autoplay=0'); }));
   });

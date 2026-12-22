@@ -37,7 +37,7 @@
         <img class="faixa" src="img/clas.jpg" alt="Quatro guerreiros de Gatundo: tigre, lobo, rinoceronte e coruja" width="1024" height="550" loading="lazy">
         <div class="botoes">
           <a class="botao ouro" href="lore.html">Ler as histórias dos clãs</a>
-          <a class="botao contorno" href="index.html">Voltar ao início</a>
+          <a class="botao contorno" href="meowlex.html#capitulos">Voltar ao guia do universo</a>
         </div>
       </div>
     </section>
@@ -48,6 +48,11 @@
     <h2 id="ficha-nome"></h2>
     <p id="ficha-texto"></p>
     <dl id="ficha-dados"></dl>
+    <div class="janela-navegar" role="group" aria-label="Ver outro clã">
+      <button type="button" id="cla-anterior">‹ Anterior</button>
+      <span id="cla-posicao" aria-live="polite"></span>
+      <button type="button" id="cla-proximo">Próximo ›</button>
+    </div>
     <button class="botao vinho" type="button" id="ficha-fechar">Fechar</button>
   </dialog>
 
@@ -71,6 +76,7 @@
     b.addEventListener('click', () => abrir(!m.classList.contains('aberto')));
     m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
   </script>
+  <script src="voltar.js"></script>
   <script src="clas-dados.js"></script>
   <script>
     const ficha = document.getElementById('ficha'), el = id => document.getElementById(id);
@@ -83,6 +89,23 @@
       img.onload = () => { caixa.className = 'brasao'; caixa.replaceChildren(img); };
       img.src = 'img/clas/' + cla.logo;
     };
+    // Preenche a ficha com o clã de número i (o último leva ao primeiro, e vice-versa)
+    let claAtual = 0;
+    const mostrarCla = i => {
+      claAtual = (i + CLAS.length) % CLAS.length;
+      const cla = CLAS[claAtual];
+      brasao(el('ficha-brasao'), cla, claAtual + 1);
+      el('ficha-nome').textContent = cla.nome;
+      el('ficha-texto').textContent = cla.texto;
+      el('ficha-dados').replaceChildren();
+      [['Fundador', cla.fundador], ['Especialidade', cla.especialidade], ['Cores', cla.cores]].forEach(([t, v]) => {
+        if (!v) return;
+        const linha = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = t; dd.textContent = v; linha.append(dt, dd); el('ficha-dados').append(linha);
+      });
+      el('cla-posicao').textContent = `${claAtual + 1} de ${CLAS.length}`;
+      ficha.scrollTop = 0;
+    };
     CLAS.forEach((cla, i) => {
       const li = document.createElement('li'), b = document.createElement('button');
       const s = document.createElement('span'), nome = document.createElement('span');
@@ -91,21 +114,12 @@
       nome.textContent = cla.nome;
       brasao(s, cla, i + 1);
       b.append(s, nome);
-      b.addEventListener('click', () => {
-        brasao(el('ficha-brasao'), cla, i + 1);
-        el('ficha-nome').textContent = cla.nome;
-        el('ficha-texto').textContent = cla.texto;
-        el('ficha-dados').replaceChildren();
-        [['Fundador', cla.fundador], ['Especialidade', cla.especialidade], ['Cores', cla.cores]].forEach(([t, v]) => {
-          if (!v) return;
-          const linha = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-          dt.textContent = t; dd.textContent = v; linha.append(dt, dd); el('ficha-dados').append(linha);
-        });
-        ficha.showModal();
-      });
+      b.addEventListener('click', () => { mostrarCla(i); abrirJanela(ficha); });
       li.append(b);
       el('brasoes').append(li);
     });
+    el('cla-anterior').addEventListener('click', () => mostrarCla(claAtual - 1));
+    el('cla-proximo').addEventListener('click', () => mostrarCla(claAtual + 1));
     el('ficha-fechar').addEventListener('click', () => ficha.close());
     ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
   </script>

@@ -83,6 +83,10 @@
           <ul class="selos-lista" id="selos-lista"></ul>
         </div>
         <p class="mv-creditos">Fronteiras dos biomas aproximadas. Estados: svg-maps/brazil, de Victor Cazanave, licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a> (adaptado).</p>
+        <div class="botoes">
+          <a class="botao ouro" href="meowlex.html#capitulos">Voltar ao guia do universo</a>
+          <a class="botao contorno" href="clas.html">Conhecer os 16 clãs</a>
+        </div>
       </div>
 
       <!-- MAPA EM TELA CHEIA: abre ao clicar no mapa ilustrado do topo -->
@@ -143,6 +147,7 @@
     </div>
   </footer>
 
+  <script src="voltar.js"></script>
   <script src="mapa-brasil.js"></script>
   <script src="lore-dados.js"></script>
   <script src="quiz-dados.js"></script>
@@ -162,7 +167,7 @@
     const zoomMapa = v => { areaMapa.classList.toggle('zoom', v); dicaMapa.textContent = v ? 'Toque no mapa para ver inteiro' : 'Toque no mapa para ampliar'; };
     document.querySelector('.mapa-ilustrado').addEventListener('click', e => {
       if (!telaMapa.showModal) return;
-      e.preventDefault(); zoomMapa(false); telaMapa.showModal();
+      e.preventDefault(); zoomMapa(false); abrirJanela(telaMapa);
       document.documentElement.classList.add('sem-rolagem');
     });
     document.getElementById('mapa-tela-voltar').addEventListener('click', () => telaMapa.close());

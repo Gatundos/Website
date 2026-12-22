@@ -7,6 +7,7 @@
   <meta name="description" content="Conheça os 16 clãs de Gatundo, um universo brasileiro de fantasia em livros, jogos e RPG para quem ama gatos, cães e boas histórias.">
   <link rel="icon" href="img/logo.png">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="jogo-pagina.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -108,6 +109,10 @@
         <ul class="trilho" id="produtos" aria-label="Produtos">
           <li>Veja todos os jogos e livros na <a href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">loja do Estúdio Gatundo</a>.</li>
         </ul>
+        <div class="botoes">
+          <a class="botao vinho" href="jogos.html">Ver todos os jogos</a>
+          <a class="botao contorno-vinho" href="livros.html">Ver livros e contos</a>
+        </div>
       </div>
     </section>
 
@@ -126,6 +131,13 @@
           <a class="botao ouro" href="https://gatundos.lojavirtualnuvem.com.br/" target="_blank" rel="noopener">Ver a loja completa</a>
         </div>
         <img src="img/camiseta-gatundo.png" alt="Camiseta  com o gato Fubá de Gatundo" width="900" height="813" loading="lazy">
+      </div>
+      <!-- VÍDEO DOS PRODUTOS: o link fica em jogos-dados.js -->
+      <div class="container">
+        <div class="jogo-video jogo-video-loja" data-video="produtos" data-titulo="Vídeo dos produtos de Gatundo">
+          <img src="img/produtos.jpg" alt="" loading="lazy">
+          <div class="jogo-video-vazio"><span class="jogo-play" aria-hidden="true"></span><span>Vídeo em breve</span></div>
+        </div>
       </div>
     </section>
 
@@ -231,6 +243,8 @@
   <script src="carrossel.js"></script>
   <script src="parceria.js"></script>
   <script src="tudo-tem-alma.js"></script>
+  <script src="jogos-dados.js"></script>
+  <script src="jogo-pagina.js"></script>
   <script>
     const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
     const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };

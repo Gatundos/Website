@@ -93,7 +93,7 @@
     }
     info.append(botoes);
     conteudo.replaceChildren(retrato(m, 'mestre-foto grande'), info);
-    if (!modal.open) modal.showModal();
+    abrirJanela(modal, !mudarEndereco);
     modal.scrollTop = 0;
     if (mudarEndereco) history.replaceState(null, '', '#' + id);
   }
