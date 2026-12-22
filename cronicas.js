@@ -41,3 +41,36 @@
     lista.append(li);
   }
 })();
+
+// ---------- quadros dos livros ----------
+// Os livros vêm de produtos.js. Cada quadro leva à página do livro (campo "pagina"),
+// ao link de compra ou, sem nenhum dos dois, ao livro em livros.html.
+(() => {
+  const area = document.getElementById('cronicas-livros'), lista = document.getElementById('quadros-livros');
+  if (!area || !lista || typeof Catalogo === 'undefined') return;
+  const livros = Catalogo.itens('livro');
+  if (!livros.length) return;
+  const html = (tag, classe, texto) => {
+    const e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto) e.textContent = texto;
+    return e;
+  };
+  lista.replaceChildren(...livros.map(p => {
+    const li = html('li'), a = html('a', 'quadro-livro'), img = html('img'), corpo = html('span', 'quadro-livro-corpo');
+    const compra = !p.pagina && !p.emBreve && p.link;
+    a.href = p.pagina || compra || 'livros.html#' + Catalogo.ancora(p);
+    if (compra) { a.target = '_blank'; a.rel = 'noopener'; }
+    img.alt = ''; img.width = 600; img.height = 600; img.loading = 'lazy';
+    img.onerror = () => { img.onerror = null; img.className = 'sem-foto'; img.src = 'img/logo.png'; };
+    img.src = p.imagem || 'img/logo.png';
+    if (p.etiqueta && p.etiqueta !== p.nome) corpo.append(html('span', 'cronica-numero', p.etiqueta));
+    corpo.append(html('span', 'cronica-titulo', p.nome));
+    if (p.emBreve) corpo.append(html('span', 'cronica-epoca', 'Em breve'));
+    corpo.append(html('span', 'cronica-ler', compra ? 'Ver na loja' : 'Conhecer'));
+    a.append(img, corpo);
+    li.append(a);
+    return li;
+  }));
+  area.hidden = false;
+})();

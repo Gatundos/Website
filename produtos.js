@@ -5,7 +5,7 @@
 // a linha "tipos" e a linha "carrossel":
 //
 //   tipos: ["jogo"]             -> página JOGOS (jogos.html)
-//   tipos: ["livro"]            -> página LIVROS (livros.html)
+//   tipos: ["livro"]            -> página LIVROS (livros.html) e quadros em cronicas.html
 //   tipos: ["produto"]          -> itens da loja, como pelúcia e camiseta
 //   tipos: ["jogo", "livro"]    -> um item pode estar em mais de uma área
 //
@@ -19,6 +19,9 @@
 //                       - sem link (""): mostra o selo "Disponível"
 //   ativo: false     -> esconde o item em todas as áreas, sem apagar
 //   etiqueta         -> texto pequeno acima do nome, como "Livro 1" (opcional)
+//   pagina           -> página do site sobre o livro, como "meowlex.html" (opcional).
+//                       Usada nos quadros de livros de cronicas.html. Sem ela, o quadro
+//                       leva ao link de compra ou, se não houver, ao livro em livros.html
 //
 // PARA ADICIONAR UM ITEM
 //   1. Salve a imagem na pasta img (quadrada 800 x 800 para jogos e
@@ -222,6 +225,7 @@ const PRODUTOS = [
     descricao: "Experiencie a fura da natureza no nosso Sistema de RPG Brasileiro! Gatundo:reino de Garras é vivo, ele reage a cada passo, cada fôlego e cada ataque.",
     preco: "",
     imagem: "img/livros/Livro Reino de garras.jpeg",
+    pagina: "reino-de-garras.html",
     botao: "",
     link: "",
   },
@@ -300,6 +304,7 @@ const PRODUTOS = [
     descricao: "A filosofia do equilíbrio e as formas de governo de Gatundo.",
     preco: "",
     imagem: "img/livros/meowlex.jpg",
+    pagina: "meowlex.html",
     botao: "",
     link: "",
   },

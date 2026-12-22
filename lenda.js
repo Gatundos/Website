@@ -9,6 +9,7 @@
   }
 
   const NUMEROS = typeof LENDA_MOSTRAR_NUMEROS !== 'undefined' && LENDA_MOSTRAR_NUMEROS;
+  const RARIDADE = typeof LENDA_MOSTRAR_RARIDADE !== 'undefined' && LENDA_MOSTRAR_RARIDADE;
   const MAX = typeof LENDA_MAXIMOS !== 'undefined' ? LENDA_MAXIMOS : { vida: 200, padrao: 10 };
   const TOTAL = Math.max(typeof LENDA_TOTAL !== 'undefined' ? LENDA_TOTAL : 30, 0);
 
@@ -41,7 +42,7 @@
   };
 
   const subtitulo = p => p.titulo || (p.classe && p.classe.nome) || '';
-  const personagens = LENDA_PERSONAGENS.filter(p => p && p.nome && p.ativo !== false).map(p => ({ ...p, id: p.id || slug(p.nome) }));
+  const personagens = LENDA_PERSONAGENS.filter(p => p && p.nome && p.ativo !== false).map(p => ({ ...p, id: p.id || slug(p.nome), raridade: RARIDADE ? p.raridade : '' }));
 
   // ---------- grade de quadrados ----------
   const cartoes = [];

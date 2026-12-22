@@ -67,6 +67,13 @@
         <ol class="cronicas-lista" id="cronicas-lista"></ol>
         <noscript><p>Ative o JavaScript do navegador para ler as crônicas.</p></noscript>
 
+        <!-- Quadros dos livros: vêm de produtos.js (itens com "livro" em tipos e ativo: true) -->
+        <div class="cronicas-livros" id="cronicas-livros" hidden>
+          <h2>Os livros de Gatundo</h2>
+          <p class="intro">As Crônicas correm ao lado destas histórias. Escolha um livro para conhecer.</p>
+          <ul class="quadros-livros" id="quadros-livros"></ul>
+        </div>
+
         <div class="botoes">
           <a class="botao ouro" href="livros.html">Conhecer os livros</a>
           <a class="botao contorno" href="meowlex.html#capitulos">Voltar ao guia do universo</a>
@@ -92,6 +99,8 @@
 
   <script src="reino-de-garras.js"></script>
   <script src="cronicas-dados.js"></script>
+  <script src="produtos.js"></script>
+  <script src="catalogo.js"></script>
   <script src="cronicas.js"></script>
   <script src="livro.js"></script>
   <script>

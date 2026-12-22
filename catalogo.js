@@ -9,6 +9,9 @@ const Catalogo = (() => {
     area === 'carrossel' ? p.carrossel !== false : tiposDe(p).includes(area)
   ));
 
+  // Endereço de um livro dentro da página Livros, como "livro-o-chamado-do-tear"
+  const ancora = p => 'livro-' + p.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
   const novo = (tag, classe, texto) => {
     const e = document.createElement(tag);
     if (classe) e.className = classe;
@@ -51,5 +54,5 @@ const Catalogo = (() => {
     return lista;
   };
 
-  return { itens, cartao, preencher };
+  return { itens, ancora, cartao, preencher };
 })();

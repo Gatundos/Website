@@ -35,6 +35,10 @@ const LENDA_TOTAL = 30;
 // habilidades escondem os números. Mude para true no lançamento.
 const LENDA_MOSTRAR_NUMEROS = false;
 
+// Raridade (Lendário, Épico, Raro, Comum): com false, não aparece em
+// nenhum lugar da página. Mude para true para voltar a mostrar.
+const LENDA_MOSTRAR_RARIDADE = false;
+
 // Valor que enche a barra inteira na ficha.
 const LENDA_MAXIMOS = { vida: 250, padrao: 10 };
 

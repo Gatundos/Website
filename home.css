@@ -811,6 +811,15 @@ h1 .info-i { width: 1.9rem; height: 1.9rem; font-size: 1.15rem; vertical-align: 
 .cronica-selada:hover { transform: none; box-shadow: none; border-color: #6d4a73; }
 .cronica-selada .cronica-titulo { color: #c9b3c9; }
 .cronica-lacre { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #b3263f, #5c0b1a); box-shadow: inset 0 -3px 6px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .5); }
+.cronicas-livros { margin-top: 64px; }
+.quadros-livros { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; margin-top: 28px; padding: 0; list-style: none; }
+.quadro-livro { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 2px solid rgba(240, 169, 81, .55); border-radius: 16px; background: linear-gradient(170deg, rgba(255, 244, 220, .08), rgba(0, 0, 0, .35)); color: var(--creme); text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.quadro-livro:hover, .quadro-livro:focus-visible { transform: translateY(-4px); border-color: var(--ouro); box-shadow: 0 12px 26px rgba(0, 0, 0, .5), 0 0 22px rgba(240, 169, 81, .2); outline: none; }
+.quadro-livro img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--roxo-claro); }
+.quadro-livro img.sem-foto { object-fit: contain; padding: 18%; }
+.quadro-livro-corpo { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 20px 20px; }
+@media (max-width: 600px) { .quadros-livros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .quadro-livro-corpo { padding: 14px; } .quadro-livro .cronica-titulo { font-size: 1.05rem; overflow-wrap: anywhere; } }
+.livro-destaque { outline: 4px solid var(--ouro); outline-offset: 5px; }
 .cronica-modal { width: min(780px, 100% - 24px); }
 .cronica-leitura h2 { margin-top: 10px; padding-right: 44px; font: 700 clamp(1.7rem, 3.6vw, 2.4rem)/1.2 Cinzel, Georgia, serif; color: var(--ouro); }
 .cronica-imagem { display: block; width: 100%; max-height: 320px; object-fit: cover; margin-bottom: 20px; border-radius: 12px; border: 2px solid rgba(240, 169, 81, .5); }
