@@ -7,6 +7,7 @@
   <meta name="description" content="Crônicas da Era das Sombras: contos que correm em paralelo aos livros de Gatundo e contam como o Reino de Garras e o Reino dos Miados se formaram.">
   <link rel="icon" href="img/logo.png">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="livro.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -52,6 +53,17 @@
 
         <h2>O tempo mais escuro dos reinos</h2>
         <p class="intro">As Crônicas da Era das Sombras são contos que correm em paralelo aos livros do universo de Gatundo e contam um pouco mais de como este mundo se formou. Elas descrevem o período histórico mais melancólico e opressivo do Reino de Garras e do Reino dos Miados.</p>
+
+        <!-- Livro folheável: o botão abre o livro em tela cheia (livro.js) -->
+        <div class="livro-convite">
+          <button type="button" class="livrinho" data-abrir-livro aria-label="Abrir o livro das Crônicas"><span>Crônicas da Era das Sombras</span><svg viewBox="0 0 200 200" aria-hidden="true" fill="#f0a951"><circle cx="100" cy="100" r="94" fill="none" stroke="#f0a951" stroke-width="2"/><circle cx="100" cy="100" r="87" fill="none" stroke="#f0a951" stroke-width="1" stroke-dasharray="2 7"/><path d="M118 28a74 74 0 1 0 0 144 60 60 0 1 1 0-144Z" fill="#ffc57c"/><g transform="translate(118 104) scale(.92)"><path d="M0-2c15 0 28 15 28 28 0 11-9 14-16 12-5-1-8-2-12-2s-7 1-12 2c-7 2-16-1-16-12C-28 13-15-2 0-2Z"/><ellipse cx="-29" cy="-8" rx="8" ry="12" transform="rotate(-28 -29 -8)"/><ellipse cx="-11" cy="-23" rx="8.500" ry="13" transform="rotate(-8 -11 -23)"/><ellipse cx="11" cy="-23" rx="8.500" ry="13" transform="rotate(8 11 -23)"/><ellipse cx="29" cy="-8" rx="8" ry="12" transform="rotate(28 29 -8)"/></g></svg></button>
+          <div>
+            <h2>O livro está na estante</h2>
+            <p>Contos que correm em paralelo aos livros de Gatundo. Abra a capa e folheie página por página.</p>
+            <button type="button" class="botao ouro" data-abrir-livro>Abrir o livro</button>
+          </div>
+        </div>
+
         <ol class="cronicas-lista" id="cronicas-lista"></ol>
         <noscript><p>Ative o JavaScript do navegador para ler as crônicas.</p></noscript>
 
@@ -62,10 +74,6 @@
       </div>
     </section>
 
-    <dialog class="mestre-modal cronica-modal" id="cronica-modal" aria-labelledby="cronica-modal-titulo">
-      <button type="button" class="mestre-fechar" id="cronica-fechar" aria-label="Fechar">×</button>
-      <div id="cronica-conteudo"></div>
-    </dialog>
   </main>
 
   <footer>
@@ -85,6 +93,7 @@
   <script src="reino-de-garras.js"></script>
   <script src="cronicas-dados.js"></script>
   <script src="cronicas.js"></script>
+  <script src="livro.js"></script>
   <script>
     const b = document.querySelector('.menu-botao'), m = document.getElementById('menu');
     const abrir = v => { m.classList.toggle('aberto', v); b.setAttribute('aria-expanded', v); };

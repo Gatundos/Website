@@ -1,0 +1,101 @@
+/* Livro folheável das Crônicas. Usa as cores e fontes do site (home.css). */
+@font-face { font-family: Garamond Livro; src: url(fonts/garamond.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Garamond Livro; src: url(fonts/garamond-italico.woff2) format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
+
+.livro { --tinta: #2b1a16; --folha: #f6e8c8; --folha-borda: #d9bd86; --couro: #2a1030; }
+/* tela cheia */
+.livro-aberto { overflow: hidden; }
+.livro-tela { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0 0 18px; border: 0; overflow: hidden auto; color: #fbf0dc; background: linear-gradient(rgba(23, 10, 27, .7), rgba(23, 10, 27, .88)), url(img/livro-biblioteca.jpg) center / cover #170a1b; }
+.livro-tela[open] { display: flex; flex-direction: column; animation: livro-luz .5s ease-out; }
+.livro-tela::backdrop { background: #170a1b; }
+.livro-fechar { position: absolute; z-index: 5; top: 10px; right: 12px; width: 44px; height: 44px; border: 1px solid #a9794a; border-radius: 50%; background: #25112a; color: #fbf0dc; font: 400 1.8rem/1 Jakarta, Arial, sans-serif; cursor: pointer; }
+.livro-fechar:hover { background: #8f1127; }
+.livro-tela.carregando::after { content: "Buscando o livro na estante..."; position: absolute; inset: 0; display: grid; place-items: center; font: 600 1.2rem Cinzel, Georgia, serif; color: #f0a951; pointer-events: none; }
+.livro-tela.carregando .livro-controles { visibility: hidden; }
+.livro-tela.chegando .livro-palco { animation: livro-chega 1s cubic-bezier(.2, .8, .3, 1); }
+@keyframes livro-luz { from { opacity: 0; } }
+@keyframes livro-chega { from { opacity: 0; transform: translateY(45vh) rotate(-9deg) scale(.35); } }
+
+.livro-palco { flex: 1 0 auto; display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 14px 0 26px; }
+.livro-mover { flex: none; transition: transform .7s ease; filter: drop-shadow(0 22px 24px rgba(0, 0, 0, .55)); }
+.livro-medida { position: absolute; left: -9999px; top: 0; visibility: hidden; }
+
+/* necessário para a page-flip */
+.stf__parent { position: relative; display: block; box-sizing: border-box; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stf__wrapper { position: relative; width: 100%; box-sizing: border-box; }
+.stf__block { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; perspective: 2000px; cursor: grab; }
+.stf__item { display: none; position: absolute; transform-style: preserve-3d; }
+.stf__outerShadow, .stf__innerShadow, .stf__hardShadow, .stf__hardInnerShadow { position: absolute; left: 0; top: 0; }
+
+/* folhas */
+.folha { overflow: hidden; background: var(--folha); color: var(--tinta); font-family: "Garamond Livro", Georgia, serif; font-size: var(--letra, 18px); line-height: 1.5; }
+.folha-dentro { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 8% 10% 5%; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(140, 90, 30, .2)); }
+.folha.esq .folha-dentro { box-shadow: inset -26px 0 26px -20px rgba(70, 35, 10, .5); }
+.folha.dir .folha-dentro { box-shadow: inset 26px 0 26px -20px rgba(70, 35, 10, .5); }
+.folha-corpo { flex: 1; min-height: 0; overflow: hidden; }
+.folha-numero { flex: none; padding-top: 8px; text-align: center; font-size: 15px; color: #7a5532; }
+.folha h2, .folha h3 { font-family: Cinzel, Georgia, serif; line-height: 1.2; color: #8f1127; text-wrap: balance; }
+.folha h2 { font-size: 1.5em; }
+.folha h3 { font-size: 1.35em; }
+.folha p { margin: 0; hyphens: auto; }
+.folha .texto p + p { text-indent: 1.3em; }
+.folha .texto p.abre::first-letter { float: left; margin: .06em .1em 0 0; font: 700 3.1em/.8 Cinzel, Georgia, serif; color: #8f1127; }
+.folha .numero-conto { font-style: italic; color: #7a5532; }
+.folha .meta { margin: .3em 0 1em; font-style: italic; color: #7a5532; }
+.folha .conto-imagem { display: block; width: 100%; height: 30%; object-fit: cover; margin-bottom: .8em; border: 1px solid var(--folha-borda); }
+.folha .centro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1em; height: 100%; text-align: center; }
+
+/* sumário */
+.sumario { list-style: none; margin: 1em 0 0; padding: 0; }
+.sumario button { display: flex; align-items: center; gap: .6em; width: 100%; min-height: 46px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--folha-borda); background: none; color: inherit; font: inherit; line-height: 1.2; text-align: left; cursor: pointer; }
+.sumario button > * { pointer-events: none; }
+.sumario button:hover { color: #8f1127; }
+.sumario b { flex: none; width: 2em; font: 700 .85em Cinzel, serif; color: #8f1127; }
+.sumario span { flex: 1; }
+.sumario .fechado { color: #7a5532; font-style: italic; }
+
+/* lacre dos contos que ainda não existem */
+.lacre { width: 5.4em; height: 5.4em; }
+
+/* capa */
+.capa { background: var(--couro); color: #f0a951; }
+.capa .folha-dentro { padding: 6%; background: radial-gradient(ellipse at 50% 35%, #5a2160, #2a1030 65%, #1a081f); box-shadow: inset 14px 0 16px -10px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(240, 169, 81, .25); }
+.capa.verso .folha-dentro { box-shadow: inset -14px 0 16px -10px rgba(0, 0, 0, .8); }
+.moldura { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 9% 7%; border: 2px solid #f0a951; outline: 1px solid rgba(240, 169, 81, .5); outline-offset: -8px; text-align: center; }
+.capa h2 { font-size: calc(var(--larg) * .088); color: #ffc57c; text-shadow: 0 2px 0 #14051a; }
+.capa svg { width: 62%; }
+.capa p { font: 600 calc(var(--larg) * .038)/1.4 Cinzel, serif; color: #f3d3a2; }
+.guarda .folha-dentro { background: #6d1023 radial-gradient(circle at 50% 50%, #8f1127, #4a0a18); color: #ffe2b8; box-shadow: none; }
+.guarda p { font-style: italic; font-size: 1.25em; }
+.guarda a { pointer-events: auto; }
+
+/* controles */
+.livro-controles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.livro-controles button { min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1px solid #a9794a; border-radius: 99px; background: #25112a; color: #fbf0dc; font: 600 1rem/1.2 Jakarta, Arial, sans-serif; cursor: pointer; }
+.livro-controles button:hover:not(:disabled) { border-color: #f0a951; background: #3b1d41; }
+.livro-controles button:disabled { opacity: .4; cursor: default; }
+.livro-controles button[aria-pressed=true] { background: #f0a951; color: #170a1b; }
+.livro-virar { display: flex; align-items: center; gap: 10px; }
+.livro-virar button { font-size: 1.4rem; padding: 4px 16px 8px; }
+.livro-virar output { min-width: 8.5em; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* versão em texto corrido */
+.livro-texto { flex: none; width: min(680px, 100% - 32px); margin: 66px auto 24px; padding: clamp(20px, 5vw, 44px); border-radius: 10px; background: #f6e8c8; color: #2b1a16; font: 1.2rem/1.65 "Garamond Livro", Georgia, serif; text-align: left; }
+.livro-texto h2 { margin-bottom: .4em; font: 700 1.6rem/1.2 Cinzel, serif; color: #8f1127; }
+.livro-texto p + p { margin-top: .8em; }
+.livro-texto article + article { margin-top: 2.5em; }
+.livro [hidden] { display: none; }
+@media (max-width: 600px) { .livro-virar { width: 100%; justify-content: center; } .livro-controles button { padding-inline: 13px; } }
+@media (prefers-reduced-motion: reduce) { .livro-tela[open], .livro-convite .livrinho { animation: none; transition: none; }  .livro-mover { transition: none; } }
+
+/* ---------- convite com o botão, para pôr em qualquer página ---------- */
+.livro-convite { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 64px); max-width: 860px; margin: 0 auto; }
+.livrinho { position: relative; width: clamp(130px, 24vw, 220px); aspect-ratio: 1 / 1.42; padding: 0; border: 0; border-radius: 3px 8px 8px 3px; cursor: pointer; background: radial-gradient(ellipse at 50% 35%, #5a2160, #2a1030 65%, #1a081f); box-shadow: 5px 5px 0 -1px #e9d6ab, 7px 7px 0 -1px #b99a62, 10px 10px 0 -1px #2a1030, 18px 24px 34px rgba(0, 0, 0, .6); transform: rotate(-4deg); transition: transform .35s ease; }
+.livrinho::before { content: ""; position: absolute; inset: 6%; border: 2px solid #f0a951; }
+.livrinho svg { position: absolute; left: 21%; top: 40%; width: 58%; }
+.livrinho span { position: absolute; inset: 13% 10% auto; font: 700 clamp(.8rem, 1.9vw, 1.2rem)/1.2 Cinzel, Georgia, serif; color: #ffc57c; }
+.livrinho:hover, .livro-convite:has(.botao:hover) .livrinho { transform: rotate(0) translateY(-8px) scale(1.03); }
+.livro-convite h2 { color: #f0a951; }
+.livro-convite p { margin: 12px 0 22px; }
+@media (max-width: 600px) { .livro-convite { grid-template-columns: 1fr; justify-items: center; text-align: center; } .livrinho { width: 170px; } }
+.cronicas-secao .livro-convite { margin: 52px auto 20px; }

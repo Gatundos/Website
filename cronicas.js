@@ -1,8 +1,7 @@
 // Página Crônicas da Era das Sombras. Para editar os contos, use cronicas-dados.js.
 (() => {
   const lista = document.getElementById('cronicas-lista');
-  const modal = document.getElementById('cronica-modal');
-  if (!lista || !modal) return;
+  if (!lista) return;
   if (typeof CRONICAS === 'undefined') {
     lista.innerHTML = '<p class="mestres-vazio">Não foi possível carregar cronicas-dados.js. Confira se não falta uma aspa ou vírgula na última alteração.</p>';
     return;
@@ -25,15 +24,14 @@
     if (c) {
       const b = html('button', 'cronica-cartao');
       b.type = 'button';
-      b.dataset.id = c.id;
+      b.dataset.abrirLivro = c.id; // livro.js abre o livro neste conto
       b.setAttribute('aria-haspopup', 'dialog');
       b.append(html('span', 'cronica-numero', 'Conto ' + romano(c.n)));
       if (c.exemplo) b.append(html('span', 'mestre-exemplo', 'Exemplo'));
       b.append(html('span', 'cronica-titulo', c.titulo));
       if (c.epoca) b.append(html('span', 'cronica-epoca', c.epoca));
       if (c.resumo) b.append(html('span', 'cronica-resumo', c.resumo));
-      b.append(html('span', 'cronica-ler', 'Ler o conto'));
-      b.addEventListener('click', () => abrir(c.id, true));
+      b.append(html('span', 'cronica-ler', 'Ler no livro'));
       li.append(b);
     } else {
       const d = html('div', 'cronica-cartao cronica-selada');
@@ -42,49 +40,4 @@
     }
     lista.append(li);
   }
-
-  // ---------- leitura ----------
-  const conteudo = document.getElementById('cronica-conteudo');
-  let origem = null;
-  function abrir(id, mudarEndereco) {
-    const i = contos.findIndex(x => x.id === id);
-    if (i < 0) return;
-    const c = contos[i];
-    origem = lista.querySelector(`[data-id="${id}"]`);
-    const art = html('article', 'cronica-leitura');
-    if (c.imagem) {
-      const img = html('img', 'cronica-imagem');
-      img.src = c.imagem; img.alt = ''; img.loading = 'lazy';
-      img.addEventListener('error', () => img.remove());
-      art.append(img);
-    }
-    art.append(html('p', 'rdg-selo', ['Conto ' + romano(c.n), c.epoca].filter(Boolean).join(' · ')));
-    const t = html('h2', '', c.titulo);
-    t.id = 'cronica-modal-titulo';
-    art.append(t);
-    const meta = [c.lugar && 'Onde: ' + c.lugar, c.livro && 'Ligado ao livro: ' + c.livro].filter(Boolean);
-    if (meta.length) art.append(html('p', 'cronica-meta', meta.join('  ·  ')));
-    const corpo = html('div', 'cronica-corpo');
-    const pars = Array.isArray(c.texto) ? c.texto : String(c.texto || '').split(/\n\s*\n/);
-    pars.filter(p => String(p).trim()).forEach(p => corpo.append(html('p', '', String(p).trim())));
-    if (!corpo.childElementCount) corpo.append(html('p', 'lenda-breve', 'Este conto ainda está sendo escrito.'));
-    art.append(corpo);
-    const nav = html('div', 'botoes cronica-nav');
-    if (contos[i - 1]) { const b = html('button', 'botao contorno', '← Conto anterior'); b.type = 'button'; b.addEventListener('click', () => abrir(contos[i - 1].id, true)); nav.append(b); }
-    if (contos[i + 1]) { const b = html('button', 'botao ouro', 'Próximo conto →'); b.type = 'button'; b.addEventListener('click', () => abrir(contos[i + 1].id, true)); nav.append(b); }
-    if (nav.childElementCount) art.append(nav);
-    conteudo.replaceChildren(art);
-    if (!modal.open) modal.showModal();
-    modal.scrollTop = 0;
-    if (mudarEndereco) history.replaceState(null, '', '#' + c.id);
-  }
-  document.getElementById('cronica-fechar').addEventListener('click', () => modal.close());
-  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-  modal.addEventListener('close', () => {
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    if (origem) origem.focus();
-  });
-  const doEndereco = () => { const id = decodeURIComponent(location.hash.slice(1)); if (contos.some(c => c.id === id)) abrir(id, false); };
-  window.addEventListener('hashchange', doEndereco);
-  doEndereco();
 })();
