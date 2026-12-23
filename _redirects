@@ -1,0 +1,46 @@
+# Endereços antigos do site, que levam à página atual (lido pelo Cloudflare Pages).
+# Uma regra por linha: endereço antigo, endereço novo e 301 (mudança definitiva).
+# Maiúsculas e minúsculas contam, por isso há mais de uma forma de cada endereço.
+# Este arquivo fica na raiz do site, com este nome exato e sem extensão.
+
+# Página Lore
+/Pages/Lore.html /lore 301
+/Pages/Lore /lore 301
+/pages/lore.html /lore 301
+/pages/lore /lore 301
+/pages/Lore.html /lore 301
+/pages/Lore /lore 301
+
+# Página Jogos
+/Pages/Jogos.html /jogos 301
+/Pages/Jogos /jogos 301
+/pages/jogos.html /jogos 301
+/pages/jogos /jogos 301
+/pages/Jogos.html /jogos 301
+/pages/Jogos /jogos 301
+/Pages/Jogosv1.html /jogos 301
+/Pages/Jogosv1 /jogos 301
+
+# Página Eventos (hoje é uma parte da página inicial)
+/Pages/Events.html /#eventos 301
+/Pages/Events /#eventos 301
+/pages/events.html /#eventos 301
+/pages/events /#eventos 301
+/pages/Events.html /#eventos 301
+/pages/Events /#eventos 301
+
+# Página História (heróis, clãs, locais sagrados e tabernas estão na Meowlex)
+/Pages/História.html /meowlex 301
+/Pages/História /meowlex 301
+/pages/história.html /meowlex 301
+/pages/história /meowlex 301
+
+# Pasta antiga sem página
+/Pages/ / 301
+/Pages / 301
+/pages/ / 301
+/pages / 301
+
+# Pasta de rascunho da versão 3.0, com os mesmos nomes de página de hoje
+/novo-layout / 301
+/novo-layout/* /:splat 301
