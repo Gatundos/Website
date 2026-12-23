@@ -158,8 +158,9 @@
 
   // Portal de Campinas: bola azul sempre visível (texto em meowlex-dados.js, id "portal-campinas")
   const [cx_, cy_] = xy(-47.06, -22.91);
-  const portal = el('g', { class: 'mv-portal', transform: `translate(${cx_.toFixed(1)},${cy_.toFixed(1)})`, role: 'button', tabindex: '0', 'aria-label': 'Campinas, um dos portais para Gatundo' }, svg);
+  const portal = el('g', { class: 'mv-portal', transform: `translate(${cx_.toFixed(1)},${cy_.toFixed(1)})`, role: 'button', tabindex: '0', 'aria-label': 'Campinas, um dos portais para Gatundo. Atravessar para o mapa do Reino' }, svg);
   portal.dataset.alvo = 'portal-campinas';
+  el('circle', { r: 26, fill: 'transparent' }, portal); // área de toque maior, para o celular
   el('circle', { r: 14, class: 'mv-portal-onda' }, portal);
   el('circle', { r: 7, class: 'mv-portal-bola' }, portal);
   el('circle', { r: 2.6, class: 'mv-portal-brilho', cx: -2, cy: -2 }, portal);
@@ -498,6 +499,27 @@
     mostrar([html('p', 'painel-tipo', 'Meowlex'), html('h3', '', p.titulo), html('p', '', p.texto)], rolar);
   }
 
+  // Portal de Campinas: única entrada do mapa do Reino (mapa-do-reino.html).
+  // A página confere a marca "gatundo-portal"; sem ela, devolve o visitante para cá.
+  // Não criar link para ela em menus ou em outras páginas.
+  let atravessando = false;
+  function atravessarPortal() {
+    if (atravessando) return;
+    try { sessionStorage.setItem('gatundo-portal', 'campinas'); } catch (e) {}
+    atravessando = true;
+    const r = portal.querySelector('.mv-portal-bola').getBoundingClientRect();
+    const clarao = html('div', 'mv-travessia');
+    clarao.style.setProperty('--x', r.left + r.width / 2 + 'px');
+    clarao.style.setProperty('--y', r.top + r.height / 2 + 'px');
+    document.body.append(clarao);
+    setTimeout(() => { location.href = 'mapa-do-reino.html'; }, calmo ? 0 : 650);
+  }
+  // Ao voltar do mapa do Reino, o navegador pode reabrir a página como estava
+  addEventListener('pageshow', () => {
+    atravessando = false;
+    document.querySelectorAll('.mv-travessia').forEach(c => c.remove());
+  });
+
   let viajando = false;
   function viajar(i, origem) {
     if (viajando) return;
@@ -524,7 +546,9 @@
     if (alvo.dataset.rota !== undefined) { const i = +alvo.dataset.rota; viajar(i, selecionado === ROTAS_[i].para ? ROTAS_[i].para : ROTAS_[i].de); return; }
     const id = alvo.dataset.alvo;
     if (id === 'rosa-dos-ventos') { rosa.classList.remove('girou'); void rosa.getBBox(); rosa.classList.add('girou'); }
-    if (BIOMAS[id]) abrirBioma(id, null, rolar); else abrirExtra(id, rolar);
+    if (BIOMAS[id]) abrirBioma(id, null, rolar);
+    else if (id === 'portal-campinas') { abrirExtra(id, false); atravessarPortal(); }
+    else abrirExtra(id, rolar);
   };
   svg.addEventListener('click', e => {
     const a = e.target.closest('[data-alvo], [data-rota], [data-uf]');

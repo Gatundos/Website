@@ -457,7 +457,10 @@ footer p { margin-top: 8px; font-size: 1rem; }
 .mv-portal-texto { font: 600 8.5px Jakarta, Arial, sans-serif; fill: #1d4f94; paint-order: stroke; stroke: rgba(255, 250, 238, .95); stroke-width: 2.5px; }
 .mv-portal:hover .mv-portal-bola, .mv-portal:focus-visible .mv-portal-bola { fill: #4b98ff; }
 .mv-portal:focus-visible .mv-portal-onda { stroke: #fff; }
-@media (prefers-reduced-motion: reduce) { .mv-portal-onda { animation: none; opacity: .5; } }
+/* Clarão azul ao atravessar o portal de Campinas */
+.mv-travessia { position: fixed; inset: 0; z-index: 9999; background: radial-gradient(circle at var(--x) var(--y), #e6f2ff, #2f7de1 45%, #12386e); clip-path: circle(0 at var(--x) var(--y)); animation: mv-travessia .65s ease-in forwards; }
+@keyframes mv-travessia { to { clip-path: circle(150vmax at var(--x) var(--y)); } }
+@media (prefers-reduced-motion: reduce) { .mv-portal-onda { animation: none; opacity: .5; } .mv-travessia { animation: none; } }
 .mv-nau { cursor: pointer; outline: none; }
 .mv-nau-corpo { animation: mv-balanco 3.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
 @keyframes mv-balanco { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-2px); } }
