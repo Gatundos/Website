@@ -111,6 +111,9 @@ section { padding: clamp(56px, 8vw, 96px) 0; }
 .loja img { border-radius: 18px; width: 100%; }
 .precos { margin: 24px 0 32px; max-width: 420px; }
 .precos li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .28); font-weight: 600; }
+.precos a { flex: 1; display: flex; justify-content: space-between; margin: -12px 0; padding: 12px 0; text-decoration: none; transition: color .2s; }
+.precos a span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.precos a:hover { color: #ffc57c; }
 
 .evento { border: 1px solid #6d4a73; border-radius: 16px; padding: 24px; }
 .evento h3 { margin: 12px 0 8px; }

@@ -28,7 +28,7 @@
 
 const MESTRES = [
   {
-    ativo: true,
+    ativo: false,
     exemplo: true,
     nome: "Nome do Mestre",
     foto: "img/mestres/Mesa de Rpg.jpeg",
@@ -39,7 +39,7 @@ const MESTRES = [
     mesa: "",
   },
   {
-    ativo: true,
+    ativo: false,
     exemplo: true,
     nome: "Nome da Mestra",
     foto: "img/mestres/Mesa de Rpg.jpeg",
