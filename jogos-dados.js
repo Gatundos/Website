@@ -9,7 +9,7 @@ const VIDEOS_JOGOS = {
   "batalha-tabuleiro": "",
   "patadas-estrategicas": "https://youtu.be/Om3p10sok_Q",
   "patadas-instintivas": "https://youtu.be/6ndzZhz31EQ",
-  "garras-e-gloria": "https://youtube.com/shorts/EMO0XAeWaiY",
+  "garras-e-gloria": "https://youtu.be/_JSJcc9uwjU",
   "aventuras-para-pets": "",
   "reino-de-garras": "https://youtu.be/nnJe9Tk3PTk",
   "meowlex": "https://youtube.com/shorts/LqOAWe_HR_Y", // meowlex.html
