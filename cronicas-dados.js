@@ -41,7 +41,7 @@ const CRONICAS = [
     epoca: "Durante a era das sombras",
     lugar: "Reino de Garras",
     livro: "Chamado do Tear",
-    imagem: "img/livro-capa.jpg",
+    imagem: "",
     resumo: "Puca segue Arana até o Reino de Garras. Guarda uma biblioteca, fecha a porta e sai para consertar rasgos na realidade",
     texto: [
       "Por este feitiço, eu invoco o poder de um milhão de gatos! Transforme este lugar em um reino felino, onde eu possa encontrar meu humano!\"",
