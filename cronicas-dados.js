@@ -34,4 +34,17 @@ const CRONICAS = [
       "Assim começou a Era das Sombras. Um tempo de fome, de medo e de clãs que nasciam do nada, cada um jurando proteger os seus. E, em algum lugar, guardado sob poeira e raízes, o Livro Sagrado esperava para ser encontrado.",
     ],
   },
+  {
+    ativo: true,
+    id: "o-silencio-depois-dos-humanos-my1nny8a",
+    titulo: "Entrando no portal de Gatundo",
+    epoca: "Durante a era das sombras",
+    lugar: "Reino de Garras",
+    livro: "Chamado do Tear",
+    imagem: "img/livro-capa.jpg",
+    resumo: "Puca segue Arana até o Reino de Garras. Guarda uma biblioteca, fecha a porta e sai para consertar rasgos na realidade",
+    texto: [
+      "Por este feitiço, eu invoco o poder de um milhão de gatos! Transforme este lugar em um reino felino, onde eu possa encontrar meu humano!\"",
+    ],
+  },
 ];
