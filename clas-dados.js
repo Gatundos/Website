@@ -89,7 +89,7 @@ const CLAS = [
   },
   {
     nome: "Cães Uivantes",
-    imagem: "",
+    imagem: "img/clas/caes-uivantes.webp",
     texto: "Onde começam as aventuras dos cachorros.",
     fundador: "", especialidade: "", cores: "",
     especie: "Cães Peludos", biomas: "Pampa e Cerrado", governo: "",
