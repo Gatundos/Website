@@ -44,6 +44,7 @@
   </main>
 
   <dialog class="ficha ficha-cla" id="ficha" aria-labelledby="ficha-nome">
+    <img class="ficha-faixa" id="ficha-faixa" alt="" width="1680" height="350" hidden>
     <span class="estandarte" id="ficha-estandarte"></span>
     <h2 id="ficha-nome"></h2>
     <p id="ficha-texto"></p>
@@ -95,11 +96,20 @@
     };
     // Só os clãs com nome abrem a ficha; os outros aparecem como "Clã por revelar"
     const revelados = CLAS.filter(cla => cla.nome);
+    // A faixa deitada fica no topo da ficha; sem ela, aparece o estandarte em pé
+    const mostrarFaixa = v => {
+      ficha.classList.toggle('com-faixa', v);
+      el('ficha-faixa').hidden = !v;
+      el('ficha-estandarte').hidden = v;
+    };
+    el('ficha-faixa').addEventListener('error', () => mostrarFaixa(false));
     // Preenche a ficha com o clã de número i (o último leva ao primeiro, e vice-versa)
     let claAtual = 0;
     const mostrarCla = i => {
       claAtual = (i + revelados.length) % revelados.length;
       const cla = revelados[claAtual];
+      mostrarFaixa(!!cla.faixa);
+      if (cla.faixa) el('ficha-faixa').src = cla.faixa;
       estandarte(el('ficha-estandarte'), cla, 'Estandarte em breve');
       el('ficha-nome').textContent = cla.nome;
       el('ficha-texto').textContent = cla.texto;

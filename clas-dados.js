@@ -1,11 +1,14 @@
 // Textos dos 16 clãs. Edite entre as aspas; campo vazio não aparece na página.
 // Clã sem nome aparece como "Clã por revelar" e não abre ficha.
 // Estandartes: salve em img/clas/ (em pé, fundo transparente) e escreva o caminho em "imagem".
+// Faixas: a versão deitada, com as tochas, fica em img/clas/faixas/ (campo "faixa") e abre a ficha
+// do clã. Sem faixa, a ficha mostra o estandarte em pé.
 // O gerador de posts também usa esta lista: clã com estandarte aparece lá sozinho.
 const CLAS = [
   {
     nome: "Miaulus",
     imagem: "img/clas/miaulus.webp",
+    faixa: "img/clas/faixas/miaulus.webp",
     texto: "Sempre um passo à frente e nunca ouvidos chegando.",
     fundador: "Puca", especialidade: "Ataques rápidos, furtividade e leitura profética", cores: "Azul e prata",
     especie: "Gatos", biomas: "Mata Atlântica, Amazônia e Caatinga", governo: "Concordância do Equilíbrio",
@@ -13,6 +16,7 @@ const CLAS = [
   {
     nome: "Patas Negras",
     imagem: "img/clas/patas-negras.webp",
+    faixa: "img/clas/faixas/patas-negras.webp",
     texto: "Quando a conversa acaba, a força resolve. Às vezes, a conversa nem começa.",
     fundador: "Schina, o Velho", especialidade: "Força e brutalidade", cores: "Vermelho e preto",
     especie: "Cães Pretos", biomas: "Mata Atlântica e Pampa", governo: "Concordância do Equilíbrio",
@@ -20,6 +24,7 @@ const CLAS = [
   {
     nome: "Clãoramelo",
     imagem: "img/clas/claoramelo.webp",
+    faixa: "img/clas/faixas/claoramelo.webp",
     texto: "Todo Caramelo tem doçura no coração.",
     fundador: "Adolfinho e Bolinha", especialidade: "Conexões, magia e igualdade", cores: "Marrom, verde e preto",
     especie: "Cães Caramelo", biomas: "Mata Atlântica", governo: "Concordância do Equilíbrio",
@@ -27,6 +32,7 @@ const CLAS = [
   {
     nome: "Clã de Milhares",
     imagem: "img/clas/cla-de-milhares.webp",
+    faixa: "img/clas/faixas/cla-de-milhares.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Formigas", biomas: "Amazônia e Cerrado", governo: "",
@@ -34,6 +40,7 @@ const CLAS = [
   {
     nome: "Samuranhas",
     imagem: "img/clas/samuranhas.webp",
+    faixa: "img/clas/faixas/samuranhas.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Aranhas", biomas: "Amazônia e Caatinga", governo: "Entre a Concordância e a Neutralidade",
@@ -41,6 +48,7 @@ const CLAS = [
   {
     nome: "Lagar&Tixa",
     imagem: "img/clas/lagar-e-tixa.webp",
+    faixa: "img/clas/faixas/lagar-e-tixa.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Lagartixa", biomas: "Amazônia e Mata Atlântica", governo: "",
@@ -48,6 +56,7 @@ const CLAS = [
   {
     nome: "Escórnum",
     imagem: "img/clas/escornum.webp",
+    faixa: "img/clas/faixas/escornum.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "", biomas: "Caatinga", governo: "Dominação Absoluta",
@@ -55,6 +64,7 @@ const CLAS = [
   {
     nome: "KikiWi",
     imagem: "img/clas/kikiwi.webp",
+    faixa: "img/clas/faixas/kikiwi.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Bem-te-vi", biomas: "Cerrado", governo: "Concordância do Equilíbrio",
@@ -62,6 +72,7 @@ const CLAS = [
   {
     nome: "Tabéérneiros",
     imagem: "img/clas/tabeerneiros.webp",
+    faixa: "img/clas/faixas/tabeerneiros.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Bodes", biomas: "Mata Atlântica e Caatinga", governo: "Concordância do Equilíbrio",
@@ -69,6 +80,7 @@ const CLAS = [
   {
     nome: "Clupim Ventre Dourado",
     imagem: "img/clas/clupim.webp",
+    faixa: "img/clas/faixas/clupim.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Cupins", biomas: "Cerrado", governo: "",
@@ -76,6 +88,7 @@ const CLAS = [
   {
     nome: "Escolares Lagartildo",
     imagem: "img/clas/lagartildo.webp",
+    faixa: "img/clas/faixas/lagartildo.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Lagartos e iguanas", biomas: "Amazônia e Caatinga", governo: "Concordância do Equilíbrio",
@@ -83,6 +96,7 @@ const CLAS = [
   {
     nome: "Cultivadores do Abismo",
     imagem: "img/clas/cultivadores-do-abismo.webp",
+    faixa: "img/clas/faixas/cultivadores-do-abismo.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "", biomas: "", governo: "",
@@ -90,6 +104,7 @@ const CLAS = [
   {
     nome: "Cães Uivantes",
     imagem: "img/clas/caes-uivantes.webp",
+    faixa: "img/clas/faixas/caes-uivantes.webp",
     texto: "Onde começam as aventuras dos cachorros.",
     fundador: "", especialidade: "", cores: "",
     especie: "Cães Peludos", biomas: "Pampa e Cerrado", governo: "",
@@ -97,6 +112,7 @@ const CLAS = [
   {
     nome: "",
     imagem: "",
+    faixa: "",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "", biomas: "", governo: "",
@@ -104,6 +120,7 @@ const CLAS = [
   {
     nome: "",
     imagem: "",
+    faixa: "",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "", biomas: "", governo: "",
@@ -111,6 +128,7 @@ const CLAS = [
   {
     nome: "",
     imagem: "",
+    faixa: "",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "", biomas: "", governo: "",

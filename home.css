@@ -109,17 +109,21 @@ button.estandarte-item:hover .brasao-nome { color: #ffc57c; }
 .ficha dl div { padding: 10px 0; border-top: 1px solid var(--borda-clara); }
 .ficha dt { font-weight: 700; color: var(--vinho); }
 .ficha :focus-visible { outline-color: var(--vinho); }
+/* Ficha do clã com a faixa deitada no topo, de borda a borda */
+.ficha-faixa { display: block; width: calc(100% + 64px); max-width: none; height: auto; margin: -32px -32px 24px; border-bottom: 2px solid var(--ouro); }
+.ficha-faixa[hidden], .estandarte[hidden] { display: none; }
 /* Ficha do clã: estandarte à esquerda e texto à direita quando há espaço */
 @media (min-width: 720px) {
   .ficha-cla { width: min(820px, 100% - 32px); }
-  .ficha-cla[open] { display: grid; grid-template-columns: 290px 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: 36px; }
-  .ficha-cla > * { grid-column: 2; }
-  .ficha-cla > h2 { grid-row: 2; }
-  .ficha-cla > #ficha-texto { grid-row: 3; }
-  .ficha-cla > dl { grid-row: 4; }
-  .ficha-cla > .janela-navegar { grid-row: 5; }
-  .ficha-cla > #ficha-fechar { grid-row: 6; align-self: start; justify-self: center; }
-  .ficha-cla > .estandarte { grid-column: 1; grid-row: 1 / -1; align-self: center; width: 100%; margin: 0; }
+  .ficha-cla.com-faixa dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+  .ficha-cla[open]:not(.com-faixa) { display: grid; grid-template-columns: 290px 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: 36px; }
+  .ficha-cla:not(.com-faixa) > * { grid-column: 2; }
+  .ficha-cla:not(.com-faixa) > h2 { grid-row: 2; }
+  .ficha-cla:not(.com-faixa) > #ficha-texto { grid-row: 3; }
+  .ficha-cla:not(.com-faixa) > dl { grid-row: 4; }
+  .ficha-cla:not(.com-faixa) > .janela-navegar { grid-row: 5; }
+  .ficha-cla:not(.com-faixa) > #ficha-fechar { grid-row: 6; align-self: start; justify-self: center; }
+  .ficha-cla:not(.com-faixa) > .estandarte { grid-column: 1; grid-row: 1 / -1; align-self: center; width: 100%; margin: 0; }
 }
 
 .loja { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
