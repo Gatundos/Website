@@ -122,3 +122,21 @@
 .jogo-redes .botao { padding: 9px 18px; }
 .jogo-outros { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 36px; }
 .jogo-outros > * { flex: 1 1 300px; }
+
+/* Gatundo: O Coliseu e Reino de Garras: Conquista */
+.jogo-coliseu .rdg-imagem { background-image: url(img/coliseu-fundo.png); background-position: center bottom; image-rendering: pixelated; }
+.jogo-coliseu .rdg-imagem::after { background: linear-gradient(180deg, rgba(20, 9, 8, .5), rgba(20, 9, 8, .6) 60%, rgba(10, 5, 6, .88)); }
+.jogo-conquista .rdg-imagem { background-image: url(img/conquista-fundo.jpg); }
+.jogo-conquista .rdg-imagem::after { background: linear-gradient(180deg, rgba(5, 18, 14, .55), rgba(5, 14, 11, .68) 60%, rgba(6, 8, 7, .9)); }
+.jogo-logo { width: min(440px, 100%); height: auto; margin: 0 auto; filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .65)); }
+.jogo-pixel, .jogo-pixel img { image-rendering: pixelated; }
+.conquista-clas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 22px; margin: 32px 0 0; padding: 0; list-style: none; }
+.conquista-clas li { overflow: hidden; border: 2px solid rgba(240, 169, 81, .55); border-radius: 16px; background: linear-gradient(160deg, #16352b, #0b1712); }
+.conquista-clas img { display: block; width: 100%; height: auto; }
+.conquista-clas div { padding: 22px 24px 26px; }
+.conquista-clas h3 { font: 700 1.4rem/1.2 Cinzel, Georgia, serif; color: var(--ouro); }
+.conquista-clas span { font-weight: 700; color: #a9d8c0; }
+.conquista-clas p { margin-top: 10px; }
+@media (max-width: 560px) { .conquista-clas { gap: 14px; } .conquista-clas li { display: grid; grid-template-columns: 42% 1fr; } .conquista-clas img { height: 100%; object-fit: cover; } .conquista-clas div { padding: 14px 16px; } .conquista-clas h3 { font-size: 1.1rem; } .conquista-clas p { margin-top: 6px; font-size: .92rem; line-height: 1.4; } }
+.jogo-legenda { margin-top: 14px; font-size: .95rem; color: #ffd9a3; }
+@media (max-width: 760px) { .jogo-logo { order: -1; width: min(250px, 66vw); } .jogo-coliseu .jogo-galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

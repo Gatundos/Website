@@ -11,6 +11,8 @@ const VIDEOS_JOGOS = {
   "patadas-instintivas": "https://youtu.be/6ndzZhz31EQ",
   "garras-e-gloria": "https://youtu.be/_JSJcc9uwjU",
   "aventuras-para-pets": "",
+  "coliseu": "",
+  "conquista": "", // reino-de-garras-conquista.html
   "reino-de-garras": "https://youtu.be/nnJe9Tk3PTk",
   "meowlex": "https://youtube.com/shorts/LqOAWe_HR_Y", // meowlex.html
   "produtos": "https://youtu.be/nJQdVh6-ONo", // página inicial, área da loja
