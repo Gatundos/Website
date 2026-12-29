@@ -73,6 +73,15 @@
   .container > .intro:has(~ .jogo-video-vertical) { grid-area: 3 / 1; }
   .container > .jogo-video-vertical { grid-area: 1 / 2 / 5 / 3; margin-top: 0; }
 }
+/* Dois trailers lado a lado, com a mesma altura; no celular, um embaixo do outro */
+.jogo-trailers { display: flex; justify-content: center; gap: clamp(16px, 2.4vw, 28px); margin-top: 32px; }
+.jogo-trailers .jogo-video { flex: 16 1 0; min-width: 0; margin: 0; }
+.jogo-trailers .jogo-video-vertical { flex-grow: 5.0625; width: auto; max-width: 360px; }
+@media (max-width: 760px) {
+  .jogo-trailers { flex-direction: column; align-items: center; }
+  .jogo-trailers .jogo-video { flex: none; width: 100%; }
+  .jogo-trailers .jogo-video-vertical { width: min(360px, 100%); }
+}
 .jogo-video-loja { max-width: 900px; margin: clamp(36px, 5vw, 56px) auto 0; }
 
 /* Manualzinho folheável (manual.js, com a base de livro.css) */

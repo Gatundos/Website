@@ -3,23 +3,37 @@
   // Vídeos: usa os links de jogos-dados.js
   const codigo = link => (String(link).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
   const videos = typeof VIDEOS_JOGOS !== 'undefined' ? VIDEOS_JOGOS : {};
+  // Segundo trailer: o nome terminado em "-2" em jogos-dados.js. A galeria de imagens continua com um vídeo só.
+  document.querySelectorAll('[data-video]').forEach(area => {
+    const nome = area.dataset.video, dois = nome + '-2';
+    if (!codigo(videos[dois] || '') || area.closest('.jogo-galeria')) return;
+    if (!codigo(videos[nome] || '')) { area.dataset.video = dois; return; } // só o segundo tem link: ele ocupa a área
+    const dupla = document.createElement('div'), outro = area.cloneNode(true);
+    dupla.className = 'jogo-trailers';
+    outro.dataset.video = dois;
+    area.dataset.trailer = 'Trailer 1';
+    outro.dataset.trailer = 'Trailer 2';
+    area.replaceWith(dupla);
+    dupla.append(area, outro);
+  });
   document.querySelectorAll('[data-video]').forEach(area => {
     const link = videos[area.dataset.video] || '', id = codigo(link);
     if (!id) return;
     // Shorts são vídeos em pé
     if (link.includes('/shorts/')) area.classList.add('jogo-video-vertical');
+    const trailer = area.dataset.trailer, titulo = (trailer ? trailer + ': ' : '') + area.dataset.titulo;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'jogo-video-play';
-    b.setAttribute('aria-label', 'Assistir: ' + area.dataset.titulo);
-    b.innerHTML = '<span class="jogo-play" aria-hidden="true"></span><span>Assistir ao vídeo</span>';
+    b.setAttribute('aria-label', 'Assistir: ' + titulo);
+    b.innerHTML = '<span class="jogo-play" aria-hidden="true"></span><span>' + (trailer || 'Assistir ao vídeo') + '</span>';
     // O YouTube só é carregado depois do clique
     b.addEventListener('click', () => {
       // Página aberta direto da pasta do computador: o YouTube recusa tocar dentro dela, então abre em outra aba
       if (location.protocol === 'file:') { open(link, '_blank', 'noopener'); return; }
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-      f.title = area.dataset.titulo;
+      f.title = titulo;
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       f.referrerPolicy = 'strict-origin-when-cross-origin';
