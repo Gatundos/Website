@@ -9,11 +9,6 @@
   const aviso = document.getElementById('p-aviso'), botao = form.querySelector('[type=submit]');
   const avisar = (texto, erro) => { aviso.textContent = texto; aviso.classList.toggle('erro', !!erro); saida.hidden = true; };
 
-  if (CHAVE_WEB3FORMS) {
-    const nota = form.querySelector('.nota');
-    if (nota) nota.textContent = nota.textContent.replace('FormSubmit', 'Web3Forms');
-  }
-
   // Saída para quando o serviço de envio falha: a proposta segue pelo e-mail da própria pessoa
   const saida = document.createElement('div');
   saida.hidden = true;
