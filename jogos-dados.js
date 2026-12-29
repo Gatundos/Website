@@ -16,7 +16,7 @@ const VIDEOS_JOGOS = {
   "patadas-instintivas-2": "",
   "garras-e-gloria": "https://youtu.be/wl_hA00FzwI",
   "garras-e-gloria-2": "https://youtu.be/MRGUraZfMhs",
-  "aventuras-para-pets": "",
+  "aventuras-para-pets": "https://youtube.com/shorts/j3z4AIDVdsc",
   "aventuras-para-pets-2": "",
   "coliseu": "https://youtu.be/DEucjh4o1OU",
   "coliseu-2": "",

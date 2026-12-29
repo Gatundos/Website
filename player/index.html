@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- PLAYER DOS TRAILERS: usado só quando uma página do site é aberta direto da pasta do computador.
+       O YouTube recusa tocar em arquivo local, então o vídeo passa por esta página, que fica no site publicado.
+       Quem visita gatundos.com.br não passa por aqui. Endereço: /player/?v=CÓDIGO-DO-VÍDEO -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Vídeo de Gatundo</title>
+  <style>html, body { height: 100%; margin: 0; background: #0c0610; } iframe { display: block; width: 100%; height: 100%; border: 0; }</style>
+</head>
+<body>
+  <script>
+    const id = new URLSearchParams(location.search).get('v') || '';
+    if (/^[\w-]{11}$/.test(id)) {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.title = 'Vídeo de Gatundo';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      document.body.append(f);
+      if (parent !== window) parent.postMessage('gatundo-player', '*'); // avisa a página que o player abriu
+    }
+  </script>
+</body>
+</html>

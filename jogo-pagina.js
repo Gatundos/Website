@@ -29,15 +29,23 @@
     b.innerHTML = '<span class="jogo-play" aria-hidden="true"></span><span>' + (trailer || 'Assistir ao vídeo') + '</span>';
     // O YouTube só é carregado depois do clique
     b.addEventListener('click', () => {
-      // Página aberta direto da pasta do computador: o YouTube recusa tocar dentro dela, então abre em outra aba
-      if (location.protocol === 'file:') { open(link, '_blank', 'noopener'); return; }
+      // Página aberta direto da pasta do computador: o YouTube recusa tocar em arquivo local.
+      // Nesse caso, o vídeo toca aqui mesmo, passando pelo player do site publicado (player/index.html).
+      const local = location.protocol === 'file:';
       const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.src = local ? `https://gatundos.com.br/player/?v=${id}` : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
       f.title = titulo;
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       f.referrerPolicy = 'strict-origin-when-cross-origin';
       area.replaceChildren(f);
+      if (!local) return;
+      // Sem internet ou com o player ainda não publicado: mostra um aviso no lugar do vídeo
+      const aviso = document.createElement('div');
+      aviso.className = 'jogo-video-vazio';
+      aviso.textContent = 'Este vídeo toca aqui depois que o site for publicado e com internet ligada.';
+      const espera = setTimeout(() => f.replaceWith(aviso), 8000);
+      addEventListener('message', e => { if (e.source === f.contentWindow && e.data === 'gatundo-player') clearTimeout(espera); });
     });
     area.querySelector('.jogo-video-vazio').replaceWith(b);
   });
