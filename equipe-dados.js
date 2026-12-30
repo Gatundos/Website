@@ -32,7 +32,7 @@ const EQUIPE = [
   {
     ativo: true,
     nome: "Josiane Schuede",
-    funcao: "Especialista Comercial e Eventos",
+    funcao: "Comercial e Eventos",
     foto: "img/equipe/josiane-schuede.jpg",
     frase: "",
     sobre: "",

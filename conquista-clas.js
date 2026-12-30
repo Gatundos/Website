@@ -130,7 +130,7 @@ const CLAS_CONQUISTA = [
     imagem: "img/conquista-clas/cultivadores-do-abismo.webp",
   },
   {
-    ativo: false, // ainda não aparece na página de clãs do site: troque para true quando quiser revelar
+    ativo: true, // ainda não aparece na página de clãs do site: troque para true quando quiser revelar
     nome: "Tamanduás",
     especie: "Tamanduás",
     texto: "",

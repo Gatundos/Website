@@ -1,4 +1,4 @@
-// Textos dos 16 clãs. Edite entre as aspas; campo vazio não aparece na página.
+// Textos dos 22 clãs. Edite entre as aspas; campo vazio não aparece na página.
 // Clã sem nome aparece como "Clã por revelar" e não abre ficha.
 // Estandartes: salve em img/clas/ (em pé, fundo transparente) e escreva o caminho em "imagem".
 // Faixas: a versão deitada, com as tochas, fica em img/clas/faixas/ (campo "faixa") e abre a ficha
@@ -23,7 +23,7 @@ const CLAS = [
   },
   {
     nome: "Clãoramelo",
-    imagem: "img/clas/claoramelo.webp",
+    imagem: "img/clas/caramelos.webp",
     faixa: "img/clas/faixas/claoramelo.webp",
     texto: "Todo Caramelo tem doçura no coração.",
     fundador: "Adolfinho e Bolinha", especialidade: "Conexões, magia e igualdade", cores: "Marrom, verde e preto",
@@ -31,7 +31,7 @@ const CLAS = [
   },
   {
     nome: "Clã de Milhares",
-    imagem: "img/clas/cla-de-milhares.webp",
+    imagem: "img/clas/milhares.webp",
     faixa: "img/clas/faixas/cla-de-milhares.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
@@ -165,8 +165,8 @@ const CLAS = [
     nome: "Harpyja",
     imagem: "img/clas/harpyja.webp",
     texto: "",
-    fundador: "", especialidade: "", cores: "",
-    especie: "Harpia e urutau", biomas: "Amazônia e Mata Atlântica", governo: "Dominação Absoluta",
+    fundador: "Nick de Pirons", especialidade: "", cores: "Vermelho e Preto",
+    especie: "Harpia e urutau", biomas: "Amazônia e Mata Atlântica", governo: "Concordância do Equilíbrio",
   },
   {
     nome: "Tamanduás",
