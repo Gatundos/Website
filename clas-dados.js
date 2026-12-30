@@ -111,7 +111,7 @@ const CLAS = [
   },
   {
     nome: "Banhado",
-    imagem: "",
+    imagem: "img/clas/banhado.webp",
     faixa: "",
     texto: "",
     fundador: "", especialidade: "", cores: "",
@@ -119,7 +119,7 @@ const CLAS = [
   },
   {
     nome: "Freire Força",
-    imagem: "",
+    imagem: "img/clas/freire-forca.webp",
     faixa: "",
     texto: "",
     fundador: "", especialidade: "", cores: "",
@@ -127,7 +127,7 @@ const CLAS = [
   },
   {
     nome: "Susu",
-    imagem: "",
+    imagem: "img/clas/susu.webp",
     faixa: "",
     texto: "",
     fundador: "", especialidade: "", cores: "",

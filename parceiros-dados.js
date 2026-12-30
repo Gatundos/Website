@@ -215,4 +215,15 @@ const PARCEIROS = [
     site: "",
     whatsapp: "https://wa.me/5511999357734?text=Ol%C3%A1!%20Conheci%20voc%C3%AAs%20pela%20parceria%20no%20Batalha%20de%20Gatundos.",
   },
+  {
+    ativo: true,
+    nome: "Dojo Oss",
+    foto: "img/logo-dojooss-240px.jpg",
+    sobre: "O Dojo Oss é uma academia de artes marciais em Campinas, oferecendo treinamentos para crianças, adolescentes e adultos. Com diversas modalidades, professores experientes e um ambiente seguro, ajudamos nossos alunos a desenvolver disciplina, defesa pessoal, condicionamento físico e evolução mental.",
+    recompensa: ["Heroi Especial - Nick de pirons a Harpia"],
+    regra: "Contas novas ou existentes, após o login",
+    convite: "https://batalhagatundos.com.br/convite/3d-acessivel",
+    site: "https://www.instagram.com/3dacessivel/",
+    whatsapp: "",
+  },
 ];
