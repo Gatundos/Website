@@ -4,6 +4,18 @@
   const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Legenda dos biomas. No Mapa do Reino, cada amostra é um recorte do próprio desenho; no mapa do Brasil, é a cor do bioma.
+  // [bioma, x, y do recorte de 84 por 60 no desenho, nome no lugar do nome do bioma]
+  const AMOSTRAS = [['amazonia', 1524, 1292], ['mata-atlantica', 255, 880], ['pampa', 1062, 182], ['cerrado', 640, 672], ['cerrado', 1559, 388, 'Serras do Cerrado'], ['caatinga', 1063, 680], ['pantanal', 1003, 1028]];
+  const NOMES = { amazonia: 'Amazônia', 'mata-atlantica': 'Ruínas da Mata Atlântica', pampa: 'Pampa', cerrado: 'Cerrado', caatinga: 'Caatinga', pantanal: 'Pantanal' };
+  function legenda(caixa, img, abrir) {
+    const B = window.MAPA_BASE?.biomas || {}, d = document.createElement('details'); d.className = 'mr-leg'; d.open = !!abrir && innerWidth > 900 && caixa.clientWidth > 640;
+    const itens = img ? AMOSTRAS : Object.keys(NOMES).map(b => [b]);
+    d.innerHTML = '<summary>Biomas</summary><ul>' + itens.map(([b, , , n]) => { const t = (img ? '<canvas width="126" height="90"></canvas>' : `<i style="background:${B[b]?.cor || '#999'}"></i>`) + `<span>${esc(n || NOMES[b])}</span>`; return `<li>${abrir && B[b] ? `<a href="#b/${b}">${t}</a>` : `<div>${t}</div>`}</li>`; }).join('') + '</ul>';
+    if (img) { const f = new Image(); f.onload = () => d.querySelectorAll('canvas').forEach((c, i) => c.getContext('2d').drawImage(f, AMOSTRAS[i][1], AMOSTRAS[i][2], 84, 60, 0, 0, 126, 90)); f.src = img; }
+    caixa.append(d);
+  }
+
   function Reino(caixa, { D, img, abrir, clicar, coberto }) {
     caixa.classList.add('mapa'); caixa.innerHTML = '';
     const { w: W, h: H } = D.mapa, svg = el('svg', { 'aria-label': 'Mapa do Reino de Gatundo', role: 'group' }, caixa);
@@ -94,7 +106,7 @@
     if (clicar) svg.addEventListener('click', e => { if (moveu) return; const r = svg.getBoundingClientRect(); clicar(Math.round(v.x + (e.clientX - r.left) * v.k), Math.round(v.y + (e.clientY - r.top) * v.k)); });
     const z = document.createElement('div'); z.className = 'mr-zoom';
     z.innerHTML = '<button aria-label="Aproximar">+</button><button aria-label="Afastar">−</button><button aria-label="Ver o mapa inteiro">⤢</button>';
-    [...z.children].forEach((b, i) => b.onclick = () => i === 2 ? inteiro() : zoom(i ? 1 / 1.5 : 1.5)); caixa.append(z);
+    [...z.children].forEach((b, i) => b.onclick = () => i === 2 ? inteiro() : zoom(i ? 1 / 1.5 : 1.5)); caixa.append(z); legenda(caixa, img, !clicar);
     let lw = 0; new ResizeObserver(() => { const [cw, ch] = tam(); if (cw < 5 || ch < 5) return; const s = cw + 'x' + ch; if (s === lw) return; const era = lw; lw = s; if (!era || v.k >= k0 * .98) inteiro(); else { k0 = Math.max(W / cw, H / ch); aplica(); } }).observe(caixa);
     desenhaLugares(); inteiro();
     return { ir, marcar, trilha, inteiro, ponto, redesenhar: desenhaLugares, irLugar(id, z) { const p = ponto(id); marcar(id); if (p) ir(p[0], p[1], z); } };
@@ -116,6 +128,7 @@
     else for (const u in M.estados) { const m = M.estados[u], [x, y] = m.fora || m.rotulo; el('text', { x, y, class: 'uf' }, gt).textContent = u; }
     const [px, py] = xy(-47.06, -22.91), g = el('g', { class: 'mb-portal', transform: `translate(${px},${py})` }, svg); liga(g, 'mapa', 'Campinas: atravessar o portal para o Reino de Gatundo');
     el('circle', { r: 24, fill: 'transparent' }, g); el('circle', { r: 13, class: 'o' }, g); el('circle', { r: 7 }, g); el('text', { x: 20, y: 22 }, g).textContent = 'Campinas: atravesse o portal';
+    legenda(caixa, '', true);
   }
   window.Mapas = { Reino, Brasil, el, esc };
 })();

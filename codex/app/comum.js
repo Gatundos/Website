@@ -70,18 +70,35 @@
     return { idx, pares: [...pares.values()], viz, lugaresDe };
   };
 
+  // Um personagem pode ter dois clãs: o principal (cla) e o segundo (cla2)
+  const doCla = (p, nome) => !!nome && (p.cla === nome || p.cla2 === nome);
+  // Garante a lista de eixos de governo e inclui nela os que os clãs já usam
+  const comEixos = D => {
+    D.eixos ||= []; D.obras ||= []; // obras: jogos e livros em que as fichas aparecem
+    for (const c of D.clas) if (c.eixo && !D.eixos.some(e => e.nome === c.eixo)) { const b = 'eixo-' + (norm(c.eixo).replace(/ /g, '-').slice(0, 60) || 'novo'); let id = b, n = 2; while (D.eixos.some(e => e.id === id)) id = b + '-' + n++; D.eixos.push({ id, nome: c.eixo, texto: '', notas: '' }); }
+    return D;
+  };
+
+  // Onde a ficha aparece: [{ obra, nome, texto, imgs }], com a obra já encontrada
+  const aparicoes = (D, o) => (o.aparece || []).map(a => ({ ...a, imgs: a.imgs || [], o: (D.obras || []).find(x => x.id === a.obra) })).filter(a => a.o);
+  // Todas as imagens que os dados usam, inclusive as de cada jogo
+  const imagensDe = D => new Set([...D.personagens, ...D.lugares, ...D.clas, ...D.trilhas, ...(D.obras || [])].flatMap(o => [...(o.imgs || []), ...(o.aparece || []).flatMap(a => a.imgs || [])]));
+
   const pega = (o, ks) => Object.fromEntries(ks.filter(k => o[k] !== undefined && o[k] !== '').map(k => [k, o[k]]));
   // Só o que está marcado como "Público", e só os campos feitos para o leitor
   const publico = D => {
     const P = D.personagens.filter(p => p.pub), L = D.lugares.filter(l => l.pub), C = D.clas.filter(c => c.pub);
     const ip = new Set(P.map(p => p.id)), il = new Set(L.map(l => l.id)), nc = new Set(C.map(c => c.nome));
+    const O = (D.obras || []).filter(o => o.pub), io = new Set(O.map(o => o.id));
+    const ap = o => { const l = (o.aparece || []).filter(a => io.has(a.obra)).map(a => ({ ...pega(a, ['obra', 'nome', 'texto']), imgs: a.imgs || [] })); return l.length ? { aparece: l } : {}; };
     const estados = {};
     for (const [uf, e] of Object.entries(D.estados || {})) if (e.pub !== false) estados[uf] = { clas: (e.clas || []).filter(c => nc.has(c)), animais: e.animais || [], texto: e.texto || '' };
     return {
       publico: true, salvo: D.salvo,
-      personagens: P.map(p => ({ ...pega(p, ['id', 'nome', 'titulo', 'frase', 'texto', 'especie', 'classe', 'apelidos']), cla: nc.has(p.cla) ? p.cla : '', lugar: il.has(p.lugar) ? p.lugar : '', imgs: p.imgs || [] })),
-      lugares: L.map(l => ({ ...pega(l, ['id', 'nome', 'ehRegiao', 'bioma', 'tipo', 'quem', 'texto', 'parada', 'x', 'y']), regiao: il.has(l.regiao) ? l.regiao : '', imgs: l.imgs || [] })),
-      clas: C.map(c => ({ ...pega(c, ['id', 'nome', 'frase', 'fundador', 'especialidade', 'cores', 'cor', 'especie', 'eixo', 'texto']), biomas: c.biomas || [], imgs: c.imgs || [] })),
+      personagens: P.map(p => ({ ...pega(p, ['id', 'nome', 'titulo', 'frase', 'texto', 'especie', 'classe', 'apelidos']), cla: nc.has(p.cla) ? p.cla : '', ...(nc.has(p.cla2) && p.cla2 !== p.cla ? { cla2: p.cla2 } : {}), lugar: il.has(p.lugar) ? p.lugar : '', imgs: p.imgs || [], ...ap(p) })),
+      lugares: L.map(l => ({ ...pega(l, ['id', 'nome', 'ehRegiao', 'bioma', 'tipo', 'quem', 'texto', 'parada', 'x', 'y']), regiao: il.has(l.regiao) ? l.regiao : '', imgs: l.imgs || [], ...ap(l) })),
+      clas: C.map(c => ({ ...pega(c, ['id', 'nome', 'frase', 'fundador', 'especialidade', 'cores', 'cor', 'especie', 'eixo', 'texto']), biomas: c.biomas || [], imgs: c.imgs || [], ...ap(c) })),
+      obras: O.map(o => ({ ...pega(o, ['id', 'nome', 'curto', 'tipo', 'link', 'texto']), ...(o.ano ? { ano: o.ano } : {}), imgs: o.imgs || [] })),
       ligacoes: D.ligacoes.filter(l => l.pub && ip.has(l.a) && ip.has(l.b)).map(l => pega(l, ['a', 'b', 'tipo', 'texto'])),
       trilhas: D.trilhas.filter(t => t.pub).map(t => ({ ...pega(t, ['id', 'nome', 'resumo']), imgs: t.imgs || [], passos: t.passos.filter(s => il.has(s.lugar)).map(s => ({ lugar: s.lugar, texto: s.texto, pers: s.pers.filter(x => ip.has(x)) })) })),
       glossario: D.glossario.filter(g => g.pub).map(g => pega(g, ['id', 'nome', 'tema', 'texto'])),
@@ -106,5 +123,5 @@
     return { brasil: x, reino: lerObjeto(r, i + 2) };
   };
 
-  window.Comum = { norm, esc, xy, apelidos, indice, citados, ligar, publico, mapasDoSite, SITE };
+  window.Comum = { norm, esc, xy, apelidos, indice, citados, ligar, publico, mapasDoSite, doCla, comEixos, aparicoes, imagensDe, SITE };
 })();

@@ -1,8 +1,8 @@
 // Livro: monta o Codex em páginas (capa, sumário, capítulos e índice) para salvar em PDF. Usado pelo Codex.
 (() => {
-  const { norm, esc, publico } = window.Comum, M = window.MAPA_BASE;
+  const { norm, esc, publico, doCla, aparicoes } = window.Comum, M = window.MAPA_BASE;
   const FORMATOS = { livro: ['Livro, 16 × 23 cm', 160, 230], a5: ['A5, 14,8 × 21 cm', 148, 210], a4: ['A4, 21 × 29,7 cm', 210, 297] };
-  const CAPITULOS = [['mapas', 'Mapas e biomas'], ['lugares', 'Lugares'], ['clas', 'Clãs'], ['herois', 'Heróis e lendas'], ['historias', 'Histórias'], ['tempo', 'Linha do tempo'], ['deidades', 'Deidades'], ['glossario', 'Glossário'], ['indice', 'Índice de nomes']];
+  const CAPITULOS = [['mapas', 'Mapas e biomas'], ['lugares', 'Lugares'], ['clas', 'Clãs'], ['herois', 'Heróis e lendas'], ['historias', 'Histórias'], ['obras', 'Jogos e livros'], ['tempo', 'Linha do tempo'], ['deidades', 'Deidades'], ['glossario', 'Glossário'], ['indice', 'Índice de nomes']];
   const CH = 'meowlex-livro', LARGURA_MIN = 500; // imagens mais estreitas que isto não enchem a página: entram pequenas
   const src = i => encodeURI(i).replace(/#/g, '%23');
   const cria = (tag, cls = '', html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; };
@@ -51,7 +51,7 @@
     await Promise.all([document.fonts.load('700 20px Cinzel'), document.fonts.load('400 16px Jakarta')]);
     const medidas = {}; // mede só as imagens que o livro usa; a que não abrir fica de fora
     const medir = i => new Promise(ok => { const im = new Image(); im.onload = () => { medidas[i] = im.naturalWidth; ok(); }; im.onerror = ok; im.src = src(i); });
-    await Promise.all([op.capa, ...[...D.personagens, ...D.lugares, ...D.clas].map(o => o.imgs?.[0])].filter(Boolean).map(medir));
+    await Promise.all([op.capa, ...[...D.personagens, ...D.lugares, ...D.clas, ...(D.obras || [])].map(o => o.imgs?.[0]), ...[...D.personagens, ...D.lugares, ...D.clas].flatMap(o => aparicoes(D, o).flatMap(a => a.imgs.slice(0, 2)))].filter(Boolean).map(medir));
     let t0 = performance.now(); // cede a vez ao navegador para a página não travar nos livros grandes
     const respiro = async () => { if (performance.now() - t0 > 80) { await new Promise(r => setTimeout(r)); t0 = performance.now(); } if (!vale()) throw new Error('cancelado'); };
     await respiro();
@@ -63,6 +63,13 @@
     const texto = (t, rotulo = '', cls = '') => String(t ?? '').split(/\n+/).map(x => x.trim()).filter(Boolean).forEach((x, i) => par((rotulo && !i ? `<b>${rotulo}.</b> ` : '') + esc(x), cls));
     const campos = (o, cs, cab = '') => { const v = cs.filter(([k]) => o[k]); if (!v.length) return; if (cab) tit('h4', cab); v.forEach(([k, n]) => texto(o[k], n, 'nota')); };
     const segredo = o => interno && texto(o.seg, 'Só para os livros', 'seg');
+    // Como a ficha é mostrada em cada jogo ou livro: uma fila de imagens com legenda
+    const nosJogos = o => {
+      const l = aparicoes(D, o); if (!l.length) return; tit('h4', 'Nos jogos e livros');
+      l.forEach(a => { const t = [a.nome && norm(a.nome) !== norm(o.nome) && `lá se chama ${a.nome}`, a.texto].filter(Boolean).join('. '); if (t || !a.imgs.some(i => medidas[i])) texto(t || 'Aparece neste título', a.o.nome); });
+      const fs = l.flatMap(a => a.imgs.slice(0, 2).filter(i => medidas[i]).map(i => [i, a.o.curto || a.o.nome]));
+      for (let i = 0; i < fs.length; i += 3) pg.por(cria('div', 'lv-jogos', fs.slice(i, i + 3).map(([f, n]) => `<figure><img src="${src(f)}" alt="${esc(o.nome)}"><figcaption>${esc(n)}</figcaption></figure>`).join('')));
+    };
     let num = 0;
     const capitulo = (id, nome, intro, colunas = 1) => {
       if (op.imprimir && pg.total() % 2) pg.nova('lv-vazia');
@@ -98,7 +105,7 @@
           if (medidas[l.imgs?.[0]]) { const f = cria('img', 'lv-local'); f.src = src(l.imgs[0]); f.alt = l.nome; f.dataset.cola = 1; pg.por(f); }
           tit('h4', esc(l.nome), 'l-' + l.id); const s = lista(l.tipo, M.biomas[l.bioma]?.nome);
           if (s) { const e = par(esc(s), 'sub'); if (l.texto || l.parada || l.quem) e.dataset.cola = 1; }
-          texto(l.texto); texto(l.quem, 'Quem vive aqui'); texto(l.parada, 'Parada do bando, quem recebe');
+          texto(l.texto); texto(l.quem, 'Quem vive aqui'); texto(l.parada, 'Parada do bando, quem recebe'); nosJogos(l);
           if (interno) campos(l, [['desc', 'Descrição da pasta'], ['notas', 'Notas']]); segredo(l);
         };
         for (const r of D.lugares.filter(l => l.ehRegiao)) {
@@ -113,11 +120,12 @@
         for (const c of D.clas.filter(c => c.nome !== 'Sem clã')) {
           await respiro(); nomear(c, 'c-' + c.id); sumario.push([2, c.nome, 'c-' + c.id]);
           tit('h3', esc(c.nome), 'c-' + c.id, 'lv-nome').style.setProperty('--c', c.cor);
-          const s = lista(c.especie, c.eixo), q = D.personagens.filter(p => p.cla === c.nome).map(p => p.nome);
+          const s = lista(c.especie, c.eixo), q = D.personagens.filter(p => doCla(p, c.nome)).map(p => p.nome);
           if (s) tit('p', esc(s), '', 'sub'); if (c.frase) tit('p', `“${esc(c.frase)}”`, '', 'lema');
           texto(c.texto); [['fundador', 'Fundador'], ['especialidade', 'Especialidade'], ['cores', 'Cores']].forEach(([k, n]) => texto(c[k], n));
           texto((c.biomas || []).map(b => M.biomas[b]?.nome).filter(Boolean).join(', '), 'Onde vive');
           q.length ? texto(q.join(', '), 'Personagens') : par('As lendas deste clã ainda não foram reveladas.');
+          nosJogos(c);
           if (!interno) continue;
           campos(c, [['notas', 'Notas']]); segredo(c);
           const tr = (D.tribos || []).filter(t => t.cla === c.nome); if (tr.length) tit('h4', 'Tribos');
@@ -139,11 +147,13 @@
               if (lg && !grande) { const f = cria('img', 'lv-mini'); f.src = src(img); f.alt = p.nome; f.dataset.cola = 1; pg.por(f); }
               tit('h3', esc(p.nome), 'p-' + p.id, 'lv-nome').style.setProperty('--c', cor);
               const s = lista(p.titulo || p.epi, p.classe, p.especie, L[p.lugar]?.nome); if (s) tit('p', esc(s), '', 'sub'); if (p.frase) tit('p', `“${esc(p.frase)}”`, '', 'lema');
+              if (p.cla2) texto(p.cla2, 'Também faz parte do clã');
               p.texto || (interno && p.historia) ? texto(p.texto || p.historia) : par('A história desta lenda ainda está sendo escrita.');
               if (viz[p.id]) { tit('h4', 'Ligações'); viz[p.id].forEach(([n, l]) => par(`<b>${esc(n)}.</b> ${esc([l.tipo, l.texto].filter(Boolean).join(': '))}`)); }
               const hs = D.trilhas.filter(t => t.passos.some(x => x.pers.includes(p.id))).map(t => t.nome); if (hs.length) texto(hs.join(', '), 'Histórias em que aparece');
+              nosJogos(p);
               if (interno) { segredo(p); campos(p, [['unico', 'Poder único'], ['habs', 'Habilidades'], ['poderes', 'Outros poderes']], 'Poderes e habilidades');
-                campos(p, [['situ', 'Situação'], ['tribo', 'Tribo'], ['funcao', 'Função'], ['idade', 'Idade'], ['ali', 'Alinhamento'], ['aparencia', 'Aparência'], ['personalidade', 'Personalidade'], ...(p.texto ? [['historia', 'História (nota original)']] : []), ['equip', 'Equipamento'], ['medos', 'Medos e fraquezas'], ['cena', 'Cena inicial'], ['necessidade', 'Necessidade'], ['desejos', 'Desejos'], ['objetivo', 'Objetivo'], ['gancho', 'Gancho'], ['conflitos', 'Conflitos'], ['frases', 'Frases'], ['notas', 'Notas']], 'Bastidores'); }
+                campos(p, [['situ', 'Situação'], ['tribo', 'Tribo'], ['tribo2', 'Tribo no segundo clã'], ['funcao', 'Função'], ['idade', 'Idade'], ['ali', 'Alinhamento'], ['aparencia', 'Aparência'], ['personalidade', 'Personalidade'], ...(p.texto ? [['historia', 'História (nota original)']] : []), ['equip', 'Equipamento'], ['medos', 'Medos e fraquezas'], ['cena', 'Cena inicial'], ['necessidade', 'Necessidade'], ['desejos', 'Desejos'], ['objetivo', 'Objetivo'], ['gancho', 'Gancho'], ['conflitos', 'Conflitos'], ['frases', 'Frases'], ['notas', 'Notas']], 'Bastidores'); }
             };
             if (!grande) { ficha(); continue; }
             // A ficha com retrato tenta caber em uma página: a imagem diminui se faltar espaço e cresce se sobrar
@@ -158,6 +168,10 @@
         capitulo('historias', 'Histórias', 'Cada história é uma trilha no mapa. Siga passo a passo e veja quem cruza o caminho.');
         for (const t of D.trilhas) { secao(t.nome, 't-' + t.id); if (t.resumo) tit('p', esc(t.resumo), '', 'lema');
           t.passos.forEach((s, i) => { tit('h4', `${i + 1}. ${esc(L[s.lugar]?.nome || '')}`); texto(s.texto); const q = s.pers.filter(x => P[x]).map(x => P[x].nome).join(', '); if (q) par(esc(q), 'sub'); }); if (interno) campos(t, [['notas', 'Notas']]); segredo(t); }
+      },
+      obras() {
+        capitulo('obras', 'Jogos e livros', 'Onde encontrar cada lenda de Gatundo.');
+        for (const o of D.obras) { secao(o.nome, 'o-' + o.id); nomear(o, 'o-' + o.id); const s = lista(o.tipo, o.ano); if (s) par(esc(s), 'sub'); texto(o.texto); const q = l => l.filter(x => x.aparece?.some(a => a.obra === o.id)).map(x => x.nome).join(', '); texto(q(D.personagens), 'Personagens'); texto(q(D.clas), 'Clãs'); texto(q(D.lugares), 'Lugares'); if (interno) campos(o, [['notas', 'Notas']]); }
       },
       async tempo() {
         capitulo('tempo', 'Linha do tempo', 'Do primeiro portal ao futuro distante.');
@@ -199,7 +213,7 @@
   }
 
   const MAPA = 'app/mapa-reino.webp';
-  const tem = (D, id) => ({ mapas: 1, indice: 1, clas: D.clas.length, lugares: D.lugares.length, herois: D.personagens.length, historias: D.trilhas.length, tempo: !D.publico && D.eras?.length, deidades: D.deidades?.length, glossario: D.glossario.length })[id];
+  const tem = (D, id) => ({ mapas: 1, indice: 1, clas: D.clas.length, lugares: D.lugares.length, herois: D.personagens.length, historias: D.trilhas.length, obras: D.obras?.length, tempo: !D.publico && D.eras?.length, deidades: D.deidades?.length, glossario: D.glossario.length })[id];
 
   function tela(vista, D) {
     let g = {}; try { g = JSON.parse(localStorage.getItem(CH)) || {}; } catch (e) {}
