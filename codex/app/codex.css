@@ -184,3 +184,4 @@ a.chip:hover,button.chip:hover{background:var(--perg2)}
 .mr-leg canvas,.mr-leg i{width:42px;height:30px;border-radius:5px;border:1px solid #fbf0dc;flex:none}
 @media(min-width:901px){.mr-leg{max-width:178px}.mr-leg summary{min-height:40px;padding:0 12px}.mr-leg ul{padding:0 5px 6px}.mr-leg li>*{padding:3px 7px;gap:8px;font-size:13.5px}.mr-leg canvas,.mr-leg i{width:36px;height:26px}}
 @media(max-width:900px){.vista>.mapa .mr-leg,.bras .mr-leg{top:66px;bottom:auto;max-height:calc(100% - 80px)}.bras .mr-leg{top:170px;max-height:calc(100% - 184px)}}
+.sem-legenda .mr-leg,.sobre[hidden]{display:none}

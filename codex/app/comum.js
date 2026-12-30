@@ -84,6 +84,26 @@
   // Todas as imagens que os dados usam, inclusive as de cada jogo
   const imagensDe = D => new Set([...D.personagens, ...D.lugares, ...D.clas, ...D.trilhas, ...(D.obras || [])].flatMap(o => [...(o.imgs || []), ...(o.aparece || []).flatMap(a => a.imgs || [])]));
 
+  // Funções do Codex que o Editor liga e desliga, uma escolha para o Estúdio e outra para os fãs: [código, nome, o que faz, só no Estúdio]
+  // Em D.funcoes só importa o que está false: função sem escolha fica ligada.
+  const FUNCOES = [
+    ['livro', 'Livro em PDF', 'Página "Livro", que monta o Codex em páginas e salva em PDF.'],
+    ['brasil', 'Biomas e estados', 'Segundo mapa, com os biomas, os 27 estados e onde vive cada clã.'],
+    ['legenda', 'Legenda dos biomas', 'Quadro com as cores dos biomas em cima dos mapas.'],
+    ['herois', 'Página Heróis', 'Lista de todos os personagens, com busca e filtro por clã.'],
+    ['clas', 'Página Clãs', 'Lista de todos os clãs.'],
+    ['historias', 'Histórias', 'Trilhas passo a passo no mapa.'],
+    ['tempo', 'Linha do tempo', 'Eras e acontecimentos. Os fãs nunca veem.', true],
+    ['teia', 'Teia de ligações', 'Desenho das ligações e a busca do elo entre dois personagens.'],
+    ['obras', 'Jogos e livros', 'Página dos jogos e livros, e a parte "Nos jogos e livros" das fichas.'],
+    ['glossario', 'Glossário', 'Palavras, tempo e costumes do Reino.'],
+    ['busca', 'Busca', 'Campo "Buscar no Codex", no alto da página.'],
+    ['descobertas', 'Descobertas', 'Contador de fichas já abertas e a etiqueta "Novo".'],
+    ['sorte', 'Sortear uma lenda', 'Botão da tela inicial que abre um personagem ao acaso.'],
+    ['links', 'Continue a aventura', 'Links da tela inicial para o Mapa Vivo, os livros e os jogos do site.']
+  ];
+  const desligadas = f => Object.fromEntries(FUNCOES.filter(([k, , , so]) => !so && f?.[k] === false).map(([k]) => [k, false]));
+
   const pega = (o, ks) => Object.fromEntries(ks.filter(k => o[k] !== undefined && o[k] !== '').map(k => [k, o[k]]));
   // Só o que está marcado como "Público", e só os campos feitos para o leitor
   const publico = D => {
@@ -94,7 +114,7 @@
     const estados = {};
     for (const [uf, e] of Object.entries(D.estados || {})) if (e.pub !== false) estados[uf] = { clas: (e.clas || []).filter(c => nc.has(c)), animais: e.animais || [], texto: e.texto || '' };
     return {
-      publico: true, salvo: D.salvo,
+      publico: true, salvo: D.salvo, funcoes: desligadas(D.funcoes?.fas),
       personagens: P.map(p => ({ ...pega(p, ['id', 'nome', 'titulo', 'frase', 'texto', 'especie', 'classe', 'apelidos']), cla: nc.has(p.cla) ? p.cla : '', ...(nc.has(p.cla2) && p.cla2 !== p.cla ? { cla2: p.cla2 } : {}), lugar: il.has(p.lugar) ? p.lugar : '', imgs: p.imgs || [], ...ap(p) })),
       lugares: L.map(l => ({ ...pega(l, ['id', 'nome', 'ehRegiao', 'bioma', 'tipo', 'quem', 'texto', 'parada', 'x', 'y']), regiao: il.has(l.regiao) ? l.regiao : '', imgs: l.imgs || [], ...ap(l) })),
       clas: C.map(c => ({ ...pega(c, ['id', 'nome', 'frase', 'fundador', 'especialidade', 'cores', 'cor', 'especie', 'eixo', 'texto']), biomas: c.biomas || [], imgs: c.imgs || [], ...ap(c) })),
@@ -123,5 +143,5 @@
     return { brasil: x, reino: lerObjeto(r, i + 2) };
   };
 
-  window.Comum = { norm, esc, xy, apelidos, indice, citados, ligar, publico, mapasDoSite, doCla, comEixos, aparicoes, imagensDe, SITE };
+  window.Comum = { norm, esc, xy, apelidos, indice, citados, ligar, publico, mapasDoSite, doCla, comEixos, aparicoes, imagensDe, FUNCOES, SITE };
 })();

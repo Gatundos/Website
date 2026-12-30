@@ -1,9 +1,12 @@
 // Codex: a parte que fãs, jogadores e o Estúdio exploram.
 (() => {
-  const D = window.MEOWLEX || window.MEOWLEX_PUBLICO, { norm, esc, ligar, citados, doCla, aparicoes, SITE } = window.Comum, M = window.MAPA_BASE;
+  let D = window.MEOWLEX || window.MEOWLEX_PUBLICO; const { norm, esc, ligar, citados, doCla, aparicoes, SITE } = window.Comum, M = window.MAPA_BASE;
   const $ = s => document.querySelector(s), vista = $('#vista'), painel = $('#painel'), principal = $('main');
   if (!D) { vista.innerHTML = '<div class="pag"><h1>Ainda não há dados</h1><p class="intro">Abra o Editor, conecte a pasta e salve uma vez. Depois, recarregue esta página.</p></div>'; return; }
-  const interno = !D.publico, idx = c => Object.fromEntries(D[c].map(x => [x.id, x]));
+  // Funções ligadas e desligadas na aba "Funções" do Editor. O conteúdo de uma função desligada também sai da busca, das fichas e do livro
+  const interno = !D.publico, FN = (interno ? D.funcoes?.estudio : D.funcoes) || {}, usa = k => FN[k] !== false;
+  D = { ...D, ...(usa('historias') ? {} : { trilhas: [] }), ...(usa('obras') ? {} : { obras: [] }), ...(usa('glossario') ? {} : { glossario: [] }), ...(usa('tempo') ? {} : { eras: [], eventos: [] }) };
+  const idx = c => Object.fromEntries(D[c].map(x => [x.id, x]));
   const P = idx('personagens'), L = idx('lugares'), T = idx('trilhas'), C = Object.fromEntries(D.clas.map(c => [c.nome, c])), CI = idx('clas');
   const R = ligar(D), OB = D.obras || [], O = Object.fromEntries(OB.map(o => [o.id, o]));
   const quemNa = id => [['p', D.personagens], ['c', D.clas], ['l', D.lugares]].flatMap(([h, l]) => l.filter(x => x.aparece?.some(a => a.obra === id)).map(x => [h, x]));
@@ -12,7 +15,9 @@
   const ERAS = interno ? D.eras || [] : [], EV = ERAS.flatMap(e => (D.eventos || []).filter(x => x.era === e.id)), EI = Object.fromEntries(EV.map(e => [e.id, e])), ERA = Object.fromEntries(ERAS.map(e => [e.id, e]));
   if (ERAS.length) $('.topo nav a[href="#historias"]').insertAdjacentHTML('afterend', '<a href="#tempo">Linha do tempo</a>');
   if (OB.length) $('.topo nav a[href="#glossario"]').insertAdjacentHTML('beforebegin', '<a href="#obras">Jogos e livros</a>');
-  if (window.Livro) $('.topo nav').insertAdjacentHTML('beforeend', '<a href="#livro">Livro</a>');
+  if (window.Livro && usa('livro')) $('.topo nav').insertAdjacentHTML('beforeend', '<a href="#livro">Livro</a>');
+  document.querySelectorAll('.topo nav a').forEach(a => { if (a.hash && !usa(a.hash.slice(1))) a.remove(); });
+  $('.busca').hidden = !usa('busca'); $('#descobertas').hidden = !usa('descobertas'); document.body.classList.toggle('sem-legenda', !usa('legenda'));
   const anos = e => e.ini ? `Anos ${e.ini} a ${e.fim || '…'}` : 'Sem data';
 
   // ---- memória do explorador
@@ -28,7 +33,7 @@
   const ini = n => esc(n.replace(/^(Lady|Sir|Rainha|Rei|O|A) /, '')[0]);
   const av = p => p.imgs?.[0] ? `<img class="av" style="--c:${cor(p)}" src="${src(p.imgs[0])}" alt="" loading="lazy">` : `<span class="av" style="--c:${cor(p)}">${ini(p.nome)}</span>`;
   const sub = p => p.titulo || p.epi || p.classe || p.especie || p.funcao || p.cla;
-  const carta = p => `<a class="carta" style="--c:${cor(p)}" href="#p/${p.id}">${p.imgs?.[0] ? `<img class="foto" src="${src(p.imgs[0])}" alt="${esc(p.nome)}" loading="lazy">` : `<span class="foto sem">${ini(p.nome)}</span>`}${visto.has('p/' + p.id) ? '' : '<span class="novo">Novo</span>'}<div class="l"><b>${esc(p.nome)}</b><small>${esc(sub(p))}</small></div></a>`;
+  const carta = p => `<a class="carta" style="--c:${cor(p)}" href="#p/${p.id}">${p.imgs?.[0] ? `<img class="foto" src="${src(p.imgs[0])}" alt="${esc(p.nome)}" loading="lazy">` : `<span class="foto sem">${ini(p.nome)}</span>`}${visto.has('p/' + p.id) || !usa('descobertas') ? '' : '<span class="novo">Novo</span>'}<div class="l"><b>${esc(p.nome)}</b><small>${esc(sub(p))}</small></div></a>`;
   const linha = (p, t) => `<li><a href="#p/${p.id}">${av(p)}<span><b>${esc(p.nome)}</b><small>${esc(t ?? sub(p))}</small></span></a></li>`;
   const chipCla = n => C[n] ? `<a class="chip" style="--c:${C[n].cor}" href="#c/${C[n].id}"><i></i>${esc(n)}</a>` : '';
   const chipLugar = (id, pre = '') => L[id] ? `<a class="chip" href="#l/${id}">${pre}${esc(L[id].nome)}</a>` : '';
@@ -54,7 +59,7 @@
       return capa(p) + `<div class="miolo"><h2>${esc(p.nome)}</h2><p class="titulo">${esc([p.titulo || p.epi, p.classe].filter(Boolean).join(' · '))}</p>
       <div class="chips">${chipCla(p.cla)}${chipCla(p.cla2)}${chipLugar(p.lugar)}${lg.map(x => chipLugar(x)).join('')}</div>${p.frase ? `<p class="lema">“${esc(p.frase)}”</p>` : ''}
       <div class="txt"><p>${rico(p.texto || (interno ? p.historia : ''), id) || 'A história desta lenda ainda está sendo escrita.'}</p></div>
-      <div class="acoes">${p.lugar && L[p.lugar] ? `<a class="bt" href="#mapa/p/${id}">Ver no mapa</a>` : ''}${v.length ? `<a class="bt sec" href="#teia/p/${id}">Ver na teia</a>` : ''}${editar('p/' + id)}</div>
+      <div class="acoes">${p.lugar && L[p.lugar] ? `<a class="bt" href="#mapa/p/${id}">Ver no mapa</a>` : ''}${v.length && usa('teia') ? `<a class="bt sec" href="#teia/p/${id}">Ver na teia</a>` : ''}${editar('p/' + id)}</div>
       ${v.length ? `<h3>Ligações</h3><ul class="elos">${v.map(x => linha(P[x.id], (x.tipo === 'Citação' ? '' : x.tipo + ': ') + x.texto)).join('')}</ul>` : ''}${nosJogos(p)}${histChips(comPers(id))}${evLista(EV.filter(e => e.pers.includes(id)))}${seg(p)}
       ${dl(p, [['unico', 'Poder único'], ['habs', 'Habilidades'], ['poderes', 'Outros poderes']], 'Poderes e habilidades')}${dl(p, [['situ', 'Situação'], ['tribo', 'Tribo'], ['cla2', 'Segundo clã'], ['tribo2', 'Tribo no segundo clã'], ['funcao', 'Função'], ['especie', 'Espécie'], ['idade', 'Idade'], ['ali', 'Alinhamento'], ['aparencia', 'Aparência'], ['personalidade', 'Personalidade'], ...(p.texto ? [['historia', 'História (nota original)']] : []), ['equip', 'Equipamento'], ['medos', 'Medos e fraquezas'], ['cena', 'Cena inicial'], ['necessidade', 'Necessidade'], ['desejos', 'Desejos'], ['objetivo', 'Objetivo'], ['gancho', 'Gancho'], ['conflitos', 'Conflitos'], ['frases', 'Frases'], ['notas', 'Notas']])}</div>`; },
     l(id) { const l = L[id]; if (!l) return; const q = D.personagens.filter(p => p.lugar === id), filhos = D.lugares.filter(x => x.regiao === id);
@@ -74,8 +79,8 @@
       return capa(c) + `<div class="miolo"><h2>${esc(c.nome)}</h2><p class="titulo">${esc([c.especie, c.eixo].filter(Boolean).join(' · '))}</p>${c.frase ? `<p class="lema">“${esc(c.frase)}”</p>` : ''}<div class="txt"><p>${rico(c.texto, id)}</p></div>
       ${[['fundador', 'Fundador'], ['especialidade', 'Especialidade'], ['cores', 'Cores']].filter(([k]) => c[k]).map(([k, n]) => `<p><b>${n}.</b> ${esc(c[k])}</p>`).join('')}
       <div class="chips">${c.biomas.map(b => `<a class="chip" style="--c:${M.biomas[b].cor}" href="#b/${b}"><i></i>${esc(M.biomas[b].nome)}</a>`).join('')}</div>
-      <div class="acoes">${c.biomas.length ? `<a class="bt" href="#brasil/cla/${id}">Onde vive</a>` : ''}${editar('c/' + id)}</div>${lg.length ? `<h3>Territórios</h3><div class="chips">${lg.map(l => chipLugar(l.id)).join('')}</div>` : ''}
-      ${q.length ? `<h3>Personagens</h3><ul class="elos">${q.slice(0, 40).map(p => linha(p)).join('')}</ul>${q.length > 40 ? `<p><a class="bt sec" href="#herois/${id}">Ver os ${q.length + q2.length}</a></p>` : ''}` : q2.length ? '' : '<p>As lendas deste clã ainda não foram reveladas.</p>'}${q2.length ? `<h3>Também fazem parte</h3><ul class="elos">${q2.map(p => linha(p, [p.cla && 'Primeiro clã: ' + p.cla, interno && p.tribo2 && 'Tribo: ' + p.tribo2].filter(Boolean).join(' · ') || undefined)).join('')}</ul>` : ''}
+      <div class="acoes">${c.biomas.length && usa('brasil') ? `<a class="bt" href="#brasil/cla/${id}">Onde vive</a>` : ''}${editar('c/' + id)}</div>${lg.length ? `<h3>Territórios</h3><div class="chips">${lg.map(l => chipLugar(l.id)).join('')}</div>` : ''}
+      ${q.length ? `<h3>Personagens</h3><ul class="elos">${q.slice(0, usa('herois') ? 40 : q.length).map(p => linha(p)).join('')}</ul>${q.length > 40 && usa('herois') ? `<p><a class="bt sec" href="#herois/${id}">Ver os ${q.length + q2.length}</a></p>` : ''}` : q2.length ? '' : '<p>As lendas deste clã ainda não foram reveladas.</p>'}${q2.length ? `<h3>Também fazem parte</h3><ul class="elos">${q2.map(p => linha(p, [p.cla && 'Primeiro clã: ' + p.cla, interno && p.tribo2 && 'Tribo: ' + p.tribo2].filter(Boolean).join(' · ') || undefined)).join('')}</ul>` : ''}
       ${nosJogos(c)}${tr.length ? `<div class="interno"><h3>Tribos (só no Estúdio)</h3><dl>${tr.map(t => `<dt>${esc(t.nome)}</dt><dd>${esc([t.ambiente, t.texto].filter(Boolean).join('\n'))}</dd>`).join('')}</dl></div>` : ''}${dl(c, [['notas', 'Notas']])}</div>`; },
     o(id) { const o = O[id]; if (!o) return; const l = quemNa(id), g = h => l.filter(x => x[0] === h).map(x => x[1]), de = x => x.aparece.find(a => a.obra === id);
       const ros = p => { const a = de(p), i = a.imgs?.[0]; return `<a class="carta" style="--c:${cor(p)}" href="#p/${p.id}">${i || p.imgs?.[0] ? `<img class="foto ${i ? 'jogo' : ''}" src="${src(i || p.imgs[0])}" alt="${esc(p.nome)}${i ? ' em ' + esc(o.nome) : ''}" loading="lazy">` : `<span class="foto sem">${ini(p.nome)}</span>`}<div class="l"><b>${esc(a.nome || p.nome)}</b><small>${esc(a.texto || sub(p))}</small></div></a>`; };
@@ -92,14 +97,14 @@
       <div class="chips">${chipLugar(s.lugar)}</div><div class="txt"><p style="font-size:18px">${rico(s.texto)}</p></div><ul class="elos">${s.pers.filter(x => P[x]).map(x => linha(P[x])).join('')}</ul>
       <div class="acoes">${n ? `<a class="bt sec" href="#t/${id}/${n - 1}">Voltar</a>` : ''}${n < t.passos.length - 1 ? `<a class="bt" href="#t/${id}/${n + 1}">Seguir a trilha</a>` : `<a class="bt" href="#historias">Escolher outra história</a>`}${editar('t/' + id)}</div></div>`; }
   };
-  const boas = () => `<div class="miolo"><h2>Bem-vindo ao Reino</h2><p>Toque em um ponto do mapa. Os pontos vermelhos têm personagens, e os azuis são portais.</p><div class="acoes"><button class="bt" id="sorte">Sortear uma lenda</button></div>
+  const boas = () => `<div class="miolo"><h2>Bem-vindo ao Reino</h2><p>Toque em um ponto do mapa. Os pontos vermelhos têm personagens, e os azuis são portais.</p>${usa('sorte') ? '<div class="acoes"><button class="bt" id="sorte">Sortear uma lenda</button></div>' : ''}
     ${D.trilhas.length ? `<h3>Siga uma história</h3><ul class="elos">${D.trilhas.map(t => { const p = P[t.passos.flatMap(s => s.pers)[0]]; return `<li><a href="#t/${t.id}/0">${p ? av(p) : '<span class="av">?</span>'}<span><b>${esc(t.nome)}</b><small>${esc(t.resumo)}</small></span></a></li>`; }).join('')}</ul>` : ''}
-    <h3>Continue a aventura</h3><div class="links"><a href="${SITE}mapa-do-reino">Viajar com o bando no Mapa Vivo</a><a href="${SITE}livros.html">Livros e contos</a><a href="${SITE}jogos.html">Jogos</a></div></div>`;
+    ${usa('links') ? `<h3>Continue a aventura</h3><div class="links"><a href="${SITE}mapa-do-reino">Viajar com o bando no Mapa Vivo</a><a href="${SITE}livros.html">Livros e contos</a><a href="${SITE}jogos.html">Jogos</a></div>` : ''}</div>`;
 
   // ---- vistas
   let atual = '', reino = null, modoBr = '';
   const retrato = (g, id, r) => { const p = P[id], { el } = window.Mapas; if (!p) return; const c = 'cp' + Math.random().toString(36).slice(2); el('circle', { r: r + 3, fill: cor(p) }, g); if (p.imgs?.[0]) { el('circle', { r }, el('clipPath', { id: c }, g)); el('image', { href: src(p.imgs[0]), x: -r, y: -r, width: 2 * r, height: 2 * r, preserveAspectRatio: 'xMidYMin slice', 'clip-path': `url(#${c})` }, g); } else { el('circle', { r, fill: '#fbf0dc' }, g); const t = el('text', { y: r * .32, 'text-anchor': 'middle', style: `font:700 ${r * .9}px Cinzel,serif;fill:#8f1127;stroke:none` }, g); t.textContent = p.nome[0]; } g.style.cursor = 'pointer'; g.onclick = () => location.hash = 'p/' + id; };
-  const trocaMapa = a => `<div class="sobre"><a href="#mapa" ${a ? '' : 'aria-current="true"'}>Reino de Gatundo</a><a href="#brasil" ${a ? 'aria-current="true"' : ''}>Biomas e estados</a>`;
+  const trocaMapa = a => !usa('brasil') ? '<div class="sobre" hidden>' : `<div class="sobre"><a href="#mapa" ${a ? '' : 'aria-current="true"'}>Reino de Gatundo</a><a href="#brasil" ${a ? 'aria-current="true"' : ''}>Biomas e estados</a>`;
   const V = {
     mapa() { vista.className = 'vista fixa'; vista.innerHTML = '<div id="m"></div>' + trocaMapa(0) + '</div>'; reino = window.Mapas.Reino($('#m'), { D, img: 'app/mapa-reino.webp', abrir: id => location.hash = 'l/' + id, coberto: () => innerWidth <= 900 && !principal.classList.contains('so') ? painel.offsetHeight / vista.offsetHeight : 0 }); },
     brasil(modo = 'biomas', cla = '') { vista.className = 'vista fixa'; const des = () => { modoBr = modo; vista.innerHTML = '<div class="bras" id="b"></div>' + trocaMapa(1) + `<button data-m="biomas" aria-pressed="${modo === 'biomas'}">Biomas</button><button data-m="estados" aria-pressed="${modo === 'estados'}">Estados</button><select aria-label="Onde vive cada clã"><option value="">Onde vive cada clã</option>${D.clas.filter(c => Object.values(D.estados).some(e => e.clas.includes(c.nome))).map(c => `<option ${c.nome === cla ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div>`;
@@ -155,6 +160,7 @@
   const ver = (v, ...a) => { if (atual !== v || a.length) { vista.scrollTop = 0; V[v](...a); } atual = v; document.querySelectorAll('.topo nav a').forEach(x => { const on = x.hash === '#' + v || (v === 'brasil' && x.hash === '#mapa'); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); }); };
   const rota = () => {
     const [a, b, c] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (V[a] && !usa(a) || a === 'uf' && !usa('brasil')) { location.hash = 'mapa'; return; }
     if (V[a]) {
       if (a !== 'teia') caminhoTeia = null;
       if (a === 'mapa') { ver('mapa'); reino.trilha(null); if (b && F[b]?.(c)) { abre(F[b](c), b + '/' + c); reino.irLugar(b === 'p' ? P[c].lugar : c); } else { reino.marcar(null); abre(boas()); painel.querySelector('.fechar').remove(); if (innerWidth < 900) principal.classList.toggle('so', location.hash === '#mapa'); } }
@@ -165,7 +171,8 @@
     }
     const h = F[a]?.(b, c); if (!h) { location.hash = 'mapa'; return; }
     if (a === 't') { ver('mapa'); abre(h, 't/' + b); reino.trilha(T[b], Math.min(+c || 0, T[b].passos.length - 1), retrato); return; }
-    if (a === 'uf' || a === 'b') { const q = a === 'uf' ? 'estados' : 'biomas'; if (atual !== 'brasil' || modoBr !== q) ver('brasil', q); vista.querySelectorAll('[data-uf]').forEach(f => f.classList.toggle('sel', a === 'uf' && f.dataset.uf === b)); }
+    if (a === 'b' && !usa('brasil')) { if (atual !== 'mapa') ver('mapa'); }
+    else if (a === 'uf' || a === 'b') { const q = a === 'uf' ? 'estados' : 'biomas'; if (atual !== 'brasil' || modoBr !== q) ver('brasil', q); vista.querySelectorAll('[data-uf]').forEach(f => f.classList.toggle('sel', a === 'uf' && f.dataset.uf === b)); }
     else if (a !== 'e' && a !== 'o' && (!atual || (a === 'l' && atual !== 'mapa'))) ver('mapa');
     if (a === 'e' && atual !== 'tempo') ver('tempo'); if (a === 'o' && atual !== 'obras') ver('obras');
     abre(h, a + '/' + b);
@@ -177,7 +184,7 @@
 
   // ---- busca
   const q = $('#q'), ach = $('#achados');
-  const itens = [...D.personagens.map(p => ['p/' + p.id, p.nome, p.cla || 'Personagem', norm(p.nome + ' ' + (p.epi || '') + ' ' + (p.titulo || ''))]), ...D.lugares.map(l => ['l/' + l.id, l.nome, L[l.regiao]?.nome || 'Lugar', norm(l.nome)]), ...D.clas.map(c => ['c/' + c.id, c.nome, 'Clã', norm(c.nome)]), ...D.trilhas.map(t => ['t/' + t.id + '/0', t.nome, 'História', norm(t.nome)]), ...OB.map(o => ['o/' + o.id, o.nome, o.tipo || 'Jogo ou livro', norm(o.nome + ' ' + (o.curto || ''))]), ...EV.map(e => ['e/' + e.id, e.nome, 'Linha do tempo', norm(e.nome)]), ...Object.entries(M.info).map(([u, i]) => ['uf/' + u, i.nome, 'Estado', norm(i.nome)])];
+  const itens = [...D.personagens.map(p => ['p/' + p.id, p.nome, p.cla || 'Personagem', norm(p.nome + ' ' + (p.epi || '') + ' ' + (p.titulo || ''))]), ...D.lugares.map(l => ['l/' + l.id, l.nome, L[l.regiao]?.nome || 'Lugar', norm(l.nome)]), ...D.clas.map(c => ['c/' + c.id, c.nome, 'Clã', norm(c.nome)]), ...D.trilhas.map(t => ['t/' + t.id + '/0', t.nome, 'História', norm(t.nome)]), ...OB.map(o => ['o/' + o.id, o.nome, o.tipo || 'Jogo ou livro', norm(o.nome + ' ' + (o.curto || ''))]), ...EV.map(e => ['e/' + e.id, e.nome, 'Linha do tempo', norm(e.nome)]), ...(usa('brasil') ? Object.entries(M.info) : []).map(([u, i]) => ['uf/' + u, i.nome, 'Estado', norm(i.nome)])];
   q.oninput = () => { const n = norm(q.value); ach.hidden = !n; if (n) ach.innerHTML = itens.filter(i => i[3].includes(n)).sort((a, b) => a[3].indexOf(n) - b[3].indexOf(n)).slice(0, 14).map(i => `<a href="#${i[0]}">${esc(i[1])}<span>${esc(i[2])}</span></a>`).join('') || '<p style="padding:6px 12px;margin:0">Nada com esse nome no Codex.</p>'; };
   q.onkeydown = e => { if (e.key === 'Enter') ach.querySelector('a')?.click(); if (e.key === 'Escape') ach.hidden = true; };
   ach.onclick = () => { ach.hidden = true; q.value = ''; }; document.addEventListener('click', e => { if (!e.target.closest('.busca')) ach.hidden = true; });
