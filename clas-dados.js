@@ -47,7 +47,7 @@ const CLAS = [
   },
   {
     nome: "Lagar&Tixa",
-    imagem: "img/clas/lagar-e-tixa.webp",
+    imagem: "img/clas/lagar-tixa.webp",
     faixa: "img/clas/faixas/lagar-e-tixa.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
@@ -59,7 +59,7 @@ const CLAS = [
     faixa: "img/clas/faixas/escornum.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
-    especie: "", biomas: "Caatinga", governo: "Dominação Absoluta",
+    especie: "Escorpiões", biomas: "Caatinga", governo: "Dominação Absoluta",
   },
   {
     nome: "KikiWi",
@@ -112,7 +112,7 @@ const CLAS = [
   {
     nome: "Banhado",
     imagem: "img/clas/banhado.webp",
-    faixa: "",
+    faixa: "img/clas/faixas/banhado.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Capivaras", biomas: "Pantanal", governo: "Concordância do Equilíbrio",
@@ -120,7 +120,7 @@ const CLAS = [
   {
     nome: "Freire Força",
     imagem: "img/clas/freire-forca.webp",
-    faixa: "",
+    faixa: "img/clas/faixas/freire-forca.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Unicórnio (Djozie)", biomas: "Pampa", governo: "Concordância do Equilíbrio",
@@ -128,7 +128,7 @@ const CLAS = [
   {
     nome: "Susu",
     imagem: "img/clas/susu.webp",
-    faixa: "",
+    faixa: "img/clas/faixas/susu.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Onças", biomas: "Cerrado e Pantanal", governo: "Concordância do Equilíbrio",
@@ -136,13 +136,15 @@ const CLAS = [
   {
     nome: "Cultores Silvarum",
     imagem: "img/clas/cultores-silvarum.webp",
+    faixa: "img/clas/faixas/cultores-silvarum.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
-    especie: "", biomas: "Pantanal e Amazônia", governo: "Concordância do Equilíbrio",
+    especie: "Ratos", biomas: "Pantanal e Amazônia", governo: "Concordância do Equilíbrio",
   },
   {
     nome: "Cerberus Vorax",
     imagem: "img/clas/cerberus-vorax.webp",
+    faixa: "img/clas/faixas/cerberus-vorax.webp",
     texto: "Facção que auxilia os Patas Negras e os Miaulus. Os escudos levam a folha de carvalho.",
     fundador: "", especialidade: "", cores: "",
     especie: "Cão de três cabeças e veado", biomas: "", governo: "",
@@ -150,6 +152,7 @@ const CLAS = [
   {
     nome: "Gansolants",
     imagem: "img/clas/gansolants.webp",
+    faixa: "img/clas/faixas/gansolants.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Gansos", biomas: "Pampa e Pantanal", governo: "Neutralidade Pragmática",
@@ -157,6 +160,7 @@ const CLAS = [
   {
     nome: "Corujais",
     imagem: "img/clas/corujais.webp",
+    faixa: "img/clas/faixas/corujais.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Coruja", biomas: "Mata Atlântica e Amazônia", governo: "Concordância do Equilíbrio",
@@ -164,6 +168,7 @@ const CLAS = [
   {
     nome: "Harpyja",
     imagem: "img/clas/harpyja.webp",
+    faixa: "img/clas/faixas/harpyja.webp",
     texto: "",
     fundador: "Nick de Pirons", especialidade: "", cores: "Vermelho e Preto",
     especie: "Harpia e urutau", biomas: "Amazônia e Mata Atlântica", governo: "Concordância do Equilíbrio",
@@ -171,6 +176,7 @@ const CLAS = [
   {
     nome: "Tamanduás",
     imagem: "img/clas/tamanduas.webp",
+    faixa: "img/clas/faixas/tamanduas.webp",
     texto: "",
     fundador: "", especialidade: "", cores: "",
     especie: "Tamanduás", biomas: "Cerrado e Pantanal", governo: "Neutralidade Pragmática",
