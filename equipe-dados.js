@@ -30,7 +30,7 @@ const EQUIPE = [
     site: "",
   },
   {
-    ativo: false,
+    ativo: true,
     nome: "Josiane Schuede",
     funcao: "Especialista Comercial e Eventos",
     foto: "img/equipe/josiane-schuede.jpg",
@@ -40,10 +40,10 @@ const EQUIPE = [
     site: "",
   },
   {
-    ativo: false,
+    ativo: true,
     nome: "Dhi",
     funcao: "Diretora de arte e Ilustração",
-    foto: "",
+    foto: "img/equipe/dhi.jpg",
     frase: "",
     sobre: "É apaixonada por arte em todas as suas formas e tem uma queda especial por personagens, cartoons e animações. Esse amor vem desde sempre e, com certeza, influencia muito seu olhar criativo. Seu universo artístico é alimentado pela mistura de moda, arte, ilustração e pelo encantamento que sempre teve pelo universo lúdico.",
     instagram: "",
