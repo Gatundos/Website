@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel do site Gatundo</title>
+<style>
+:root { --noite:#170a1b; --roxo:#25112a; --creme:#fbf0dc; --papel:#fffaee; --vinho:#8f1127; --ouro:#f0a951; --borda:#e6cfa3; --texto:#2b1a2e; --suave:#6b5668; --verde:#2f7a4b; --erro:#b3261e; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; font:16px/1.5 system-ui, "Segoe UI", sans-serif; background:var(--creme); color:var(--texto); }
+button, input, textarea, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid var(--ouro); outline-offset:2px; }
+.botao { border:2px solid var(--vinho); background:var(--vinho); color:#fff; border-radius:99px; padding:8px 20px; font-weight:600; }
+.botao.leve { background:transparent; color:var(--vinho); }
+.botao:disabled { opacity:.45; cursor:not-allowed; }
+header { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:12px 24px; background:var(--noite); color:var(--creme); }
+header h1 { font-size:1.1rem; margin:0; }
+header .estado { margin-left:auto; font-size:.95rem; }
+header .botao { background:var(--ouro); border-color:var(--ouro); color:var(--noite); }
+header .botao.leve { background:transparent; color:var(--creme); border-color:#7a5b80; }
+.abertura { max-width:640px; margin:8vh auto; padding:32px; background:var(--papel); border:1px solid var(--borda); border-radius:16px; }
+.abertura h2 { margin-top:0; }
+.abertura .botoes { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.corpo { display:grid; grid-template-columns:240px minmax(0,1fr); max-width:1240px; margin:0 auto; }
+nav { position:sticky; top:66px; align-self:start; max-height:calc(100vh - 66px); overflow:auto; padding:20px 8px 20px 20px; }
+nav button { display:block; width:100%; text-align:left; border:0; background:transparent; padding:9px 14px; border-radius:10px; }
+nav button:hover { background:#f3e2c0; }
+nav button[aria-current="true"] { background:var(--roxo); color:var(--creme); font-weight:600; }
+main { padding:24px; min-width:0; }
+main > h2 { margin:0 0 4px; font-size:1.6rem; }
+main h3 { margin:32px 0 10px; font-size:1.15rem; }
+.ajuda { color:var(--suave); font-size:.92rem; margin:2px 0 14px; }
+.item, .bloco { background:var(--papel); border:1px solid var(--borda); border-radius:12px; margin-bottom:10px; }
+.bloco { padding:16px 18px; }
+.item-topo { display:flex; align-items:center; gap:12px; padding:10px 16px; }
+.item-topo img { width:44px; height:44px; object-fit:cover; border-radius:8px; background:#eadbbd; flex:none; }
+.item-abrir { flex:1; min-width:0; border:0; background:transparent; text-align:left; padding:6px 0; font-weight:600; }
+.item-abrir::before { content:"▸"; display:inline-block; width:1.2em; color:var(--vinho); }
+.item-abrir[aria-expanded="true"]::before { content:"▾"; }
+.item.desligado .item-abrir, .item.desligado img { opacity:.55; }
+.item-corpo { padding:4px 18px 18px; border-top:1px solid var(--borda); }
+.campo { margin-top:14px; }
+.campo > label:not(.chave), .rotulo { display:block; font-weight:600; font-size:.92rem; margin-bottom:4px; }
+.campo input[type=text], .campo input[type=number], .campo textarea, .busca { width:100%; padding:9px 12px; background:#fff; border:1px solid #cbb183; border-radius:8px; }
+.campo input[type=number] { width:120px; }
+.campo textarea { min-height:84px; resize:vertical; }
+.campo .nota { font-size:.86rem; color:var(--suave); margin:4px 0 0; }
+.campo .nota.erro { color:var(--erro); font-weight:600; }
+.campo .nota.ok { color:var(--verde); }
+.grupo { border-left:3px solid var(--borda); padding-left:14px; margin-top:16px; }
+.numeros { display:flex; flex-wrap:wrap; gap:0 18px; }
+.numeros input[type=number] { width:92px; }
+.chave { display:inline-flex; align-items:center; gap:9px; cursor:pointer; font-size:.92rem; user-select:none; }
+.chave input { appearance:none; width:44px; height:24px; margin:0; border-radius:99px; background:#a8979f; position:relative; cursor:pointer; flex:none; transition:background .15s; }
+.chave input::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .15s; }
+.chave input:checked { background:var(--verde); }
+.chave input:checked::after { left:23px; }
+.item-topo .chave { min-width:112px; }
+.video { display:grid; grid-template-columns:128px minmax(0,1fr); gap:16px; align-items:start; }
+.video img, .video .sem { width:128px; height:72px; object-fit:cover; border-radius:8px; background:#e2d2ae; display:grid; place-items:center; font-size:.8rem; color:var(--suave); }
+.video .linha { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+.video .campo { margin-top:6px; }
+.dupla { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:14px 26px; }
+.dupla h4 { grid-column:1 / -1; margin:0; }
+.dupla .bloco { margin:0; padding:0; border:0; background:none; box-shadow:none; }
+.aviso { padding:12px 16px; border-radius:10px; background:#fde7c4; border:1px solid var(--ouro); margin-bottom:14px; }
+.aviso.erro { background:#fbe3e0; border-color:var(--erro); }
+.escolha { display:flex; flex-wrap:wrap; gap:8px; }
+.escolha button { border:1px solid var(--vinho); background:transparent; color:var(--vinho); border-radius:99px; padding:6px 14px; }
+.escolha button[aria-pressed="true"] { background:var(--vinho); color:#fff; font-weight:600; }
+.campo select { width:100%; padding:9px 12px; background:#fff; border:1px solid #cbb183; border-radius:8px; }
+.com-previa { display:flex; gap:14px; align-items:flex-start; margin-top:14px; } .com-previa .campo { flex:1; margin-top:0; min-width:0; }
+.previa { width:72px; height:72px; object-fit:cover; border-radius:8px; background:#eadbbd; flex:none; }
+.item .item { background:#fff; }
+dialog { width:min(760px, 94vw); max-height:86vh; border:0; border-radius:16px; padding:26px; background:var(--papel); color:inherit; }
+dialog::backdrop { background:rgba(23,10,27,.6); }
+dialog h2 { margin-top:0; }
+dialog .botoes { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.mudancas { list-style:none; padding:0; margin:0; }
+.mudancas li { padding:10px 0; border-bottom:1px solid var(--borda); overflow-wrap:anywhere; }
+.mudancas del { color:var(--erro); } .mudancas ins { color:var(--verde); text-decoration:none; font-weight:600; }
+@media (max-width:800px) {
+  .corpo { grid-template-columns:minmax(0,1fr); }
+  nav { position:static; display:flex; overflow-x:auto; padding:12px; gap:4px; }
+  nav button { width:auto; white-space:nowrap; flex:none; }
+  main { padding:12px 14px 40px; }
+  .item-topo .chave { min-width:0; } .item-topo .chave span { display:none; }
+  .video { grid-template-columns:minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Painel do site Gatundo</h1>
+  <span class="estado" id="estado" role="status"></span>
+  <button class="botao leve" id="b-copias" hidden>Cópias de segurança</button>
+  <button class="botao leve" id="b-descartar" hidden>Descartar</button>
+  <button class="botao" id="b-salvar" hidden disabled>Revisar e salvar</button>
+</header>
+
+<section class="abertura" id="abertura">
+  <h2>Abra a pasta do site</h2>
+  <p>Escolha a pasta onde está o <strong>index.html</strong> (a V201). O navegador vai pedir permissão para editar os arquivos dela.</p>
+  <p>Nada é gravado até você clicar em <strong>Revisar e salvar</strong>. A cada gravação, o painel guarda antes uma cópia dos arquivos que vão mudar. Para publicar, faça o commit e o push como sempre.</p>
+  <p class="aviso erro" id="erro-abrir" role="alert" hidden></p>
+  <div class="botoes">
+    <button class="botao" id="b-ultima" hidden></button>
+    <button class="botao" id="b-abrir">Escolher a pasta</button>
+  </div>
+</section>
+
+<div class="corpo" id="corpo" hidden>
+  <nav id="menu" aria-label="Áreas do site"></nav>
+  <main id="area"></main>
+</div>
+<datalist id="lista-paginas"></datalist>
+<datalist id="lista-imagens"></datalist>
+<dialog id="janela"></dialog>
+
+<script>
+'use strict';
+// =====================================================================
+// PAINEL DO SITE GATUNDO
+// Lê os arquivos da pasta do site, mostra os campos e troca só o valor
+// editado. Comentários e o restante de cada arquivo ficam como estão.
+// Funciona no Chrome e no Edge, no computador.
+// =====================================================================
+
+// ---------- Leitor de dados: encontra cada valor e a posição dele no texto ----------
+function lerDados(t) {
+  let i = 0;
+  const falha = m => { throw new Error(`${m} (linha ${t.slice(0, i).split('\n').length})`); };
+  const pular = () => {
+    for (;;) {
+      if (/\s|\uFEFF/.test(t[i] || '')) i++;
+      else if (t.startsWith('//', i)) { while (i < t.length && t[i] !== '\n') i++; }
+      else if (t.startsWith('/*', i)) { const f = t.indexOf('*/', i + 2); if (f < 0) falha('Comentário sem fim'); i = f + 2; }
+      else return;
+    }
+  };
+  const texto = () => {
+    const ini = i, q = t[i++];
+    while (t[i] !== q) {
+      if (i >= t.length || (q !== '`' && t[i] === '\n')) falha('Falta fechar uma aspa');
+      if (q === '`' && t.startsWith('${', i)) falha('Texto com cálculo dentro');
+      i += t[i] === '\\' ? 2 : 1;
+    }
+    i++;
+    return { tipo: 'texto', ini, fim: i, valor: Function('return ' + t.slice(ini, i))() };
+  };
+  const valor = () => {
+    pular();
+    const ini = i, c = t[i];
+    if (c === '"' || c === "'" || c === '`') return texto();
+    if (c === '[') {
+      i++; const itens = [];
+      for (;;) {
+        pular(); if (t[i] === ']') { i++; break; }
+        itens.push(valor()); pular();
+        if (t[i] === ',') i++; else if (t[i] !== ']') falha('Falta uma vírgula ou um colchete');
+      }
+      return { tipo: 'lista', ini, fim: i, itens };
+    }
+    if (c === '{') {
+      i++; const campos = new Map();
+      for (;;) {
+        pular(); if (t[i] === '}') { i++; break; }
+        let chave; const iniChave = i;
+        if (t[i] === '"' || t[i] === "'") chave = texto().valor;
+        else { const m = /^[\p{L}\p{N}_$]+/u.exec(t.slice(i, i + 80)); if (!m) falha('Nome de campo inválido'); chave = m[0]; i += chave.length; }
+        pular(); if (t[i] !== ':') falha('Faltam dois-pontos'); i++;
+        const v = valor(); v.iniChave = iniChave; campos.set(chave, v); pular();
+        if (t[i] === ',') i++; else if (t[i] !== '}') falha('Falta uma vírgula ou uma chave');
+      }
+      return { tipo: 'objeto', ini, fim: i, campos };
+    }
+    const m = /^(true|false|null|-?\d+(?:\.\d+)?)(?![\w.])/.exec(t.slice(i, i + 40));
+    if (!m) falha('Valor que o painel não reconhece');
+    i += m[0].length;
+    const v = JSON.parse(m[0]);
+    return { tipo: typeof v === 'boolean' ? 'chave' : v === null ? 'nulo' : 'numero', ini, fim: i, valor: v };
+  };
+  const saida = new Map();
+  for (;;) {
+    pular(); if (i >= t.length) return saida;
+    const m = /^(?:const|let|var)\s+([\w$]+)\s*=/.exec(t.slice(i, i + 200));
+    if (!m && saida.size && /^\(\(\) =>|^\(function/.test(t.slice(i, i + 12))) return saida;   // depois dos dados vem só o código da página
+    if (!m) falha('Trecho que o painel não reconhece');
+    i += m[0].length; saida.set(m[1], valor()); pular();
+    if (t[i] === ';') i++;
+  }
+}
+const achar = (raiz, caminho) => caminho.reduce((n, p) => !n ? n : n.tipo === 'lista' ? n.itens[p] : n.campos && n.campos.get(p), raiz);
+
+// ---------- Estado ----------
+let pasta = null, secaoAtual = null, salvando = false;
+const arquivos = new Map();   // nome -> { original, texto }
+const mudancas = new Map();   // chave -> { onde, antes, depois }
+let imagens = [];
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...filhos) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...filhos.filter(f => f !== null && f !== undefined)); return e;
+};
+const eol = t => t.includes('\r\n') ? '\r\n' : '\n';
+const trocar = (t, ini, fim, novo) => t.slice(0, ini) + novo + t.slice(fim);
+const temMudanca = () => [...arquivos.values()].some(a => a.texto !== a.original);
+
+function anotar(chave, onde, antes, depois) {
+  const m = mudancas.get(chave);
+  if (m) antes = m.antes;
+  if (antes === depois) mudancas.delete(chave); else mudancas.set(chave, { onde, antes, depois });
+  atualizarBarra();
+}
+function atualizarBarra(msg) {
+  const n = mudancas.size, ha = temMudanca();
+  $('b-salvar').disabled = !ha; $('b-descartar').hidden = !ha;
+  $('estado').textContent = msg || (ha ? `${n} ${n === 1 ? 'alteração não salva' : 'alterações não salvas'}` : 'Tudo salvo');
+}
+addEventListener('beforeunload', e => { if (temMudanca()) e.preventDefault(); });
+
+// Troca (ou cria) um valor em um arquivo de dados
+function gravar(arq, nomeConst, caminho, literal) {
+  const a = arquivos.get(arq), raiz = lerDados(a.texto).get(nomeConst), no = achar(raiz, caminho);
+  if (no) { a.texto = trocar(a.texto, no.ini, no.fim, literal); return; }
+  // Campo que ainda não existe: entra no começo do bloco
+  const pai = achar(raiz, caminho.slice(0, -1)), primeiro = [...pai.campos.values()][0];
+  const espaco = primeiro ? a.texto.slice(pai.ini + 1, primeiro.iniChave) : ' ';
+  const chave = caminho.at(-1), sep = /^\s*$/.test(espaco) ? espaco : ' ';
+  a.texto = trocar(a.texto, pai.ini + 1, pai.ini + 1, `${sep}${/^[\w$]+$/.test(chave) ? chave : JSON.stringify(chave)}: ${literal},${sep === espaco ? '' : ' '}`);
+}
+const literalLista = (linhas, a, no) => {
+  if (!linhas.length) return '[]';
+  const antigo = a.texto.slice(no.ini, no.fim), partes = linhas.map(l => JSON.stringify(l));
+  if (!antigo.includes('\n')) return `[${partes.join(', ')}]`;
+  const base = /[^\S\n]*$/.exec(a.texto.slice(0, no.fim - 1))[0], q = eol(a.texto);
+  return `[${q}${partes.map(p => `${base}  ${p},${q}`).join('')}${base}]`;
+};
+
+// ---------- O que cada arquivo tem ----------
+const AREAS = {
+  'jogos-dados.js': { titulo: 'Vídeos do YouTube', ajuda: 'Um vídeo desligado mostra "Vídeo em breve" no lugar. O link fica guardado para você religar depois. Nas páginas dos jogos cabem dois trailers: com os dois ligados, eles aparecem lado a lado; com um só, ele ocupa a área inteira.' },
+  'produtos.js': { titulo: 'Jogos, livros e produtos', ajuda: 'Desligar esconde o item em todas as áreas do site, sem apagar.' },
+  'equipe-dados.js': { titulo: 'Quem somos', ajuda: 'As pessoas do estúdio, na ordem em que aparecem na página. Desligar esconde a pessoa sem apagar. Sem foto, o cartão mostra as iniciais.', pagina: 'quem-somos.html' },
+  'lenda-dados.js': { titulo: 'Heróis (Lenda dos Miados)' },
+  'cronicas-dados.js': { titulo: 'Crônicas e contos' },
+  'mestres-dados.js': { titulo: 'Mestres' },
+  'parceiros-dados.js': { titulo: 'Parceiros' },
+  'quiz-dados.js': { titulo: 'Desafio (quiz)' },
+  'meowlex-dados.js': { titulo: 'Meowlex: mapa e selos' },
+  'lore-dados.js': { titulo: 'Mapa da Lore' },
+  'manual-dados.js': { titulo: 'Manualzinho' },
+  'conquista-clas.js': { titulo: 'Clãs de Conquista', ajuda: 'Os cartões de clã da página Reino de Garras: Conquista. Sem imagem, o cartão mostra só o texto.' },
+  'clas-dados.js': { titulo: 'Clãs', ajuda: 'Campo vazio não aparece na página. Clã sem nome aparece como "Clã por revelar". Os estandartes ficam na pasta img/clas.' },
+};
+// ativo: campo que liga e desliga; padrao: o que vale quando o campo não existe; copia: permite criar item novo
+const LISTAS = {
+  PRODUTOS: { titulo: 'Itens', ativo: 'ativo', padrao: true, copia: true },
+  LENDA_PERSONAGENS: { titulo: 'Heróis', ativo: 'ativo', padrao: true, copia: true },
+  CRONICAS: { titulo: 'Contos', ativo: 'ativo', padrao: true, copia: true },
+  MESTRES: { titulo: 'Mestres', ativo: 'ativo', padrao: false, copia: true },
+  PARCEIROS: { titulo: 'Parceiros', ativo: 'ativo', padrao: false, copia: true },
+  EQUIPE: { titulo: 'Pessoas', ativo: 'ativo', padrao: false, copia: true, nova: 'Nova pessoa', ordem: true, fotos: 'img/equipe' },
+  QUIZ_PERGUNTAS: { titulo: 'Perguntas', ativo: 'ativa', padrao: true, copia: true },
+  QUIZ_TITULOS: { titulo: 'Títulos do resultado' }, ROTAS: { titulo: 'Rotas dos viajantes' },
+  TRECHOS: { titulo: 'Trechos perdidos' }, MEOWLEX_EXTRAS: { titulo: 'Páginas extras' },
+  SELOS: { titulo: 'Selos' }, ESTADOS: { titulo: 'Estados' }, BIOMAS: { titulo: 'Biomas' },
+  CLAS_CONQUISTA: { titulo: 'Clãs da página', ativo: 'ativo', padrao: true, copia: true },
+  CLAS: { titulo: 'Os 22 clãs' }, CIDADES: { titulo: 'Cidades marcadas no mapa' },
+  MANUAL: { titulo: 'Páginas do manualzinho' }, LENDA_MAXIMOS: { titulo: 'Valores que enchem as barras da ficha' },
+};
+const AJUSTES = {
+  SEGUNDOS_POR_GIRO: ['Segundos até o carrossel girar', 'Use 0 para girar só com as setas.'],
+  LENDA_TOTAL: ['Quantidade mínima de quadrados na galeria'],
+  LENDA_MOSTRAR_NUMEROS: ['Mostrar os números das habilidades', 'Atenção: ligado, revela custo, dano e outras regras do jogo.'],
+  LENDA_MOSTRAR_RARIDADE: ['Mostrar a raridade dos heróis'],
+  CRONICAS_TOTAL: ['Total de contos', 'Os que ainda não existem aparecem como "Conto selado".'],
+  QUIZ_ATIVO: ['Desafio ligado no site'],
+  QUIZ_RAPIDO: ['Perguntas no modo Rápido'],
+  QUIZ_MOSTRAR_MECANICA: ['Mostrar perguntas com regras do jogo', 'Atenção: ligado, revela dados, custos e porcentagens.'],
+};
+const VIDEOS = {
+  batalha: 'Batalha de Gatundos (página principal)', 'batalha-online': 'Batalha de Gatundos online', 'batalha-tabuleiro': 'Batalha de Gatundos de tabuleiro',
+  'patadas-estrategicas': 'Patadas Estratégicas', 'patadas-instintivas': 'Patadas Instintivas', 'garras-e-gloria': 'Garras e Glória',
+  'aventuras-para-pets': 'Aventuras para Pets', coliseu: 'O Coliseu', conquista: 'Reino de Garras: Conquista', 'reino-de-garras': 'Reino de Garras', meowlex: 'Meowlex', produtos: 'Página inicial, área da loja',
+};
+const ROTULOS = {
+  funcao: 'Função no estúdio', frase: 'Frase da pessoa', nome: 'Nome', descricao: 'Descrição', preco: 'Preço', imagem: 'Imagem', imagemOnline: 'Imagem online (reserva)', pagina: 'Destino do botão "Saiba mais"', botao: 'Texto do botão de compra',
+  link: 'Link de compra', etiqueta: 'Etiqueta acima do nome', emBreve: 'Em breve (sem preço e sem botão)', carrossel: 'Aparece no carrossel da página inicial', tipos: 'Onde aparece',
+  raridade: 'Raridade', cla: 'Clã', especie: 'Espécie', classe: 'Classe', ficha: 'Ficha', habilidades: 'Habilidades', historia: 'História', comportamentos: 'Comportamentos', video: 'Vídeo do YouTube',
+  titulo: 'Título', epoca: 'Época', lugar: 'Lugar', livro: 'Livro ligado ao conto', resumo: 'Resumo', texto: 'Texto', exemplo: 'Mostrar a etiqueta "Exemplo"', foto: 'Foto ou logo', fala: 'Fala',
+  experiencia: 'Experiência', instagram: 'Instagram', mesa: 'Link para solicitar mesa', sobre: 'Sobre', recompensa: 'Recompensas', regra: 'Regra do resgate', convite: 'Link da recompensa', site: 'Site',
+  pergunta: 'Pergunta', opcoes: 'Opções', explicacao: 'Explicação', certa: 'Resposta certa', mecanica: 'Revela regra do jogo', tipo: 'Tipo', lema: 'Lema', rotulo: 'Texto pequeno', fileira: 'Fileira',
+  dica: 'Dica', clas: 'Clãs', animais: 'Animais', biomas: 'Biomas', selo: 'Linha acima do título', capa: 'Capa', abertura: 'Abertura', paginas: 'Páginas', fim: 'Última página', produto: 'Produto (nome igual ao do catálogo)',
+  governo: 'Governo', faixa: 'Faixa do topo da ficha (deitada)', fundador: 'Fundador', especialidade: 'Especialidade', cores: 'Cores', cor: 'Cor', cartas: 'Cartas', efeito: 'Efeito', lon: 'Longitude', lat: 'Latitude', whatsapp: 'WhatsApp',
+  id: 'Código', custo: 'Custo', alcance: 'Alcance', duracao: 'Duração', agilidade: 'Agilidade', cansaco: 'Cansaço', ate: 'Até (% de acertos)',
+};
+const rotulo = k => ROTULOS[k] || (AJUSTES[k] || [])[0] || String(k).replace(/[-_]/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, c => c.toUpperCase());
+const LISTAS_DE_TEXTO = ['comportamentos', 'clas', 'animais', 'biomas', 'texto', 'recompensa'];
+const LONGOS = ['descricao', 'historia', 'texto', 'resumo', 'sobre', 'experiencia', 'fala', 'frase', 'explicacao', 'pergunta', 'lema'];
+const FIXOS = ['id', 'de', 'para'];   // códigos usados por outras partes do site
+
+// Mapa do Reino: página sem link em nenhum outro lugar, aberta só pelo portal de Campinas
+const MAPA = 'mapa-do-reino.html';
+const MAPA_NUMEROS = /^([^\S\n]*const MAPA_MOSTRAR_NUMEROS\s*=\s*)(true|false)/m;
+
+// ---------- Validação ----------
+const codigoVideo = l => (/^https?:\/\/(?:www\.|m\.)?(?:youtu\.be|youtube\.com|youtube-nocookie\.com)\//.test(l) && l.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})(?![\w-])/) || [])[1];
+function problemaLink(v, chave) {
+  if (!v) return '';
+  if (chave === 'video') return codigoVideo(v) || /\.mp4$/i.test(v) ? '' : 'Este não parece um link de vídeo do YouTube. A troca não foi feita.';
+  if (/^(https?:\/\/[^\s"]+\.[^\s"]+|mailto:\S+@\S+)$/i.test(v) || /^#[\w-]+$/.test(v)) return '';
+  if (chave === 'instagram' && /^@?[\w.]+$/.test(v)) return '';
+  const pag = v.split(/[#?]/)[0];
+  if (pag === MAPA) return 'O mapa do Reino só abre pelo portal de Campinas. A troca não foi feita.';
+  if (/^[\w./-]+\.html$/.test(pag)) return arquivos.has(pag) ? '' : `A página ${pag} não existe na pasta. A troca não foi feita.`;
+  return 'Comece com https:// ou use o nome de uma página, como jogos.html. A troca não foi feita.';
+}
+
+// ---------- Campos ----------
+let serie = 0;
+function chaveLiga(textoRotulo, ligado, aoMudar) {
+  const c = el('input', { type: 'checkbox', checked: ligado }); c.setAttribute('role', 'switch');
+  const s = el('span', { textContent: textoRotulo });
+  c.addEventListener('change', () => aoMudar(c.checked, s));
+  return el('label', { className: 'chave' }, c, s);
+}
+// Campo de texto genérico. validar devolve mensagem de erro ou "".
+function campoTexto({ nome, valor, longo, lista, ajuda, validar, aoMudar }) {
+  const id = 'c' + (++serie), e = longo ? el('textarea', { id, value: valor }) : el('input', { id, type: 'text', value: valor });
+  if (longo) e.rows = Math.min(12, Math.max(3, Math.ceil(valor.length / 85) + valor.split('\n').length - 1));
+  if (lista) e.setAttribute('list', lista);
+  const nota = el('p', { className: 'nota', id: id + 'n', textContent: ajuda || '' }); e.setAttribute('aria-describedby', nota.id);
+  let atual = valor;
+  e.addEventListener('change', () => {
+    const v = longo ? e.value : e.value.trim(), erro = validar ? validar(v) : '';
+    nota.textContent = erro || ajuda || ''; nota.classList.toggle('erro', !!erro); e.setAttribute('aria-invalid', !!erro);
+    if (erro || v === atual) return;
+    const antes = atual; atual = v; aoMudar(v, antes);
+  });
+  return el('div', { className: 'campo' }, el('label', { htmlFor: id, textContent: nome }), e, nota);
+}
+
+// Envio de foto: o painel reduz a imagem e só a grava na pasta ao salvar
+const fotosNovas = new Map();   // caminho -> imagem ainda não gravada
+const listarNomes = () => $('lista-imagens').replaceChildren(...imagens.sort().map(value => el('option', { value })));
+async function reduzirFoto(arquivo) {
+  const b = await createImageBitmap(arquivo), k = Math.min(1, 900 / Math.min(b.width, b.height)), c = el('canvas', { width: Math.round(b.width * k), height: Math.round(b.height * k) }), x = c.getContext('2d');
+  x.fillStyle = '#fffaee'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); b.close();
+  return new Promise((ok, erro) => c.toBlob(r => r ? ok(r) : erro(new Error('vazia')), 'image/jpeg', .86));
+}
+function botaoFoto(entrada, destino, nomeDaPessoa) {
+  const arq = el('input', { type: 'file', accept: 'image/*', hidden: true }), aviso = el('p', { className: 'nota' }); aviso.setAttribute('role', 'status');
+  const b = el('button', { type: 'button', className: 'botao leve', textContent: 'Enviar foto do computador', onclick: () => arq.click() }); b.style.marginTop = '8px';
+  arq.addEventListener('change', async () => {
+    const f = arq.files[0]; arq.value = ''; if (!f) return;
+    aviso.classList.remove('erro'); aviso.textContent = 'Preparando a foto…';
+    try {
+      const foto = await reduzirFoto(f), base = `${destino}/${nomeDaPessoa().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'foto'}`;
+      let caminho = base + '.jpg'; for (let n = 2; imagens.includes(caminho); n++) caminho = `${base}-${n}.jpg`;
+      fotosNovas.set(caminho, foto); imagens.push(caminho); listarNomes();
+      entrada.value = caminho; entrada.dispatchEvent(new Event('change'));
+      aviso.textContent = 'Foto pronta. Ela vai para a pasta quando você clicar em "Revisar e salvar".';
+    } catch { aviso.classList.add('erro'); aviso.textContent = 'Não consegui abrir esta imagem. Use uma foto em JPG, PNG ou WebP.'; }
+  });
+  return el('div', {}, b, arq, aviso);
+}
+const fotosUsadas = () => [...fotosNovas].filter(([c]) => [...arquivos.values()].some(a => a.texto.includes(JSON.stringify(c))));
+
+async function miniatura(img, caminho) {
+  img.alt = '';
+  if (!caminho) { img.removeAttribute('src'); return; }
+  if (fotosNovas.has(caminho)) { const u = URL.createObjectURL(fotosNovas.get(caminho)); img.onload = img.onerror = () => URL.revokeObjectURL(u); img.src = u; return; }
+  if (/^https?:/.test(caminho)) { img.src = caminho; return; }
+  try {
+    const partes = caminho.split('/'); let d = pasta;
+    for (const p of partes.slice(0, -1)) d = await d.getDirectoryHandle(p);
+    const u = URL.createObjectURL(await (await d.getFileHandle(partes.at(-1))).getFile());
+    img.onload = img.onerror = () => URL.revokeObjectURL(u); img.src = u;
+  } catch { img.removeAttribute('src'); }
+}
+
+// Monta o campo certo para um valor do arquivo de dados
+function campoDado(ctx, chave, no, caminho, onde) {
+  const { arq, nomeConst } = ctx, a = arquivos.get(arq), nome = rotulo(chave);
+  const marca = `${arq}|${nomeConst}|${caminho.join('.')}`, lugar = `${onde} › ${nome}`;
+  const por = (lit, antes, depois) => { gravar(arq, nomeConst, caminho, lit); anotar(marca, lugar, antes, depois); };
+
+  if (!no || no.tipo === 'chave') {
+    const v = no ? no.valor : false;
+    return el('div', { className: 'campo' }, chaveLiga(nome, v, n => por(String(n), n ? 'desligado' : 'ligado', n ? 'ligado' : 'desligado')));
+  }
+  if (no.tipo === 'numero') {
+    const id = 'c' + (++serie), e = el('input', { id, type: 'number', step: 'any', value: no.valor }); let atual = no.valor;
+    e.addEventListener('change', () => { const n = e.valueAsNumber; if (Number.isNaN(n)) { e.value = atual; return; } por(String(n), String(atual), String(n)); atual = n; });
+    return el('div', { className: 'campo' }, el('label', { htmlFor: id, textContent: nome }), e);
+  }
+  if (no.tipo === 'texto') {
+    const link = ['link', 'pagina', 'video', 'mesa', 'convite', 'site', 'instagram', 'whatsapp'].includes(chave), imagem = ['imagem', 'foto', 'capa', 'faixa'].includes(chave);
+    const campo = campoTexto({
+      nome, valor: no.valor, longo: !link && !imagem && (LONGOS.includes(chave) || no.valor.length > 80),
+      lista: chave === 'pagina' ? 'lista-paginas' : imagem ? 'lista-imagens' : '',
+      ajuda: { pagina: 'Vazio: sem botão "Saiba mais".', imagem: 'Escolha um arquivo que já está na pasta img.', preco: 'Exemplo: R$ 110,00' }[chave],
+      validar: link ? v => problemaLink(v, chave) : imagem ? v => !v || /^https?:/.test(v) || imagens.includes(v) ? '' : 'Este arquivo não existe na pasta. A troca não foi feita.' : null,
+      aoMudar: (v, antes) => {
+        por(JSON.stringify(v), antes, v);
+        if (imagem && chave !== 'faixa' && ctx.img) miniatura(ctx.img, v);
+        if (['nome', 'titulo', 'pergunta'].includes(chave) && caminho.length === ctx.nivel + 1 && ctx.botao) ctx.botao.textContent = v;
+        if (nomeConst === 'PRODUTOS' && chave === 'nome') renomearProduto(antes, v);
+      },
+    });
+    const destino = chave === 'foto' && (LISTAS[nomeConst] || {}).fotos;
+    if (destino) campo.append(botaoFoto(campo.querySelector('input'), destino, () => tituloDe(achar(lerDados(a.texto).get(nomeConst), caminho.slice(0, -1)), 0)));
+    return campo;
+  }
+  if (no.tipo === 'lista') {
+    if (chave === 'tipos') {
+      const g = el('div', { className: 'campo' }, el('span', { className: 'rotulo', textContent: nome }));
+      const atuais = no.itens.map(n => n.valor);
+      for (const [cod, txt] of [['jogo', 'Página Jogos'], ['livro', 'Página Livros'], ['produto', 'Loja']]) {
+        const c = chaveLiga(txt, atuais.includes(cod), liga => {
+          const antes = atuais.join(', ');
+          if (liga) atuais.push(cod); else atuais.splice(atuais.indexOf(cod), 1);
+          por(`[${atuais.map(x => JSON.stringify(x)).join(', ')}]`, antes, atuais.join(', '));
+        });
+        c.style.marginRight = '20px'; g.append(c);
+      }
+      return g;
+    }
+    if (no.itens.length ? no.itens.every(n => n.tipo === 'texto') : LISTAS_DE_TEXTO.includes(chave)) {
+      return campoTexto({
+        nome, valor: no.itens.map(n => n.valor).join('\n'), longo: true, ajuda: 'Uma linha para cada item ou parágrafo.',
+        aoMudar: (v, antes) => {
+          const linhas = v.split('\n').map(s => s.trim()).filter(Boolean), atual = achar(lerDados(a.texto).get(nomeConst), caminho);
+          por(literalLista(linhas, a, atual), antes, linhas.join('\n'));
+        },
+      });
+    }
+    if (!no.itens.length) return el('div', { className: 'campo' }, el('span', { className: 'rotulo', textContent: nome }), el('p', { className: 'nota', textContent: `Lista vazia. O primeiro item precisa ser criado no arquivo ${arq}.` }));
+    const g = el('div', { className: 'grupo' }, el('span', { className: 'rotulo', textContent: nome }));
+    no.itens.forEach((n, i) => {
+      if (n.tipo === 'objeto') g.append(el('div', { className: 'grupo' }, ...camposDe(ctx, n, [...caminho, i], `${lugar} ${i + 1}`, chave === 'opcoes' ? ['certa'] : [])));
+      else g.append(campoDado(ctx, i, n, [...caminho, i], lugar));
+    });
+    return g;
+  }
+  if (no.tipo === 'objeto') {
+    const soNumeros = [...no.campos.values()].every(n => n.tipo === 'numero');
+    return el('div', { className: 'grupo' }, el('span', { className: 'rotulo', textContent: nome }), el('div', { className: soNumeros ? 'numeros' : '' }, ...camposDe(ctx, no, caminho, lugar)));
+  }
+  return null;
+}
+function camposDe(ctx, no, caminho, onde, extras = [], fora = []) {
+  const s = [...no.campos].filter(([k]) => !FIXOS.includes(k) && !fora.includes(k)).map(([k, n]) => campoDado(ctx, k, n, [...caminho, k], onde));
+  for (const k of extras) if (!no.campos.has(k)) s.push(campoDado(ctx, k, null, [...caminho, k], onde));
+  return s;
+}
+// O preço e o link de compra das páginas dos jogos são achados pelo nome do item
+function renomearProduto(antes, depois) {
+  const escHtml = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  let n = 0;
+  for (const [nome, a] of arquivos) {
+    const [de, para] = nome.endsWith('.html') ? [`data-produto="${escHtml(antes)}"`, `data-produto="${escHtml(depois)}"`] : nome === 'manual-dados.js' ? [`produto: ${JSON.stringify(antes)}`, `produto: ${JSON.stringify(depois)}`] : [];
+    if (de && a.texto.includes(de)) { a.texto = a.texto.split(de).join(para); n++; }
+  }
+  if (n) atualizarBarra();
+}
+
+// ---------- Itens que abrem e fecham ----------
+function cartaoItem({ titulo, imagem, ligado, aoLigar, corpo }) {
+  const caixa = el('div', { className: 'item' }), dentro = el('div', { className: 'item-corpo', hidden: true, id: 'i' + (++serie) });
+  const botao = el('button', { type: 'button', className: 'item-abrir', textContent: titulo });
+  botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-controls', dentro.id);
+  const img = imagem !== undefined ? el('img', { alt: '' }) : null;
+  if (img) miniatura(img, imagem);
+  const topo = el('div', { className: 'item-topo' }, img, botao);
+  if (aoLigar) {
+    caixa.classList.toggle('desligado', !ligado);
+    const chave = chaveLiga(ligado ? 'Ligado' : 'Desligado', ligado, (v, s) => { s.textContent = v ? 'Ligado' : 'Desligado'; caixa.classList.toggle('desligado', !v); aoLigar(v); });
+    chave.firstChild.setAttribute('aria-label', 'Mostrar no site: ' + titulo); topo.append(chave);
+  }
+  let montado = false;
+  botao.addEventListener('click', () => {
+    if (!montado) { dentro.append(...corpo({ img, botao }).filter(Boolean)); montado = true; }
+    dentro.hidden = !dentro.hidden; botao.setAttribute('aria-expanded', String(!dentro.hidden));
+  });
+  caixa.append(topo, dentro); caixa.dataset.busca = titulo.toLowerCase();
+  return caixa;
+}
+function busca(caixas) {
+  const b = el('input', { type: 'search', className: 'busca', placeholder: 'Buscar pelo nome' }); b.setAttribute('aria-label', 'Buscar pelo nome'); b.style.marginBottom = '12px';
+  b.addEventListener('input', () => { const q = b.value.trim().toLowerCase(); caixas.forEach(c => { c.hidden = !c.dataset.busca.includes(q); }); });
+  return b;
+}
+const tituloDe = (no, i) => { for (const k of ['nome', 'titulo', 'pergunta', 'texto']) { const n = no.campos && no.campos.get(k); if (n && n.tipo === 'texto' && n.valor) return n.valor; } return typeof i === 'number' ? `Item ${i + 1}` : rotulo(i); };
+
+function criarCopia(arq, nomeConst, cfg, indice) {
+  const a = arquivos.get(arq), raiz = lerDados(a.texto).get(nomeConst), modelo = raiz.itens[indice], ultimo = raiz.itens.at(-1), n = raiz.itens.length;
+  const nome = cfg.nova || tituloDe(modelo, indice) + ' (cópia)', q = eol(a.texto), recuo = /[^\S\n]*$/.exec(a.texto.slice(0, ultimo.ini))[0];
+  a.texto = trocar(a.texto, ultimo.fim, ultimo.fim, `,${q}${recuo}${a.texto.slice(modelo.ini, modelo.fim)}`);
+  if (cfg.nova) for (const [k, x] of modelo.campos) if (x.tipo === 'texto') gravar(arq, nomeConst, [n, k], '""');   // pessoa nova começa em branco
+  gravar(arq, nomeConst, [n, cfg.ativo], 'false');
+  const chave = ['nome', 'titulo', 'pergunta'].find(k => modelo.campos.has(k)); if (chave) gravar(arq, nomeConst, [n, chave], JSON.stringify(nome));
+  if (modelo.campos.has('id')) gravar(arq, nomeConst, [n, 'id'], JSON.stringify(modelo.campos.get('id').valor + '-' + Date.now().toString(36)));
+  anotar(`${arq}|${nomeConst}|novo${n}`, `${cfg.titulo} › item novo`, '', nome + ', desligado');
+  mostrar(secaoAtual);
+  const novo = [...document.querySelectorAll(`[data-lista="${nomeConst}"]`)].at(-1); novo.scrollIntoView({ block: 'center' }); novo.querySelector('.item-abrir').click();
+}
+
+// Troca um item de lugar com o vizinho; as alterações já anotadas acompanham o item
+function moverItem(arq, nomeConst, cfg, i, j) {
+  const a = arquivos.get(arq), itens = lerDados(a.texto).get(nomeConst).itens, [p, q] = i < j ? [i, j] : [j, i], P = itens[p], Q = itens[q], nome = tituloDe(itens[i], i);
+  a.texto = a.texto.slice(0, P.ini) + a.texto.slice(Q.ini, Q.fim) + a.texto.slice(P.fim, Q.ini) + a.texto.slice(P.ini, P.fim) + a.texto.slice(Q.fim);
+  const prefixo = `${arq}|${nomeConst}|`, trocadas = [...mudancas].map(([k, v]) => {
+    const m = k.startsWith(prefixo) && /^(\d+)(\..*)$/.exec(k.slice(prefixo.length)); if (!m) return [k, v];
+    const n = +m[1]; return [prefixo + (n === i ? j : n === j ? i : n) + m[2], v];
+  });
+  mudancas.clear(); trocadas.forEach(([k, v]) => mudancas.set(k, v));
+  const ordem = lerDados(a.texto).get(nomeConst).itens.map(tituloDe).join(', '), antes = itens.map(tituloDe).join(', ');
+  anotar(prefixo + 'ordem', `${cfg.titulo} › Ordem na página`, antes, ordem); mostrar(secaoAtual);
+  const movido = document.querySelectorAll(`[data-lista="${nomeConst}"]`)[j]; movido.querySelector('.item-abrir').click(); movido.scrollIntoView({ block: 'center' }); $('estado').textContent = `${nome}: agora na posição ${j + 1}`;
+}
+
+// ---------- Telas dos arquivos de dados ----------
+function telaDados(arq) {
+  const cfgArea = AREAS[arq] || { titulo: arq }, saida = [el('h2', { textContent: cfgArea.titulo })];
+  if (cfgArea.ajuda) saida.push(el('p', { className: 'ajuda', textContent: cfgArea.ajuda }));
+  if (cfgArea.pagina && arquivos.has(cfgArea.pagina)) saida.push(botaoIr('Editar os textos da página', () => abrirPagina(cfgArea.pagina)));
+  let dados;
+  try { dados = lerDados(arquivos.get(arq).texto); }
+  catch (e) { return [...saida, el('p', { className: 'aviso erro', textContent: `Não consegui ler ${arq}: ${e.message}. O arquivo não será alterado.` })]; }
+
+  const ajustes = [...dados].filter(([, n]) => ['chave', 'numero', 'texto'].includes(n.tipo));
+  if (ajustes.length) {
+    const b = el('div', { className: 'bloco' });
+    for (const [nome, n] of ajustes) {
+      const [txt, ajuda] = AJUSTES[nome] || [nome], c = campoDado({ arq, nomeConst: nome, nivel: 0 }, nome, n, [], 'Ajustes');
+      const r = c.querySelector('label span') || c.querySelector('label'); r.textContent = txt;
+      if (ajuda) c.append(el('p', { className: 'nota', textContent: ajuda }));
+      b.append(c);
+    }
+    saida.push(el('h3', { textContent: 'Ajustes' }), b);
+  }
+  for (const [nomeConst, no] of dados) {
+    if (no.tipo !== 'lista' && no.tipo !== 'objeto') continue;
+    if (nomeConst === 'VIDEOS_JOGOS') { saida.push(...telaVideos(arq, no)); continue; }
+    const cfg = LISTAS[nomeConst] || { titulo: rotulo(nomeConst.toLowerCase()) };
+    saida.push(el('h3', { textContent: cfg.titulo }));
+    const pares = no.tipo === 'lista' ? no.itens.map((n, i) => [i, n]) : [...no.campos];
+    if (!pares.length || !pares.every(([, n]) => n.tipo === 'objeto')) {
+      const ctx = { arq, nomeConst, nivel: 0 };
+      saida.push(el('div', { className: 'bloco' }, ...(no.tipo === 'objeto' ? camposDe(ctx, no, [], cfg.titulo) : [campoDado(ctx, nomeConst, no, [], cfg.titulo)]).filter(Boolean)));
+      continue;
+    }
+    const caixas = pares.map(([i, n]) => {
+      const titulo = tituloDe(n, i), campoImg = ['imagem', 'foto'].map(k => n.campos.get(k)).find(x => x && x.tipo === 'texto');
+      const at = cfg.ativo && n.campos.get(cfg.ativo), ligado = at ? !!at.valor : cfg.padrao, onde = `${cfg.titulo} › ${titulo}`;
+      const c = cartaoItem({
+        titulo, imagem: campoImg ? campoImg.valor : undefined, ligado,
+        aoLigar: cfg.ativo && (v => { gravar(arq, nomeConst, [i, cfg.ativo], String(v)); anotar(`${arq}|${nomeConst}|${i}.${cfg.ativo}`, onde, v ? 'desligado' : 'ligado', v ? 'ligado' : 'desligado'); }),
+        corpo: ({ img, botao }) => {
+          const atual = achar(lerDados(arquivos.get(arq).texto).get(nomeConst), [i]);
+          const campos = camposDe({ arq, nomeConst, img, botao, nivel: 1 }, atual, [i], onde, nomeConst === 'QUIZ_PERGUNTAS' ? ['mecanica'] : [], cfg.ativo ? [cfg.ativo] : []);
+          const pg = nomeConst === 'PRODUTOS' && atual.campos.get('pagina'), alvo = pg && String(pg.valor).split('#')[0];
+          if (alvo && paginasJogos().includes(alvo)) campos.push(botaoIr('Editar a página deste item', () => abrirPagina(alvo)));
+          if (cfg.ordem && pares.length > 1) {
+            const subir = botaoIr('Mover para antes', () => moverItem(arq, nomeConst, cfg, i, i - 1)), descer = botaoIr('Mover para depois', () => moverItem(arq, nomeConst, cfg, i, i + 1));
+            subir.disabled = i === 0; descer.disabled = i === pares.length - 1; descer.style.marginLeft = '8px'; campos.push(el('div', {}, subir, descer));
+          }
+          if (cfg.copia) { const b = el('button', { type: 'button', className: 'botao leve', textContent: cfg.nova ? 'Adicionar outra pessoa' : 'Criar um novo a partir deste' }); b.style.marginTop = '18px'; b.onclick = () => criarCopia(arq, nomeConst, cfg, i); campos.push(b); }
+          return campos;
+        },
+      });
+      c.dataset.lista = nomeConst; return c;
+    });
+    if (caixas.length > 8) saida.push(busca(caixas));
+    saida.push(...caixas);
+  }
+  return saida;
+}
+
+// Vídeos: ao desligar, o link fica guardado em um comentário ao lado do valor vazio
+const GUARDADO = /^ \/\* desligado: (\S+) \*\//;
+function telaVideos(arq, no) {
+  // "coliseu" e "coliseu-2" são os dois trailers da mesma página: ficam no mesmo bloco, lado a lado
+  const campos = no.campos, segundo = k => k.endsWith('-2') && campos.has(k.slice(0, -2)), par = k => campos.has(k + '-2');
+  const jogo = k => VIDEOS[k] || rotulo(k);
+  const quadros = new Map([...campos].filter(([, n]) => n.tipo === 'texto').map(([chave, n]) => {
+    const curto = segundo(chave) ? 'Trailer 2' : par(chave) ? 'Trailer 1' : '';
+    const nome = curto ? `${jogo(segundo(chave) ? chave.slice(0, -2) : chave)} › ${curto}` : jogo(chave), a = arquivos.get(arq), g = !n.valor && GUARDADO.exec(a.texto.slice(n.fim));
+    let link = n.valor || (g ? g[1] : ''), ligado = !!n.valor;
+    const gravarVideo = () => {
+      const x = lerDados(a.texto).get('VIDEOS_JOGOS').campos.get(chave), m = GUARDADO.exec(a.texto.slice(x.fim));
+      a.texto = trocar(a.texto, x.ini, x.fim + (m ? m[0].length : 0), ligado ? JSON.stringify(link) : link ? `"" /* desligado: ${link} */` : '""');
+    };
+    const estado = () => !link ? 'sem vídeo' : ligado ? link : `desligado (${link})`;
+    const quadro = el('div'), pintar = () => {
+      const id = codigoVideo(link), img = id && el('img', { alt: '', src: `https://i.ytimg.com/vi/${id}/mqdefault.jpg` });
+      if (img) img.onerror = () => img.replaceWith(el('div', { className: 'sem', textContent: 'Sem prévia' }));
+      quadro.replaceChildren(img || el('div', { className: 'sem', textContent: 'Sem vídeo' }));
+      quadro.style.opacity = ligado ? 1 : .45;
+    };
+    const mudar = f => { const antes = estado(); f(); gravarVideo(); anotar(`${arq}|video|${chave}`, `Vídeos › ${nome}`, antes, estado()); interruptor.firstChild.checked = ligado; interruptor.firstChild.disabled = !link; interruptor.lastChild.textContent = ligado ? 'Ligado' : 'Desligado'; pintar(); };
+    const interruptor = chaveLiga(ligado ? 'Ligado' : 'Desligado', ligado, v => mudar(() => { ligado = v; }));
+    interruptor.firstChild.disabled = !link; interruptor.firstChild.setAttribute('aria-label', 'Mostrar o vídeo: ' + nome);
+    const campo = campoTexto({
+      nome: 'Link do YouTube', valor: link, ajuda: 'Links de Shorts aparecem em pé.',
+      validar: v => !v || (codigoVideo(v) && !/[\s*]/.test(v)) ? '' : 'Este não parece um link de vídeo do YouTube. A troca não foi feita.',
+      aoMudar: v => mudar(() => { if (!v) ligado = false; else if (!link) ligado = true; link = v; }),
+    });
+    pintar();
+    return [chave, el('div', { className: 'bloco video' }, quadro, el('div', {}, el('div', { className: 'linha' }, el('strong', { textContent: curto || nome }), interruptor), campo))];
+  }));
+  return [...quadros].filter(([k]) => !(segundo(k) && quadros.has(k.slice(0, -2)))).map(([k, q]) => !quadros.has(k + '-2') ? q
+    : el('div', { className: 'bloco dupla' }, el('h4', { textContent: jogo(k) }), q, quadros.get(k + '-2')));
+}
+
+// ---------- Página inicial (index.html) ----------
+const semComentarios = t => t.replace(/<!--[\s\S]*?-->/g, m => ' '.repeat(m.length));
+const deHtml = s => el('textarea', { innerHTML: s }).value;
+const paraHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const TIPOS_HOME = {
+  evento: { titulo: 'Eventos', ajuda: 'Evento sem data e local confirmados fica com EM BREVE.', re: /<article class="evento"[^>]*>[\s\S]*?<\/article>/g, copia: true },
+  comecar: { titulo: 'Cartões "Por onde você quer começar?"', dentro: /<div class="grade comecar">[\s\S]*?<\/section>/, re: /<article class="cartao"[^>]*>[\s\S]*?<\/article>/g },
+  preco: { titulo: 'Lista de preços da área da loja', ajuda: 'Estes preços são só desta lista. Os dos cartões ficam em "Jogos, livros e produtos".', dentro: /<ul class="precos">[\s\S]*?<\/ul>/, re: /<li[^>]*>[\s\S]*?<\/li>/g, copia: true },
+};
+function blocosHome(tipo) {
+  const t = semComentarios(arquivos.get('index.html').texto), c = TIPOS_HOME[tipo];
+  let base = 0, trecho = t;
+  if (c.dentro) { const m = c.dentro.exec(t); if (!m) return []; base = m.index; trecho = m[0]; }
+  return [...trecho.matchAll(c.re)].map(m => ({ ini: base + m.index, fim: base + m.index + m[0].length, html: m[0] }));
+}
+function camposBloco(tipo, b) {
+  const s = [], por = (re, f) => { for (const m of b.html.matchAll(re)) { const x = f(m); if (x) s.push(x); } };
+  const txt = (m, nome, longo) => /</.test(m[2]) ? null : { nome, longo, ini: b.ini + m.index + m[1].length, valor: m[2], tipo: 'texto' };
+  if (tipo === 'preco') { const nomes = ['Produto', 'Preço']; let i = 0; por(/(<span[^>]*>)([\s\S]*?)<\/span>/g, m => txt(m, nomes[i++] || 'Texto')); por(/(<a\b[^>]*?href=")([^"]*)"/g, m => ({ nome: 'Link do produto', ini: b.ini + m.index + m[1].length, valor: m[2], tipo: 'link', tag: b.ini + m.index })); return s; }
+  por(/(<p class="data"[^>]*>)([\s\S]*?)<\/p>/g, m => txt(m, 'Data e local'));
+  por(/(<h3[^>]*>)([\s\S]*?)<\/h3>/g, m => txt(m, 'Título'));
+  por(/(<p>)([\s\S]*?)<\/p>/g, m => txt(m, 'Texto', true));
+  let n = 0;
+  por(/(<a\b[^>]*?href=")([^"]*)("[^>]*>)([\s\S]*?)<\/a>/g, m => {
+    n++;
+    if (!/</.test(m[4])) s.push({ nome: `Botão ${n}: texto`, ini: b.ini + m.index + m[1].length + m[2].length + m[3].length, valor: m[4], tipo: 'texto' });
+    return { nome: `Botão ${n}: link`, ini: b.ini + m.index + m[1].length, valor: m[2], tipo: 'link', tag: b.ini + m.index };
+  });
+  return s;
+}
+function editarHome(tipo, i, j, v) {
+  const a = arquivos.get('index.html'), c = camposBloco(tipo, blocosHome(tipo)[i])[j];
+  a.texto = trocar(a.texto, c.ini, c.ini + c.valor.length, c.tipo === 'link' ? paraHtml(v).replace(/"/g, '&quot;') : paraHtml(v));
+  if (c.tipo === 'link') { // link de fora abre em nova aba
+    const fim = a.texto.indexOf('>', c.tag) + 1; let tag = a.texto.slice(c.tag, fim).replace(/ (target|rel)="[^"]*"/g, '');
+    if (/^https?:/.test(v)) tag = tag.slice(0, -1) + ' target="_blank" rel="noopener">';
+    a.texto = trocar(a.texto, c.tag, fim, tag);
+  }
+}
+function ligarHome(tipo, i, v) {
+  const a = arquivos.get('index.html'), b = blocosHome(tipo)[i], fim = a.texto.indexOf('>', b.ini) + 1;
+  const tag = a.texto.slice(b.ini, fim).replace(/ hidden(?=[ >])/, '').replace(' style="display:none"', '');
+  a.texto = trocar(a.texto, b.ini, fim, v ? tag : tag.slice(0, -1) + (tipo === 'comecar' ? ' hidden>' : ' hidden style="display:none">'));
+}
+function telaHome() {
+  const saida = [el('h2', { textContent: 'Página inicial' })];
+  for (const [tipo, cfg] of Object.entries(TIPOS_HOME)) {
+    const blocos = blocosHome(tipo); if (!blocos.length) continue;
+    saida.push(el('h3', { textContent: cfg.titulo })); if (cfg.ajuda) saida.push(el('p', { className: 'ajuda', textContent: cfg.ajuda }));
+    blocos.forEach((b, i) => {
+      const t = camposBloco(tipo, b).find(c => c.nome === 'Título' || c.nome === 'Produto'), titulo = t ? deHtml(t.valor) : `Item ${i + 1}`, onde = `${cfg.titulo} › ${titulo}`;
+      const ligado = !/^<\w+[^>]* hidden[ >]/.test(b.html);
+      const c = cartaoItem({
+        titulo, ligado,
+        aoLigar: v => { ligarHome(tipo, i, v); anotar(`home|${tipo}|${i}|on`, onde, v ? 'desligado' : 'ligado', v ? 'ligado' : 'desligado'); },
+        corpo: ({ botao }) => {
+          const s = camposBloco(tipo, blocosHome(tipo)[i]).map((f, j) => campoTexto({
+            nome: f.nome, valor: deHtml(f.valor), longo: f.longo, lista: f.tipo === 'link' ? 'lista-paginas' : '',
+            validar: f.tipo === 'link' ? v => v ? problemaLink(v, 'link') : 'Este item precisa de um link. A troca não foi feita.' : null,
+            aoMudar: (v, antes) => { v = v.replace(/\s*\n\s*/g, ' '); editarHome(tipo, i, j, v); anotar(`home|${tipo}|${i}|${j}`, `${onde} › ${f.nome}`, antes, v); if (['Título', 'Produto'].includes(f.nome)) botao.textContent = v; },
+          }));
+          if (cfg.copia) {
+            const x = el('button', { type: 'button', className: 'botao leve', textContent: 'Criar um novo a partir deste' }); x.style.marginTop = '18px';
+            x.onclick = () => {
+              const a = arquivos.get('index.html'), bs = blocosHome(tipo), u = bs.at(-1), recuo = /[^\S\n]*$/.exec(a.texto.slice(0, u.ini))[0], n = bs.length;
+              a.texto = trocar(a.texto, u.fim, u.fim, eol(a.texto) + recuo + a.texto.slice(bs[i].ini, bs[i].fim)); ligarHome(tipo, n, false);
+              anotar(`home|${tipo}|novo${n}`, `${cfg.titulo} › item novo`, '', titulo + ', desligado'); mostrar(secaoAtual);
+              const novo = [...document.querySelectorAll(`[data-lista="${tipo}"]`)].at(-1); novo.scrollIntoView({ block: 'center' }); novo.querySelector('.item-abrir').click();
+            };
+            s.push(x);
+          }
+          return s;
+        },
+      });
+      c.dataset.lista = tipo; saida.push(c);
+    });
+  }
+  return saida;
+}
+
+// ---------- Links gerais e rodapé (todas as páginas) ----------
+const NOMES_LINKS = [[/instagram\.com/, 'Instagram'], [/tiktok\.com/, 'TikTok'], [/facebook\.com/, 'Facebook'], [/youtube\.com\/@/, 'Canal do YouTube'], [/discord\./, 'Discord'], [/whatsapp\.com|wa\.me/, 'WhatsApp'], [/lojavirtualnuvem\.com\.br\/?$/, 'Loja'], [/batalhagatundos\.com\.br\/create/, 'Batalha online: criar Gatundo'], [/batalhagatundos\.com\.br/, 'Batalha online: jogar']];
+const RODAPE = /(<footer[\s\S]*?<p>)([^<©]+)(<\/p>)/;
+const paginasHtml = () => [...arquivos].filter(([n]) => n.endsWith('.html'));
+function telaLinks() {
+  const conta = new Map();
+  for (const [n, a] of paginasHtml()) for (const m of semComentarios(a.texto).matchAll(/<a\b[^>]*?href="(https?:[^"]+)"/g)) { if (!conta.has(m[1])) conta.set(m[1], new Set()); conta.get(m[1]).add(n); }
+  const lista = [...conta].map(([u, p]) => ({ u, p, i: NOMES_LINKS.findIndex(([re]) => re.test(u)) })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i);
+  const bloco = el('div', { className: 'bloco' });
+  for (const { u, p, i } of lista) {
+    const nome = NOMES_LINKS[i][1];
+    bloco.append(campoTexto({
+      nome, valor: deHtml(u), ajuda: `Aparece em ${p.size} ${p.size === 1 ? 'página' : 'páginas'}. A troca vale para todas.`,
+      validar: v => /^https?:\/\//.test(v) ? problemaLink(v, 'link') : 'Comece com https://. A troca não foi feita.',
+      aoMudar: (v, antes) => {
+        for (const [n, a] of arquivos) {
+          const f = n.endsWith('.html') ? paraHtml : s => s;
+          for (const q of ['"', "'"]) a.texto = a.texto.split(q + f(antes) + q).join(q + f(v) + q);
+        }
+        anotar(`links|${u}`, `Links gerais › ${nome}`, antes, v);
+      },
+    }));
+  }
+  const saida = [el('h2', { textContent: 'Links gerais e rodapé' }), el('p', { className: 'ajuda', textContent: 'Redes sociais, loja e comunidade. Uma troca aqui atualiza todas as páginas do site.' }), bloco];
+  const textos = new Map(); for (const [n, a] of paginasHtml()) { const m = RODAPE.exec(a.texto); if (m) textos.set(m[2], (textos.get(m[2]) || 0) + 1); }
+  if (textos.size) {
+    const [mais] = [...textos].sort((a, b) => b[1] - a[1])[0], b2 = el('div', { className: 'bloco' });
+    b2.append(campoTexto({
+      nome: 'Endereço no rodapé', valor: deHtml(mais), ajuda: `Aparece em ${textos.get(mais)} páginas.`, validar: v => v ? '' : 'O endereço não pode ficar vazio. A troca não foi feita.',
+      aoMudar: (v, antes) => { for (const [, a] of paginasHtml()) a.texto = a.texto.replace(RODAPE, (t, x, y, z) => deHtml(y) === antes ? x + paraHtml(v) + z : t); anotar('rodape', 'Rodapé › Endereço', antes, v); },
+    }));
+    saida.push(el('h3', { textContent: 'Rodapé' }), b2);
+  }
+  return saida;
+}
+
+// ---------- Páginas de jogos e produtos ----------
+// Lê o HTML entre <main> e o rodapé e mostra cada texto, imagem e botão como campo.
+// Na gravação, troca só o trecho editado; o restante da página fica como está.
+const NOMES_PAGINAS = {
+  'batalha-de-gatundos.html': 'Batalha de Gatundos', 'patadas-instintivas.html': 'Patadas Instintivas', 'patadas-estrategicas.html': 'Patadas Estratégicas', 'garras-e-gloria.html': 'Garras e Glória',
+  'coliseu.html': 'O Coliseu', 'reino-de-garras.html': 'Reino de Garras (RPG)', 'reino-de-garras-conquista.html': 'Reino de Garras: Conquista', 'aventuras-para-pets.html': 'Aventuras para Pets',
+  'jogos.html': 'Lista de jogos', 'livros.html': 'Lista de livros', 'quem-somos.html': 'Quem somos',
+};
+const OUTROS = 'outros';
+let paginaAtual = null;
+// Página nova feita no modelo dos jogos (com área de vídeo) entra sozinha
+const paginasJogos = () => {
+  const s = [...arquivos].filter(([n, a]) => n.endsWith('.html') && (NOMES_PAGINAS[n] || (/<main[^>]*rdg-pagina/.test(a.texto) && a.texto.includes('class="jogo-video')))).map(([n]) => n);
+  const ordem = Object.keys(NOMES_PAGINAS), pos = n => { const i = ordem.indexOf(n); return i < 0 ? 7.5 : i; };
+  return s.sort((a, b) => pos(a) - pos(b));
+};
+const nomePagina = n => NOMES_PAGINAS[n] || deHtml((/<title>([^<|]*)/.exec(arquivos.get(n).texto) || [])[1] || n).trim();
+
+const SEM_FIM = /^(img|br|hr|input|source|wbr|meta|link)$/;
+function lerHtml(t, ini, fim) {
+  const raiz = { tag: '#raiz', attrs: {}, ini, abre: ini, filhos: [], vaos: [] }, pilha = [raiz];
+  let i = ini, vao = ini;
+  const falha = m => { throw new Error(`${m} (linha ${t.slice(0, i).split('\n').length})`); };
+  const fecharVao = ate => { pilha.at(-1).vaos.push({ ini: vao, fim: ate }); };
+  while (i < fim) {
+    const p = t.indexOf('<', i); if (p < 0 || p >= fim) break; i = p;
+    if (t.startsWith('<!--', p)) {
+      const f = t.indexOf('-->', p); if (f < 0) falha('Comentário sem fim');
+      fecharVao(p); i = vao = f + 3; pilha.at(-1).filhos.push({ tag: '#comentario', attrs: {}, ini: p, fim: i, filhos: [], vaos: [] }); continue;
+    }
+    const m = /^<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/.exec(t.slice(p, p + 20000)); if (!m) falha('Marcação que o painel não reconhece');
+    const tag = m[2].toLowerCase(), depois = p + m[0].length;
+    fecharVao(p);
+    if (m[1]) {
+      const no = pilha.pop(); if (no.tag !== tag) falha(`Falta fechar <${no.tag}>`);
+      no.fecha = p; no.fim = depois;
+    } else {
+      const attrs = {}, base = p + 1 + m[2].length;
+      for (const x of m[3].matchAll(/([^\s=\/"']+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'))?/g)) { const v = x[2] ?? x[3] ?? ''; attrs[x[1].toLowerCase()] = { valor: deHtml(v), ini: base + x.index + x[0].length - 1 - v.length, fim: base + x.index + x[0].length - 1, comValor: x[2] !== undefined || x[3] !== undefined }; }
+      const no = { tag, attrs, ini: p, abre: depois, filhos: [], vaos: [] };
+      pilha.at(-1).filhos.push(no);
+      if (SEM_FIM.test(tag) || m[0].endsWith('/>')) { no.fecha = no.fim = depois; }
+      else { pilha.push(no); if (tag === 'script' || tag === 'style') { const f = t.indexOf('</' + tag, depois); if (f < 0) falha(`Falta fechar <${tag}>`); i = vao = depois; i = f; continue; } }
+    }
+    i = vao = depois;
+  }
+  fecharVao(fim); if (pilha.length > 1) falha(`Falta fechar <${pilha.at(-1).tag}>`);
+  return raiz;
+}
+function lerPagina(pag) {
+  const t = arquivos.get(pag).texto, ini = t.indexOf('<main'), fim = t.indexOf('<footer', ini);
+  if (ini < 0 || fim < 0) throw new Error('Não encontrei o conteúdo da página');
+  return lerHtml(t, ini, fim);
+}
+const noEm = (raiz, caminho) => caminho.reduce((n, i) => n.filhos[i], raiz);
+const temClasse = (no, c) => ` ${(no.attrs.class || {}).valor || ''} `.includes(` ${c} `);
+const tem = (no, a) => a in no.attrs;
+const procurar = (no, f) => { for (const x of no.filhos) { if (f(x)) return x; const y = procurar(x, f); if (y) return y; } return null; };
+const limpo = s => deHtml(s).replace(/\s+/g, ' ').trim();
+const textoDoNo = (t, no) => { let s = ''; no.vaos.forEach((v, k) => { s += t.slice(v.ini, v.fim); const f = no.filhos[k]; if (f && !pularNo(f)) s += ' ' + textoDoNo(t, f); }); return limpo(s); };
+
+// Partes que o site monta sozinho ou que são editadas em outra área
+const pularNo = no => no.tag[0] === '#' || ['svg', 'script', 'style'].includes(no.tag) || (no.attrs['aria-hidden'] || {}).valor === 'true' || tem(no, 'role') || temClasse(no, 'info-i') || temClasse(no, 'mestre-fechar') || temClasse(no, 'so-leitor') || temClasse(no, 'jogo-redes') || (no.tag === 'ul' && ['lista-jogos', 'livros', 'conquista-clas', 'equipe-galeria'].includes((no.attrs.id || {}).valor));
+// Partes que o próprio site revela: o painel não mexe no "hidden" delas
+const automatica = no => tem(no, 'data-quiz') || !!procurar(no, x => (x.attrs.id || {}).valor === 'conquista-clas');
+const ligadoNo = no => !/display:\s*none/.test((no.attrs.style || {}).valor || '') && (!tem(no, 'hidden') || automatica(no));
+function ligarNo(pag, caminho, v) {
+  const a = arquivos.get(pag), no = noEm(lerPagina(pag), caminho);
+  let tag = a.texto.slice(no.ini, no.abre);
+  tag = tag.replace(/ style="display:\s*none;?"/, '').replace(/;\s*display:\s*none;?"/, '"');
+  if (!automatica(no)) tag = tag.replace(/ hidden(?=[\s>])/, '');
+  if (!v) tag = / style="/.test(tag) ? tag.replace(/( style="[^"]*?);?"/, '$1;display:none"') : tag.replace(/(\s*\/?>)$/, ' style="display:none"$1');
+  a.texto = trocar(a.texto, no.ini, no.abre, tag);
+}
+function trocarAttr(pag, caminho, nome, v) {
+  const a = arquivos.get(pag), no = noEm(lerPagina(pag), caminho), x = no.attrs[nome], lit = paraHtml(v).replace(/"/g, '&quot;');
+  if (x && x.comValor) a.texto = trocar(a.texto, x.ini, x.fim, lit);
+  else if (!x) { const p = no.ini + 1 + no.tag.length; a.texto = trocar(a.texto, p, p, ` ${nome}="${lit}"`); }
+}
+function trocarTexto(pag, caminho, k, v) {
+  const a = arquivos.get(pag), no = noEm(lerPagina(pag), caminho), { ini, fim } = no.vaos[k], bruto = a.texto.slice(ini, fim);
+  const antes = /^\s*/.exec(bruto)[0], depois = bruto.trim() ? /\s*$/.exec(bruto)[0] : '';
+  a.texto = trocar(a.texto, ini, fim, antes + paraHtml(v) + depois);
+  // Texto apagado some da página por inteiro; ao voltar a ter texto, reaparece
+  if (!no.filhos.length) { if (!v) ligarNo(pag, caminho, false); else if (!bruto.trim() && !ligadoNo(no)) ligarNo(pag, caminho, true); }
+  // Informação que faltava foi preenchida: sai o destaque de pendência
+  if (v && !v.startsWith('[') && temClasse(no, 'pendente')) { const f = no.abre, tag = a.texto.slice(no.ini, f); a.texto = trocar(a.texto, no.ini, f, tag.replace(/ class="pendente"/, '')); }
+}
+function trocarDestino(pag, caminho, v) {
+  trocarAttr(pag, caminho, 'href', v);
+  const a = arquivos.get(pag), no = noEm(lerPagina(pag), caminho); // link de fora abre em nova aba
+  let tag = a.texto.slice(no.ini, no.abre).replace(/ (target|rel)="[^"]*"/g, '');
+  if (/^https?:/.test(v)) tag = tag.slice(0, -1) + ' target="_blank" rel="noopener">';
+  a.texto = trocar(a.texto, no.ini, no.abre, tag);
+}
+async function medidas(caminho) {
+  try {
+    const p = caminho.split('/'); let d = pasta; for (const x of p.slice(0, -1)) d = await d.getDirectoryHandle(x);
+    const b = await createImageBitmap(await (await d.getFileHandle(p.at(-1))).getFile()); return [b.width, b.height];
+  } catch { return null; }
+}
+
+const NOMES_TEXTO = [['rdg-selo', 'Linha acima do título'], ['rdg-breve', 'Situação do jogo'], ['rdg-placa', 'Frase da placa'], ['frase', 'Frase de impacto'], ['intro', 'Introdução'], ['rdg-mundo-destaque', 'Frase em destaque'], ['rdg-opcao-titulo', 'Título'], ['rdg-etiqueta', 'Etiqueta'], ['dq-etiqueta', 'Texto do botão'], ['jogo-abrir', 'Texto do botão'], ['jogo-modo', 'Linha de apoio'], ['jogo-legenda', 'Legenda'], ['jogo-preco', 'Preço']];
+function nomeTexto(no, pai) {
+  const c = NOMES_TEXTO.find(([k]) => temClasse(no, k)); if (c) return c[1];
+  if (no.tag === 'span' && pai.tag === 'h1') return 'Subtítulo';
+  if (/^h[1-6]$/.test(no.tag)) return no.tag === 'h3' && pai.tag !== 'article' ? 'Subtítulo da parte' : 'Título';
+  if (no.tag === 'strong') return 'Destaque';
+  if (no.tag === 'a' || no.tag === 'button') return 'Texto do botão';
+  if (pai && temClasse(pai, 'jogo-video-vazio')) return 'Texto enquanto não há vídeo';
+  return 'Texto';
+}
+const produtosAtuais = () => { try { return lerDados(arquivos.get('produtos.js').texto).get('PRODUTOS').itens.map(n => Object.fromEntries([...n.campos].map(([k, x]) => [k, x.valor]))); } catch { return []; } };
+const ehCartaoHtml = (no, pai) => no.tag === 'article' || (no.tag === 'li' && pai.tag === 'ul') || temClasse(no, 'rdg-opcao') || temClasse(no, 'rdg-info') || temClasse(no, 'jogo-cartao') || temClasse(no, 'rdg-desafio') || (no.tag === 'img' && temClasse(pai, 'jogo-galeria'));
+const botaoIr = (texto, f) => { const b = el('button', { type: 'button', className: 'botao leve', textContent: texto, onclick: f }); b.style.marginTop = '14px'; return b; };
+const irPara = id => { mostrar(id); scrollTo(0, 0); };
+function abrirPagina(pag) { paginaAtual = pag; irPara('paginas'); }
+
+// Campos de um elemento e do que há dentro dele
+function camposHtml(ctx, no, caminho, pai, dentroDoCartao) {
+  const { pag, onde, refazer } = ctx, t = arquivos.get(pag).texto, s = [], marca = `${pag}|${caminho.join('.')}`;
+  if (pularNo(no)) return s;
+  if (!dentroDoCartao && ehCartaoHtml(no, pai)) return [cartaoHtml(ctx, no, caminho, pai)];
+  if (temClasse(no, 'jogo-outros')) return [el('div', { className: 'campo' }, el('span', { className: 'rotulo', textContent: 'Cartões dos outros jogos' }), botaoIr('Editar em todas as páginas de uma vez', () => abrirPagina(OUTROS)))];
+
+  if (tem(no, 'data-produto')) {
+    const id = 'c' + (++serie), atual = no.attrs['data-produto'].valor, nomes = [...new Set([atual, ...produtosAtuais().map(p => p.nome)])];
+    const x = el('select', { id }, ...nomes.map(n => el('option', { value: n, textContent: n }))); x.value = atual; let antes = atual;
+    x.addEventListener('change', () => { trocarAttr(pag, caminho, 'data-produto', x.value); anotar(marca + '|produto', `${onde} › Produto do catálogo`, antes, x.value); antes = x.value; refazer(); });
+    s.push(el('div', { className: 'campo' }, el('label', { htmlFor: id, textContent: 'Produto do catálogo usado aqui' }), x, el('p', { className: 'nota', textContent: 'O preço e o botão de compra vêm deste item, em "Jogos, livros e produtos".' })));
+    ctx = { ...ctx, produto: produtosAtuais().find(p => p.nome === atual) };
+  }
+  const p = ctx.produto;
+  if (tem(no, 'data-preco') && p && p.preco) return s;
+  if (tem(no, 'data-comprar') && p && p.link && !p.emBreve) return s;
+  if (tem(no, 'data-video')) s.push(el('div', { className: 'campo' }, el('span', { className: 'rotulo', textContent: 'Vídeo' }), botaoIr('Trocar o link do vídeo', () => irPara('jogos-dados.js'))));
+
+  if (no.tag === 'img') {
+    const deEnd = v => { try { return decodeURI(v); } catch { return v; } }, capa = temClasse(pai, 'jogo-video');
+    const img = el('img', { alt: '' }); img.className = 'previa'; miniatura(img, deEnd(no.attrs.src.valor));
+    const campo = campoTexto({
+      nome: capa ? 'Imagem de capa do vídeo' : 'Imagem', valor: deEnd(no.attrs.src.valor), lista: 'lista-imagens', ajuda: 'Escolha um arquivo que já está na pasta img.',
+      validar: v => /^https?:\/\/\S+$/.test(v) || imagens.includes(v) ? '' : 'Este arquivo não existe na pasta. A troca não foi feita.',
+      aoMudar: async (v, antes) => {
+        const m = tem(no, 'width') ? await medidas(v) : null;
+        trocarAttr(pag, caminho, 'src', encodeURI(v));
+        if (m) { trocarAttr(pag, caminho, 'width', String(m[0])); trocarAttr(pag, caminho, 'height', String(m[1])); }
+        anotar(marca + '|src', `${onde} › ${capa ? 'Capa do vídeo' : 'Imagem'}`, antes, v); miniatura(img, v); if (ctx.img) miniatura(ctx.img, v);
+      },
+    });
+    s.push(el('div', { className: 'com-previa' }, img, campo));
+    if ((no.attrs.alt || {}).valor) s.push(campoTexto({ nome: 'Descrição da imagem', valor: no.attrs.alt.valor, ajuda: 'Lida em voz alta para quem não enxerga a imagem.', validar: v => v ? '' : 'A descrição não pode ficar vazia. A troca não foi feita.', aoMudar: (v, antes) => { trocarAttr(pag, caminho, 'alt', v); anotar(marca + '|alt', `${onde} › Descrição da imagem`, antes, v); } }));
+    return s;
+  }
+  const folha = !no.filhos.length && /^(p|h[1-6]|span|a|strong|li|figcaption)$/.test(no.tag);
+  no.vaos.forEach((v, k) => {
+    const valor = limpo(t.slice(v.ini, v.fim));
+    if (valor || (folha && k === 0 && !ligadoNo(no))) {
+      const nome = nomeTexto(no, pai), rot = no.vaos.slice(0, k).some(x => t.slice(x.ini, x.fim).trim()) ? nome + ' (continuação)' : nome;
+      s.push(campoTexto({
+        nome: rot, valor, longo: valor.length > 70 || ['Texto', 'Introdução'].includes(nome), ajuda: folha ? (valor ? '' : 'Vazio: não aparece na página.') : '',
+        validar: x => x.trim() || (folha && no.tag !== 'h1') ? '' : 'Este texto não pode ficar vazio. A troca não foi feita.',
+        aoMudar: (x, antes) => { x = x.replace(/\s+/g, ' ').trim(); trocarTexto(pag, caminho, k, x); anotar(`${marca}|${k}`, `${onde} › ${rot}`, antes, x); if (nome === 'Título' && k === 0 && ctx.botao) ctx.botao.textContent = x || '(sem título)'; },
+      }));
+    }
+    const f = no.filhos[k]; if (f) s.push(...camposHtml(ctx, f, [...caminho, k], no));
+  });
+  if (no.tag === 'a' && tem(no, 'href')) s.push(campoTexto({
+    nome: 'Link do botão', valor: no.attrs.href.valor, lista: 'lista-paginas',
+    ajuda: tem(no, 'data-comprar') ? 'Quando o produto tiver link de compra e não estiver "Em breve", o botão passa a usar o texto e o link do catálogo.' : no.attrs.href.valor[0] === '#' ? 'Começa com #: leva a uma parte desta mesma página.' : '',
+    validar: v => v ? problemaLink(v, 'link') : 'O botão precisa de um link. Para tirar o botão, apague o texto dele. A troca não foi feita.',
+    aoMudar: (v, antes) => { trocarDestino(pag, caminho, v); anotar(marca + '|href', `${onde} › Link do botão`, antes, v); },
+  }));
+  return s;
+}
+function interruptorHtml(pag, caminho, onde) {
+  return v => { ligarNo(pag, caminho, v); anotar(`${pag}|${caminho.join('.')}|on`, onde, v ? 'desligado' : 'ligado', v ? 'ligado' : 'desligado'); };
+}
+function cartaoHtml(ctx, no, caminho, pai) {
+  const { pag, refazer } = ctx, t = arquivos.get(pag).texto, soImagem = no.tag === 'img';
+  const nT = soImagem ? null : procurar(no, x => x.tag === 'h3' || x.tag === 'strong' || temClasse(x, 'rdg-opcao-titulo')), nI = soImagem ? no : procurar(no, x => x.tag === 'img');
+  const titulo = soImagem ? no.attrs.alt.valor || 'Imagem' : (nT && textoDoNo(t, nT)) || textoDoNo(t, no).slice(0, 60) || 'Item', onde = `${ctx.onde} › ${titulo}`;
+  let src = nI ? nI.attrs.src.valor : undefined; try { src = src && decodeURI(src); } catch {}
+  const c = cartaoItem({
+    titulo, imagem: src, ligado: ligadoNo(no), aoLigar: interruptorHtml(pag, caminho, onde),
+    corpo: ({ img, botao }) => {
+      const raiz = lerPagina(pag), s = camposHtml({ ...ctx, onde, img, botao: soImagem ? null : botao }, noEm(raiz, caminho), caminho, noEm(raiz, caminho.slice(0, -1)), true);
+      if (tem(no, 'data-quiz')) s.push(el('p', { className: 'nota', textContent: 'Este cartão também some quando o Desafio está desligado.' }));
+      // Cartão com caixa própria (dialog) ou aviso solto no texto não se copia
+      if (!tem(no, 'data-caixa') && !tem(no, 'data-quiz') && !temClasse(no, 'rdg-info')) s.push(botaoIr('Criar um novo a partir deste', () => {
+        const a = arquivos.get(pag), r = lerPagina(pag), orig = noEm(r, caminho), dono = noEm(r, caminho.slice(0, -1)), u = dono.filhos.at(-1), novo = [...caminho.slice(0, -1), dono.filhos.length];
+        const recuo = /[^\S\n]*$/.exec(a.texto.slice(0, u.ini))[0];
+        a.texto = trocar(a.texto, u.fim, u.fim, eol(a.texto) + recuo + a.texto.slice(orig.ini, orig.fim)); ligarNo(pag, novo, false);
+        anotar(`${pag}|${novo.join('.')}|novo`, `${ctx.onde} › item novo`, '', titulo + ', desligado'); refazer(novo.join('.'));
+      }));
+      return s;
+    },
+  });
+  c.dataset.caminho = caminho.join('.'); return c;
+}
+function secaoHtml(pag, no, caminho, i) {
+  const t = arquivos.get(pag).texto, caixa = no.tag === 'dialog', nT = procurar(no, x => x.tag === 'h1' || x.tag === 'h2'), d = procurar(no, x => temClasse(x, 'rdg-mundo-destaque'));
+  const titulo = (caixa ? 'Caixa que abre: ' : i === 0 ? 'Topo: ' : '') + (nT ? (nT.tag === 'h1' ? limpo(t.slice(nT.vaos[0].ini, nT.vaos[0].fim)) : textoDoNo(t, nT)) : d ? textoDoNo(t, d) : `Parte ${i + 1}`), onde = `${nomePagina(pag)} › ${titulo}`;
+  const id = (no.attrs.id || {}).valor, aviso = el('p', { className: 'aviso', hidden: true, textContent: 'Há um botão nesta página que leva a esta parte. Com ela desligada, ele não faz nada: apague o texto do botão ou troque o link dele.' });
+  const mudar = interruptorHtml(pag, caminho, onde), alvo = () => id && arquivos.get(pag).texto.includes(`href="#${id}"`);
+  const item = cartaoItem({
+    titulo, ligado: ligadoNo(no), aoLigar: caixa || i === 0 ? null : v => { mudar(v); aviso.hidden = v || !alvo(); },
+    corpo: () => {
+      const area = el('div'), refazer = abrir => {
+        const n = noEm(lerPagina(pag), caminho), ctx = { pag, onde, refazer };
+        area.replaceChildren(...camposHtml(ctx, n, caminho, { tag: 'main', attrs: {} }, true));
+        if (procurar(n, x => (x.attrs.id || {}).valor === 'conquista-clas') && arquivos.has('conquista-clas.js')) area.append(botaoIr('Editar os clãs desta lista', () => irPara('conquista-clas.js')));
+        if (procurar(n, x => (x.attrs.id || {}).valor === 'equipe-galeria') && arquivos.has('equipe-dados.js')) area.append(botaoIr('Editar as pessoas', () => irPara('equipe-dados.js')));
+        if (procurar(n, x => tem(x, 'data-abrir-manual')) && arquivos.has('manual-dados.js')) area.append(botaoIr('Editar as páginas do manualzinho', () => irPara('manual-dados.js')));
+        if (procurar(n, x => ['lista-jogos', 'livros'].includes((x.attrs.id || {}).valor))) area.append(botaoIr('Editar os itens desta lista', () => irPara('produtos.js')));
+        if (abrir) { const c = area.querySelector(`[data-caminho="${abrir}"]`); if (c) { c.querySelector('.item-abrir').click(); c.scrollIntoView({ block: 'center' }); } }
+      };
+      refazer(); return [area];
+    },
+  });
+  if (!caixa && i !== 0) { item.append(aviso); aviso.style.margin = '0 16px 14px'; if (!ligadoNo(no)) aviso.hidden = !alvo(); }
+  return item;
+}
+// Título e descrição que aparecem na aba e na busca do Google
+const CABECA = { 'Título na aba e no Google': /(<title>)([^<]*)(<\/title>)/, 'Descrição no Google': /(<meta name="description" content=")([^"]*)(")/ };
+function blocoBusca(pag) {
+  const b = el('div', { className: 'bloco' });
+  for (const [nome, re] of Object.entries(CABECA)) {
+    const m = re.exec(arquivos.get(pag).texto); if (!m) continue;
+    b.append(campoTexto({ nome, valor: limpo(m[2]), longo: nome[0] === 'D', validar: v => v.trim() ? '' : 'Não pode ficar vazio. A troca não foi feita.', aoMudar: (v, antes) => {
+      v = v.replace(/\s+/g, ' ').trim(); const a = arquivos.get(pag); a.texto = a.texto.replace(re, (x, i, _, f) => i + paraHtml(v).replace(/"/g, '&quot;') + f); anotar(`${pag}|${nome}`, `${nomePagina(pag)} › ${nome}`, antes, v);
+    } }));
+  }
+  return b;
+}
+// Cartões "Outras experiências do estúdio": os mesmos em todas as páginas
+function cartoesOutros() {
+  const mapa = new Map();
+  for (const pag of paginasJogos()) {
+    let raiz; try { raiz = lerPagina(pag); } catch { continue; }
+    (function andar(no, caminho) {
+      no.filhos.forEach((f, i) => { const c = [...caminho, i]; if (temClasse(no, 'jogo-outros') && f.tag === 'a') { const h = f.attrs.href.valor; if (!mapa.has(h)) mapa.set(h, []); mapa.get(h).push({ pag, caminho: c, no: f }); } else andar(f, c); });
+    })(raiz, []);
+  }
+  return mapa;
+}
+function telaOutros() {
+  return [...cartoesOutros()].map(([href, usos]) => {
+    const pecas = [['rdg-opcao-titulo', 'Título'], ['rdg-opcao-texto', 'Texto'], ['rdg-etiqueta', 'Texto do botão']];
+    const ler = classe => { const u = usos[0], n = procurar(u.no, x => temClasse(x, classe)); return n ? textoDoNo(arquivos.get(u.pag).texto, n) : null; };
+    const titulo = ler('rdg-opcao-titulo') || href, onde = `Outras experiências › ${titulo}`, em = `${usos.length} ${usos.length === 1 ? 'página' : 'páginas'}`;
+    return cartaoItem({
+      titulo, ligado: usos.some(u => ligadoNo(u.no)),
+      aoLigar: v => { for (const u of usos) ligarNo(u.pag, u.caminho, v); anotar(`outros|${href}|on`, `${onde} (${em})`, v ? 'desligado' : 'ligado', v ? 'ligado' : 'desligado'); },
+      corpo: ({ botao }) => [el('p', { className: 'ajuda', textContent: `Aparece em ${em} e leva a ${href}. A troca vale para todas.` }), ...pecas.map(([classe, nome]) => {
+        const valor = ler(classe); if (valor === null) return null;
+        return campoTexto({ nome, valor, longo: nome === 'Texto', validar: v => v.trim() ? '' : 'Este texto não pode ficar vazio. A troca não foi feita.', aoMudar: (v, antes) => {
+          v = v.replace(/\s+/g, ' ').trim();
+          for (const u of usos) { const n = noEm(lerPagina(u.pag), u.caminho), k = n.filhos.findIndex(x => temClasse(x, classe)); if (k >= 0) trocarTexto(u.pag, [...u.caminho, k], 0, v); }
+          anotar(`outros|${href}|${classe}`, `${onde} (${em}) › ${nome}`, antes, v); if (nome === 'Título') botao.textContent = v;
+        } });
+      })],
+    });
+  });
+}
+function telaPaginas() {
+  const lista = paginasJogos(); if (paginaAtual !== OUTROS && !lista.includes(paginaAtual)) paginaAtual = lista[0];
+  const escolha = el('div', { className: 'escolha' }, ...[...lista, OUTROS].map(p => { const b = el('button', { type: 'button', textContent: p === OUTROS ? 'Cartões "Outras experiências"' : nomePagina(p), onclick: () => abrirPagina(p) }); b.setAttribute('aria-pressed', String(p === paginaAtual)); return b; }));
+  const saida = [el('h2', { textContent: 'Páginas de jogos e produtos' }), el('p', { className: 'ajuda', textContent: 'Escolha a página e abra a parte que quer mudar. Apagar um texto tira esse texto da página.' }), escolha];
+  if (paginaAtual === OUTROS) return [...saida, el('h3', { textContent: 'Cartões "Outras experiências do estúdio"' }), el('p', { className: 'ajuda', textContent: 'Ficam no fim das páginas dos jogos. Uma troca aqui atualiza todas elas.' }), ...telaOutros()];
+  const pag = paginaAtual; saida.push(el('h3', { textContent: nomePagina(pag) }));
+  if (location.protocol === 'file:' && location.pathname.includes('/_ferramentas/')) saida.push(el('p', { className: 'ajuda' }, el('a', { href: '../' + pag, target: '_blank', textContent: 'Abrir a página' }), ' (mostra o que já foi salvo)'));
+  let raiz; try { raiz = lerPagina(pag); } catch (e) { return [...saida, el('p', { className: 'aviso erro', textContent: `Não consegui ler ${pag}: ${e.message}. O arquivo não será alterado por esta área.` })]; }
+  const iMain = raiz.filhos.findIndex(n => n.tag === 'main'); let n = 0;
+  raiz.filhos[iMain].filhos.forEach((s, i) => { if (s.tag === 'section') saida.push(secaoHtml(pag, s, [iMain, i], n++)); });
+  raiz.filhos.forEach((d, i) => { if (d.tag === 'dialog') saida.push(secaoHtml(pag, d, [i], n++)); });
+  saida.push(el('h3', { textContent: 'Aba do navegador e Google' }), blocoBusca(pag));
+  return saida;
+}
+
+// ---------- Mapa do Reino ----------
+function telaMapa() {
+  const a = arquivos.get(MAPA), m = MAPA_NUMEROS.exec(a.texto);
+  const saida = [el('h2', { textContent: 'Mapa do Reino' }), el('p', { className: 'ajuda', textContent: 'O mapa que abre pelo portal de Campinas, no guia do universo. O texto do portal fica em "Meowlex: mapa e selos", em Páginas extras.' })];
+  if (!m) return [...saida, el('p', { className: 'aviso', textContent: `Não encontrei a chave MAPA_MOSTRAR_NUMEROS em ${MAPA}. O painel não vai mexer nesse arquivo.` })];
+  const alerta = el('p', { className: 'aviso', hidden: m[2] !== 'true', textContent: 'Os números de regra vão aparecer para quem entrar no mapa. Deixe desligado até o lançamento do RPG.' });
+  const txt = v => v ? 'ligado (mostra os números de regra do jogo)' : 'desligado';
+  const chave = chaveLiga('Mostrar os números de regra', m[2] === 'true', v => {
+    a.texto = a.texto.replace(MAPA_NUMEROS, (t, ini) => ini + v); alerta.hidden = !v;
+    anotar('mapa|numeros', 'Mapa do Reino › Números de regra', txt(!v), txt(v));
+  });
+  return [...saida, el('div', { className: 'bloco' }, chave, el('p', { className: 'ajuda', style: 'margin:8px 0 0', textContent: 'Desligado: esconde custos, dados, efeitos das cartas, iniciativa e a aba Bando. Ligado: mostra tudo.' })), alerta];
+}
+
+// ---------- Menu ----------
+function secoes() {
+  const s = [], por = n => arquivos.has(n) && s.push([n, (AREAS[n] || {}).titulo || n.replace('-dados.js', ''), () => telaDados(n)]);
+  por('jogos-dados.js'); por('produtos.js');
+  s.push(['paginas', 'Páginas de jogos e produtos', telaPaginas], ['home', 'Página inicial', telaHome], ['links', 'Links gerais e rodapé', telaLinks]);
+  Object.keys(AREAS).slice(2).forEach(por);
+  if (arquivos.has(MAPA)) s.push(['mapa', 'Mapa do Reino', telaMapa]);
+  [...arquivos.keys()].filter(n => n.endsWith('-dados.js') && !AREAS[n]).sort().forEach(por);
+  return s;
+}
+function mostrar(id) {
+  const s = secoes(), atual = s.find(x => x[0] === id) || s[0]; secaoAtual = atual[0];
+  $('menu').replaceChildren(...s.map(([cod, nome]) => { const b = el('button', { type: 'button', textContent: nome, onclick: () => { mostrar(cod); scrollTo(0, 0); } }); b.setAttribute('aria-current', String(cod === secaoAtual)); return b; }));
+  $('area').replaceChildren(...atual[2]());
+}
+
+// ---------- Pasta ----------
+const decodificar = async f => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await f.arrayBuffer());
+const banco = modo => new Promise((ok, erro) => { const r = indexedDB.open('painel-gatundo', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onerror = () => erro(r.error); r.onsuccess = () => ok(r.result.transaction('k', modo).objectStore('k')); });
+const lembrar = async h => { try { (await banco('readwrite')).put(h, 'pasta'); } catch {} };
+const lembrada = async () => { try { const s = await banco('readonly'); return await new Promise(ok => { const r = s.get('pasta'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }); } catch { return null; } };
+
+async function listarImagens(d, base, nivel = 0) {
+  for await (const [n, h] of d.entries()) {
+    if (h.kind === 'directory' && nivel < 3) await listarImagens(h, `${base}${n}/`, nivel + 1);
+    else if (/\.(jpe?g|png|webp|gif|svg)$/i.test(n)) imagens.push(base + n);
+  }
+}
+async function carregar(h) {
+  const novos = new Map(), avisos = [];
+  let temIgnore = false;
+  for await (const [n, f] of h.entries()) {
+    if (f.kind !== 'file') continue;
+    if (n === '.gitignore') temIgnore = /^\/?_ferramentas\/?\s*$/m.test(await decodificar(await f.getFile()));
+    if (!/\.(html|js)$/.test(n)) continue;
+    try { const t = await decodificar(await f.getFile()); novos.set(n, { original: t, texto: t }); } catch { avisos.push(n); }
+  }
+  if (!novos.has('index.html') || !novos.has('produtos.js')) throw new Error('Esta pasta não parece ser a do site: não encontrei index.html e produtos.js nela.');
+  pasta = h; imagens = []; fotosNovas.clear(); arquivos.clear(); novos.forEach((v, k) => arquivos.set(k, v)); mudancas.clear();
+  try { await listarImagens(await h.getDirectoryHandle('img'), 'img/'); } catch {}
+  $('lista-paginas').replaceChildren(...[...arquivos.keys()].filter(n => n.endsWith('.html') && n !== '404.html' && n !== MAPA).sort().map(value => el('option', { value })));
+  listarNomes();
+  $('abertura').hidden = true; $('corpo').hidden = false; $('b-salvar').hidden = false; $('b-copias').hidden = false;
+  mostrar(secaoAtual); atualizarBarra('Pasta aberta: ' + h.name);
+  if (avisos.length) $('area').prepend(el('p', { className: 'aviso', textContent: 'Não consegui ler: ' + avisos.join(', ') + '. O painel não vai mexer nesses arquivos.' }));
+  if (!temIgnore) $('area').prepend(el('p', { className: 'aviso', textContent: 'Não achei "_ferramentas/" no .gitignore. As cópias de segurança ficam nessa pasta e podem entrar no commit.' }));
+}
+async function abrir(h) {
+  $('erro-abrir').hidden = true;
+  try {
+    if (h) { if (await h.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new Error('Sem a permissão de edição, o painel não consegue salvar.'); }
+    else h = await showDirectoryPicker({ id: 'site-gatundo', mode: 'readwrite' });
+    await carregar(h); lembrar(h);
+  } catch (e) { if (e.name === 'AbortError') return; $('erro-abrir').textContent = e.name === 'SecurityError' ? 'Aqui dentro o navegador não deixa abrir pastas. Baixe este arquivo e abra no Chrome ou no Edge.' : e.message; $('erro-abrir').hidden = false; }
+}
+$('b-abrir').onclick = () => abrir();
+if (!window.showDirectoryPicker) { $('b-abrir').disabled = true; $('erro-abrir').textContent = 'Este navegador não deixa uma página editar arquivos. Abra o painel no Chrome ou no Edge, no computador.'; $('erro-abrir').hidden = false; }
+else lembrada().then(h => { if (h) { $('b-ultima').textContent = `Abrir "${h.name}" de novo`; $('b-ultima').hidden = false; $('b-abrir').classList.add('leve'); $('b-ultima').onclick = () => abrir(h); } });
+
+// ---------- Salvar ----------
+const janela = $('janela');
+const fecharBotao = (t = 'Voltar') => el('button', { type: 'button', className: 'botao leve', textContent: t, onclick: () => janela.close() });
+const abrirJanela = (...c) => { janela.replaceChildren(...c.filter(Boolean)); if (!janela.open) janela.showModal(); };
+const curto = s => s.length > 160 ? s.slice(0, 160) + '…' : s;
+
+$('b-salvar').onclick = () => {
+  const ul = el('ul', { className: 'mudancas' });
+  for (const { onde, antes, depois } of mudancas.values()) ul.append(el('li', {}, el('strong', { textContent: onde }), el('br'), antes ? el('del', { textContent: curto(antes) }) : null, antes ? ' ' : null, el('ins', { textContent: depois ? curto(depois) : '(vazio)' })));
+  const arqs = [...arquivos].filter(([, a]) => a.texto !== a.original).map(([n]) => n).sort().concat(fotosUsadas().map(([c]) => c));
+  const b = el('button', { type: 'button', className: 'botao', textContent: 'Salvar na pasta', onclick: () => salvar(b) });
+  abrirJanela(el('h2', { textContent: 'O que vai mudar' }), ul, el('p', { className: 'ajuda', textContent: `Arquivos: ${arqs.join(', ')}` }), el('div', { className: 'botoes' }, b, fecharBotao()));
+};
+async function escrever(dir, nome, texto) { const w = await (await dir.getFileHandle(nome, { create: true })).createWritable(); await w.write(texto); await w.close(); }
+async function salvar(botao) {
+  if (salvando) return; salvando = true; botao.disabled = true;
+  const lista = [...arquivos].filter(([, a]) => a.texto !== a.original), feitos = [];
+  try {
+    for (const [n, a] of lista) {
+      if (n.endsWith('-dados.js') || AREAS[n]) lerDados(a.texto);
+      if (NOMES_PAGINAS[n]) lerPagina(n);   // confere antes de gravar
+      if (await decodificar(await (await pasta.getFileHandle(n)).getFile()) !== a.original) throw new Error(`${n} foi alterado fora do painel depois que você abriu a pasta. Para não apagar essa mudança, nada foi salvo. Descarte, reabra a pasta e refaça a edição.`);
+    }
+    const d = new Date(), p = x => String(x).padStart(2, '0');
+    const carimbo = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}-${String(d.getMilliseconds()).padStart(3, '0')}`;
+    const copia = await (await (await pasta.getDirectoryHandle('_ferramentas', { create: true })).getDirectoryHandle('copias-do-painel', { create: true })).getDirectoryHandle(carimbo, { create: true });
+    for (const [n, a] of lista) await escrever(copia, n, a.original);
+    for (const [c, foto] of fotosUsadas()) {   // as fotos vão antes, para a página nunca apontar para um arquivo que falta
+      const partes = c.split('/'); let dir = pasta; for (const x of partes.slice(0, -1)) dir = await dir.getDirectoryHandle(x, { create: true });
+      await escrever(dir, partes.at(-1), foto); fotosNovas.delete(c); feitos.push(c);
+    }
+    for (const [n, a] of lista) { await escrever(pasta, n, a.texto); a.original = a.texto; feitos.push(n); }
+    mudancas.clear(); atualizarBarra('Salvo'); mostrar(secaoAtual);
+    abrirJanela(el('h2', { textContent: 'Salvo na pasta' }), el('p', { textContent: `${feitos.join(', ')}. A versão anterior está em _ferramentas/copias-do-painel/${carimbo}.` }), el('p', { textContent: 'Confira o site no computador (Ctrl+F5) e faça o commit e o push para publicar.' }), el('div', { className: 'botoes' }, fecharBotao('Fechar')));
+  } catch (e) {
+    atualizarBarra();
+    abrirJanela(el('h2', { textContent: 'Não foi possível salvar tudo' }), el('p', { className: 'aviso erro', textContent: e.message }), feitos.length ? el('p', { textContent: 'Já foram salvos: ' + feitos.join(', ') }) : null, el('div', { className: 'botoes' }, fecharBotao()));
+  } finally { salvando = false; }
+}
+$('b-descartar').onclick = () => abrirJanela(el('h2', { textContent: 'Descartar as alterações?' }), el('p', { textContent: 'O painel volta ao que está gravado na pasta agora.' }), el('div', { className: 'botoes' }, el('button', { type: 'button', className: 'botao', textContent: 'Descartar', onclick: async () => { janela.close(); await carregar(pasta); } }), fecharBotao()));
+$('b-copias').onclick = async () => {
+  const itens = []; let raiz;
+  try { raiz = await (await pasta.getDirectoryHandle('_ferramentas')).getDirectoryHandle('copias-do-painel'); for await (const [n, h] of raiz.entries()) if (h.kind === 'directory') itens.push([n, h]); } catch {}
+  itens.sort((a, b) => b[0].localeCompare(a[0]));
+  const ul = el('ul', { className: 'mudancas' });
+  for (const [n, h] of itens.slice(0, 20)) {
+    const nomes = []; for await (const f of h.keys()) nomes.push(f);
+    const quando = n.replace(/^(\d+)-(\d+)-(\d+)_(\d+)-(\d+)-(\d+)-\d+$/, '$3/$2/$1 às $4:$5:$6');
+    const b = el('button', { type: 'button', className: 'botao leve', textContent: 'Voltar a esta versão', onclick: async () => {
+      for (const f of nomes) if (arquivos.has(f)) arquivos.get(f).texto = await decodificar(await (await h.getFileHandle(f)).getFile());
+      mudancas.clear(); if (temMudanca()) anotar('copia', 'Voltar à cópia de segurança', '', `${quando}: ${nomes.join(', ')}`);
+      janela.close(); atualizarBarra(); mostrar(secaoAtual);
+    } });
+    ul.append(el('li', {}, el('strong', { textContent: `Antes da gravação de ${quando}` }), el('br'), curto(nomes.join(', ')), el('br'), b));
+  }
+  abrirJanela(el('h2', { textContent: 'Cópias de segurança' }), el('p', { className: 'ajuda', textContent: itens.length ? 'Voltar a uma versão troca o que está no painel, inclusive edições não salvas. Só vai para a pasta quando você salvar.' : 'Ainda não há cópias. A primeira é criada quando você salvar.' }), ul, el('div', { className: 'botoes' }, fecharBotao('Fechar')));
+};
+</script>
+</body>
+</html>
